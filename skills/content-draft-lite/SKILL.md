@@ -21,6 +21,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # Content Draft
 
+ในฉบับร่าง ระบุข้อมูลต้นฉบับ ประสบการณ์ หรือตัวอย่างที่ผู้อ่านจะได้รับ ตรวจว่าการเรียบเรียงใหม่เพิ่มประโยชน์ให้ผู้อ่านก่อนส่งต่อ [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 เขียนบทความให้ครบชุดในเครื่องก่อน แล้วค่อยตัดสินใจว่าจะส่งขึ้นเว็บไหม
 
 **สกิลนี้ไม่แตะเว็บจริง** ผลลัพธ์ทั้งหมดเป็นไฟล์ใน `work/{domain}/03-content/`

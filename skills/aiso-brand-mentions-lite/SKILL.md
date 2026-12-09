@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # aiso brand-mentions
 
+นับการกล่าวถึงจากหลักฐานที่ระบุ URL และวันที่ได้ ใช้ผลค้นที่ผู้ใช้เก็บด้วยตนเอง หรือข้อมูลที่ได้รับอนุญาต การส่งคำค้นอัตโนมัติไป Google Search ต้องได้รับอนุญาตโดยชัดแจ้งจาก Google บันทึกช่องทางที่ไม่มีข้อมูลว่า “ตรวจไม่ได้” [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 Read and execute the agent workflow from [agent.json](agent.json).
 Follow all phases and steps sequentially.
 

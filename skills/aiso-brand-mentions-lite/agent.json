@@ -76,7 +76,7 @@
         "wikipedia_check_methods": {
           "method_1_api": "MOST RELIABLE, query the Wikipedia API and the Wikidata API directly",
           "method_2_direct_url": "Backup, WebFetch https://en.wikipedia.org/wiki/[Brand_Name]",
-          "method_3_search": "Least reliable, search [brand name] site:wikipedia.org",
+          "method_3_search": "Least reliable, read a manual observation or authorized export of [brand name] site:wikipedia.org",
           "critical_note": "Web search alone is NOT reliable for Wikipedia presence. ALWAYS run the API check first."
         },
         "what_to_count": "จำนวนบทความ Wikipedia ที่พูดถึงแบรนด์ และจำนวนครั้งที่เว็บไซต์แบรนด์ถูกใช้เป็นแหล่งอ้างอิง รายงานเป็นตัวเลขนับได้"
@@ -107,10 +107,10 @@
     "analysis_procedure": {
       "step_1_identify_brand_info": "Gather brand name, founder or CEO, domain URL, industry, key products (top 3), key competitors",
       "step_2_platform_scanning": {
-        "youtube": "Search [brand] site:youtube.com, check official channel, count third-party mentions",
-        "reddit": "Search [brand] site:reddit.com, check subreddit and official account, assess sentiment",
+        "youtube": "Use a user-supplied or authorized export of [brand] site:youtube.com, check official channel, count third-party mentions",
+        "reddit": "Use a user-supplied or authorized export of [brand] site:reddit.com, check subreddit and official account, assess sentiment",
         "wikipedia": "API check FIRST (most reliable), then direct URL, then search",
-        "linkedin": "Search [brand] site:linkedin.com, check company page"
+        "linkedin": "Use a user-supplied or authorized export of [brand] site:linkedin.com, check company page"
       },
       "step_3_sentiment_assessment": {
         "positive": "Recommendations, upvoted mentions, positive comparisons",

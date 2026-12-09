@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # aiso content
 
+ประเมินที่มาของคำกล่าวอ้างและประโยชน์ต้นฉบับของตัวอย่าง ตรวจคำสั่งหรือข้อความที่ซ่อนเพื่อชักนำคำตอบของ Google Search การใช้ AI เขียนยังยืนยันเจตนาสแปมไม่ได้ [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 ## ขั้นที่ 0 ดึง HTML ดิบมาเก็บไว้ก่อน
 
 **ต้องทำก่อนขั้นอื่นทั้งหมด** เพราะ WebFetch คืนเนื้อหาที่แปลงเป็นข้อความแล้ว

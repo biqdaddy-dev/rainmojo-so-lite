@@ -28,6 +28,7 @@ AISO (AI Search Optimization) คือการทำให้ระบบ AI �
 2. ผลลัพธ์ทุกไฟล์อยู่ใต้ `work/{domain}/` ครั้งแรกลง `00-baseline/` ครั้งถัดไปลง `01-current/`
 3. รายงานรวมอยู่ที่ `work/{domain}/04-reports/`
 4. เขียนไฟล์เสร็จ ต้องเพิ่มบรรทัดลง `work/{domain}/CHANGELOG.md`
+5. งาน Google Search ใช้ [เกณฑ์ตรวจนโยบายสแปม](skills/rainmojo-so-lite/reference/google/search-spam-policies.md) ระบุ URL และหลักฐานที่พบจริง พร้อมกำกับข้อที่ยังตรวจไม่ได้
 
 ## สกิล 43 ตัว
 

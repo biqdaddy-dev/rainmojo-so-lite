@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # aiso technical
 
+เปรียบเทียบสิ่งที่คนอ่านกับ crawler ได้รับและบันทึก URL กับตัวอย่าง HTML แยกข้อความที่ช่วย screen reader และส่วนขยาย accordion ออกจากการซ่อนลิงก์เพื่อชักนำผลค้น หากมีเพียงมุมมองเดียวให้บันทึกว่าการตรวจ cloaking ยังขาดหลักฐาน [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 Read and execute the agent workflow from [agent.json](agent.json).
 Follow all phases and steps sequentially.
 **ก่อนเริ่ม workflow ให้ทำขั้นที่ 0 ด้านล่างให้เสร็จก่อน**

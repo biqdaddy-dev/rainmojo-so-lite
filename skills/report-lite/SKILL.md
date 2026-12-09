@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # report-lite
 
+สำหรับข้อค้นพบด้านสแปม ให้แสดงตัวอย่าง URL พฤติกรรมที่เห็น ขอบเขตที่ยังตรวจไม่ได้ และสิ่งที่ควรแก้ การสรุป manual action ต้องมีหลักฐานจาก Search Console ของเว็บไซต์ [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 Read and execute the agent workflow from [agent.json](agent.json).
 
 ## โครงรายงาน

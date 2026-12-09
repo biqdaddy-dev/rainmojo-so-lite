@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # Content Production
 
+ก่อนเสนอหรือผลิตหลายหน้า ระบุสิ่งที่ผู้อ่านจะได้เพิ่มจากแต่ละหน้า เทียบกับต้นฉบับหรือหน้าพี่น้องที่มีอยู่ หากเปลี่ยนเพียงคำค้นหรือชื่อพื้นที่เพื่อพาไปปลายทางเดียว ให้รวมหน้าหรือเพิ่มประโยชน์เฉพาะหน้า การใช้ AI เพียงอย่างเดียวยังสรุปว่าเป็นสแปมไม่ได้ [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 Use this as the callable entry point for a complete article-production workflow.
 Read [agent.json](agent.json), then:
 

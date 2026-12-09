@@ -43,3 +43,10 @@ deliverable ends with a Tier 1 card built from `summary.json`
 Tier 2 file, which stays complete and unchanged. Lite cards carry counts of checks passed, never a
 weighted score. Every card value is copied from the deliverable; unmeasured values show as could
 not verify. No emoji on any surface; the glyph allowlist applies to chat and Markdown only.
+
+## Google Search spam policy
+
+When planning, auditing or publishing for Google, use the [policy evidence guide](google/search-spam-policies.md).
+Record the sample URL or source, the observed behavior, any missing evidence, and a corrective action.
+Report counts of verified findings. Leave intent, Google enforcement, and site-wide scope unassessed where the evidence is insufficient.
+Use manual observations or authorized exports for search results. Automated queries to Google Search require Google's express permission. [Google Search Central](https://developers.google.com/search/docs/essentials/spam-policies)
