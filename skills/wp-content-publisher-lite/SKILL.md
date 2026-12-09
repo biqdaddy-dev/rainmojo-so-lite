@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # WordPress Content Publisher
 
+ก่อนส่งงานให้บรรณาธิการ ตรวจแหล่งที่มา ประโยชน์เฉพาะหน้า และการติด rel ให้ลิงก์โฆษณา ระบุตำแหน่งที่ต้องแก้ในฉบับร่างกับหลักฐานที่ยังขาดก่อนเผยแพร่ [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 Use only after content and image QA have passed.
 
 Read and execute [agent.json](agent.json). Also read:

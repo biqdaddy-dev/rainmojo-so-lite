@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # Competitor Analysis
 
+สำหรับผลค้น Google ให้ใช้ผลที่ผู้ใช้ค้นเอง หรือข้อมูลจากแหล่งที่ได้รับอนุญาตให้รวบรวมและส่งต่อ เก็บคำค้น วันที่ และที่มาของตัวอย่าง การส่งคำค้นอัตโนมัติไป Google Search ต้องได้รับอนุญาตโดยชัดแจ้งจาก Google หากขาดหลักฐานให้ระบุว่าอันดับยังตรวจไม่ได้ [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 ตอบสองคำถาม **ใครแย่งหน้าแรกไปจริง** และ **เขามีอะไรที่เรายังไม่มี**
 คู่แข่งที่เจ้าของธุรกิจนึกถึง มักไม่ใช่คนเดียวกับที่ครองหน้าค้นหา
 

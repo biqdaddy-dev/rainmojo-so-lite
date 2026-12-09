@@ -22,6 +22,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # WP Publish Draft
 
+ก่อนสร้างฉบับร่าง ให้ทวนประโยชน์เฉพาะหน้ากับแหล่งต้นฉบับ ตรวจลิงก์ที่ได้รับค่าตอบแทนและข้อความที่ซ่อนเพื่อชักนำอันดับ แจ้งข้อที่พบพร้อมตำแหน่งให้บรรณาธิการแก้ก่อนเผยแพร่ และระบุข้อที่ต้องใช้หลักฐานระดับเว็บไซต์แยกไว้ [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 ส่งขึ้นเว็บเป็น **draft เท่านั้น** คนกดเผยแพร่คือผู้ใช้ ไม่ใช่สกิลนี้
 
 ---

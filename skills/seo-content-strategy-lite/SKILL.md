@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # Content Strategy
 
+ก่อนขยายหัวข้อจำนวนมาก ให้แจกแจงวัตถุประสงค์ แหล่งข้อมูลและปลายทางรายกลุ่ม รวมหน้าที่ให้คุณค่าซ้ำกันและเก็บหลักฐานเฉพาะหน้าสำหรับกลุ่มที่จะแยก [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 ตอบคำถามเดียวคือ **ควรสร้างเนื้อหาอะไร รูปแบบไหน เรียงลำดับอย่างไร ถึงจะชนะคู่แข่งที่ติดอันดับอยู่แล้ว**
 
 ## ข้อมูลที่ต้องมีก่อนเริ่ม

@@ -21,6 +21,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # Local SEO
 
+ตรวจว่าหน้าพื้นที่แต่ละหน้ามีข้อมูลบริการจริงและให้ประโยชน์เฉพาะพื้นที่ บันทึกตัวอย่างเนื้อหาและปลายทางของแต่ละหน้า หากต่างกันเพียงชื่อเมืองและพาไปหน้าเดียว ให้ทบทวนความเสี่ยง doorway ก่อนขยายเป็นชุด [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 ทำให้ธุรกิจที่มีหน้าร้านหรือพื้นที่บริการ ถูกพบใน Google Maps และคำค้น "ใกล้ฉัน"
 ผลทุกข้อเป็น **ผ่าน / ไม่ผ่าน / ไม่มีข้อมูล**
 

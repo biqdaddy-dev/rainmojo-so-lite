@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # aiso platform-optimizer
 
+ประเมินเฉพาะเนื้อหาที่ผู้อ่านหรือผู้ใช้เห็น หลีกเลี่ยงคำแนะนำให้ซ่อนข้อความหรือใส่คำสั่งเพื่อชักนำคำตอบ AI ของ Google Search ระดับความพร้อมและจำนวนข้อที่ผ่านบอกเฉพาะสิ่งที่วัดได้ในตัวอย่าง [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 ตรวจความพร้อม 11 การ์ดของ 10 แพลตฟอร์มคำตอบ AI จากทะเบียนเดียวกับ `aiso-crawlers-lite`
 ทุกการ์ดเป็นเช็กลิสต์ ไม่มีคะแนน ไม่มีเปอร์เซ็นต์ ไม่มีระดับตัวเลข
 

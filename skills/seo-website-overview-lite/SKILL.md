@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # Website Overview
 
+สุ่มหน้าต่างชนิดและจดปลายทางจริงก่อนให้ความเห็นเรื่อง doorway หรือเนื้อหาที่ผลิตซ้ำ รายงานจำนวนหน้าที่พบเทียบกับจำนวนหน้าที่เปิดดู พร้อมขอบเขตที่ยังตรวจไม่ได้ [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 ตรวจว่าเว็บนี้ **ติดตั้ง**อะไรไว้แล้วบ้าง
 
 **ตรวจจากสิ่งที่เห็นได้จากภายนอกเท่านั้น** ไม่ได้ตรวจว่าล็อกอินเข้าได้ไหม

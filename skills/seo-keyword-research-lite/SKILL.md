@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # keyword research
 
+ใช้คำแนะนำการค้นหาที่ผู้ใช้เก็บเองหรือส่งออกจากแหล่งที่มีสิทธิ์ พร้อมวันที่ ภาษา และประเทศ ระบุชุดคำที่คิดเพิ่มว่าเป็นสมมติฐาน การเก็บ Google Search อัตโนมัติต้องมีสิทธิ์โดยชัดแจ้งจาก Google [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 Read and execute the agent workflow from [agent.json](agent.json).
 Follow all phases and steps sequentially.
 

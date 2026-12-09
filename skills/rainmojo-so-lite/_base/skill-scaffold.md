@@ -127,3 +127,5 @@ working data belongs only in `reports/data/`, never at the client root.
 - Agent definition: `agent.json` (in the skill's own folder)
 - Shared agent defaults: `_base/agent-common.json`
 - For Google quality guidelines, see `reference/google/`
+
+For Google Search content, acquisition, link or technical work, apply the [Google Search spam policy evidence guide](../reference/google/search-spam-policies.md) while collecting evidence and before recommending changes.

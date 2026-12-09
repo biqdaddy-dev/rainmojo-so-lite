@@ -21,6 +21,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # SEO Content Enhancement
 
+เปรียบเทียบต้นฉบับกับร่างปรับปรุง พร้อมระบุประโยชน์ที่เพิ่มขึ้นจริง เลี่ยงการยืดเนื้อหาด้วยการย้ำคำค้นหรือคัดลอกเนื้อหาจากผู้อื่น [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 ยึดหลัก QEG ย่อ 6 ข้อเป็นแกน ประเมินเป็นระดับ ดี พอใช้ ต้องแก้ เท่านั้น
 ขั้นตอนเต็มอยู่ใน [agent.json](agent.json)
 

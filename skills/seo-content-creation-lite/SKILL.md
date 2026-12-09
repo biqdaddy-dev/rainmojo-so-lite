@@ -18,6 +18,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # content creation
 
+วางบทความแต่ละชิ้นจากคำถามที่ต้องตอบและหลักฐานที่เพิ่มให้ผู้อ่าน หากเนื้อหาหลายหน้าต่างกันเพียงชุดคำค้น ให้ปรับเป็นหน้าที่ตอบได้ครบก่อนเขียนต่อ [นโยบายสแปมของ Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
+
 ## Mandatory output rules (meta tags + content)
 
 These override any conflicting guidance below.
