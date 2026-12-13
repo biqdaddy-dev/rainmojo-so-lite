@@ -7,7 +7,7 @@
   "What is your brand's personality? (Professional, Friendly, Expert, Approachable, etc.)",
   "How formal should your content sound? (Very formal, Professional, Conversational, Casual)",
   "Who is your primary target audience? (Demographics, expertise level, interests)",
-  "What makes your business different from competitors?",
+  "What is one checkable difference from competitors: a method, a condition, or a proof?",
   "What language/region should we optimize for? (American English, British English, Thai, etc.)"
  ],
  "question_wording_rule": "Ask these five verbatim. A skill may add its own follow-up questions under its skill_specific_followups key, but must not restate, reword, or renumber the five above.",

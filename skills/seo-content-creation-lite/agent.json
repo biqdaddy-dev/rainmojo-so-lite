@@ -6,7 +6,8 @@
  "wrong": "บริการรับทำ SEO เพิ่มยอดขาย ติดอันดับ | BIQDADDY",
  "right": "บริการรับทำ SEO เพิ่มยอดขาย ติดอันดับ และรองรับ AI Search"
  },
- "forbidden_characters_in_output": "Do NOT use em dash or the pipe character '|' in generated title tags, meta descriptions, headings, or body content and recommendations. Use commas, spaces, the word และ, or rephrase. Markdown table delimiters are exempt as structural formatting."
+ "forbidden_characters_in_output": "Do NOT use em dash or the pipe character '|' in generated title tags, meta descriptions, headings, or body content and recommendations. Use commas, spaces, the word และ, or rephrase. Markdown table delimiters are exempt as structural formatting.",
+ "facts_over_puffery": "Every claim about price, time, quality, experience or area is a checkable fact from the client fact sheet (client-profile.md), or it is cut; never invent a number and never swap one vague word for another. R13 to R17 in this file are the rules of the facts_over_puffery block in {PLUGIN_ROOT}/skills/rainmojo-so-lite/reference/frameworks/thai-language-quality-standards.json (same IDs as the full RAINMOJO SO edition). Article-only structure (intro, conclusion) never applies to service, local, product or GBP pages."
  },
  "metadata": {
  "agent_name": "seo-content-creation-lite",
@@ -146,7 +147,7 @@
  "content_preservation_priority": "CRITICAL: **CRITICAL**: เนื้อหาจากแต่ละ section ต้องเหมือนเดิม 100% - เฉพาะ copy-paste เท่านั้น",
  "what_ai_will_do": [
  "Copy เนื้อหาจากทุก section ที่ผู้ใช้เขียนแล้ว",
- "จัดลำดับตาม structure ที่ถูกต้อง (H1 → Intro → H2s → Conclusion → FAQ)",
+ "จัดลำดับตาม structure ที่ถูกต้องตามประเภทหน้า: บทความเชิงข้อมูลใช้ H1 → Intro → H2s → Conclusion → FAQ ส่วนหน้า service, local, product และ GBP ใช้ service_page_formula (H1 ข้อเท็จจริง → ย่อหน้าแรกมีชื่อธุรกิจ บริการ และราคา → H2 ตามลำดับ R15 → FAQ → บล็อกจองปิดท้าย) ไม่มี Intro แบบบทความและไม่มี Conclusion",
  "เพิ่ม spacing และ formatting ที่เหมาะสม",
  "Do not: ห้ามแก้ไขคำ ประโยค หรือเนื้อหาใด ๆ เลย"
  ],
@@ -173,7 +174,7 @@
  "Perfect word count control",
  "Easy editing"
  ],
- "workflow": "CRITICAL: MANDATORY: Outline FIRST → Introduction → H2 sections → Conclusion → Final assembly",
+ "workflow": "CRITICAL: MANDATORY for informational articles: Outline FIRST → Introduction → H2 sections → Conclusion → Final assembly. Service, local, product and GBP pages: Outline FIRST → H2 sections in R15 order → FAQ → booking block → Final assembly (see enhanced_single_pass.CRITICAL:_IMPROVED_STRUCTURE_REQUIREMENTS.service_page_formula)",
  "final_step_reminder": " อย่าลืม: หลังเขียน section ครบแล้ว ใช้ final_assembly เพื่อรวมเป็นบทความเต็ม"
  },
  "enhanced_single_pass": {
@@ -181,11 +182,12 @@
  "when_to_use": "800-1200 words, need speed + quality balance, AI detection <35% (AI limitation: cannot reliably create 1500+ words in single pass)",
  "user_prompt": "[หัวข้อ] | [X] คำ | enhanced_single_pass",
  "CRITICAL:_IMPROVED_STRUCTURE_REQUIREMENTS": {
- "mandatory_article_introduction": "MUST include Article Introduction (12-15%) before first H2 - NO EXCEPTIONS",
+ "mandatory_article_introduction": "Informational articles: MUST include Article Introduction (12-15%) before first H2, no exceptions within articles. Service, local, product and GBP pages skip it and follow service_page_formula",
  "h2_intro_paragraph": "RECOMMENDED: Each H2 should have intro paragraph (50-100 words) before H3s for context and flow",
  "conditional_h3_usage": "CONDITIONAL: Use H3 subsections when H2 >400 words OR contains multiple subtopics (2-3 H3s per H2)",
  "natural_structure_flow": "PRIORITY: Content should flow naturally - context before details, overview before specifics",
- "structure_formula": "H1 → Article Intro → H2 (+ H2 intro + H3s when needed) → H2 → Conclusion → FAQ",
+ "structure_formula": "Informational articles: H1 → Article Intro → H2 (+ H2 intro + H3s when needed) → H2 → Conclusion → FAQ. Service, local, product and GBP pages: service_page_formula",
+ "service_page_formula": "Service, local, product and GBP pages (facts_over_puffery R13 to R17): H1 fact heading [บริการ]+[พื้นที่หรือรุ่น]+[ตัวเลข], e.g. 'ล้างแอร์ติดผนัง บางนา ลาดพร้าว เริ่ม 500 บาท' → opening paragraph that names the business first, then the service and the price with its scope from the fact sheet → H2 fact headings in R15 order: service and price, method, warranty and conditions, area and booking → FAQ (question headings only inside the FAQ) → booking block last: booking channel and hours repeat after the FAQ so the page ends on the next step. No article introduction quota, no general summary under H1, no conclusion and no restating summary paragraph.",
  "validation_checkpoint": "Check for logical flow and natural structure rather than forced compliance"
  },
  "practical_execution_guide": {
@@ -243,14 +245,14 @@
  "MANDATORY: Article Introduction exists before first H2 section",
  "RECOMMENDED: Each complex H2 has intro paragraph before H3s",
  "CONDITIONAL: H3 subsections when H2 >400 words or multiple subtopics",
- "NATURAL FLOW: H1 → Article Intro → H2 (+ H2 intro + H3s when needed) → Conclusion",
+ "NATURAL FLOW (informational articles): H1 → Article Intro → H2 (+ H2 intro + H3s when needed) → Conclusion; service, local, product and GBP pages follow service_page_formula",
  "QUALITY CHECK: Structure supports readability and user experience"
  ],
  "content_depth_requirements": [
- "Introduction: Hook + overview + keyword integration (12-15% of total)",
+ "Introduction (informational articles only): direct answer + overview + keyword integration (12-15% of total)",
  "H2 sections: Main topics with detailed H3 breakdowns (25-30% each)",
  "H3 subsections: Specific points with examples (100-200 words each)",
- "Conclusion: Summary + actionable next steps (10-15% of total)"
+ "Conclusion (informational articles only): takeaway + actionable next steps (10-15% of total); service, local, product and GBP pages have no conclusion and end on the booking block"
  ]
  }
  },
@@ -259,11 +261,11 @@
  "when_to_use": "300-800 words, need speed, draft content, time constraints",
  "user_prompt": "[หัวข้อ] | [X] คำ | single_pass",
  "CRITICAL:_IMPROVED_STRUCTURE_REQUIREMENTS": {
- "mandatory_article_introduction": "MUST include Article Introduction (10-12%) before first H2 - NO EXCEPTIONS",
+ "mandatory_article_introduction": "Informational articles: MUST include Article Introduction (10-12%) before first H2, no exceptions within articles. Service, local, product and GBP pages skip it and follow enhanced_single_pass.CRITICAL:_IMPROVED_STRUCTURE_REQUIREMENTS.service_page_formula",
  "h2_intro_paragraph": "RECOMMENDED: Brief H2 intro (30-50 words) before H3s when applicable",
  "conditional_h3_usage": "CONDITIONAL: Use H3 when H2 >300 words or multiple points (optimized for speed)",
  "streamlined_structure": "PRIORITY: Efficient but logical flow - context before details",
- "structure_formula": "H1 → Article Intro → H2 (+ brief H2 intro + H3s when needed) → Conclusion",
+ "structure_formula": "Informational articles: H1 → Article Intro → H2 (+ brief H2 intro + H3s when needed) → Conclusion. Service, local, product and GBP pages: enhanced_single_pass.CRITICAL:_IMPROVED_STRUCTURE_REQUIREMENTS.service_page_formula",
  "validation_checkpoint": "Check for basic logical flow while maintaining speed"
  },
  "trade_offs": [
@@ -278,7 +280,7 @@
  "Time-sensitive content"
  ],
  "improved_structure_enforcement": {
- "article_intro_requirement": "Even in fastest mode, Article Introduction is MANDATORY before H2 sections",
+ "article_intro_requirement": "Even in fastest mode, an informational article needs its Article Introduction before H2 sections; service, local, product and GBP pages open with business name, service and price instead (service_page_formula, facts_over_puffery R15)",
  "conditional_h2_intro": "Brief H2 intro recommended for complex sections",
  "flexible_h3_usage": "Use H3s when content complexity requires subdivision, not mandatory for simple H2s",
  "quality_floor": "Speed mode maintains natural flow and basic structure",
@@ -487,43 +489,42 @@
  "writing_patterns": [
  "Avoid robotic transitions and formal academic language",
  "Use varied paragraph lengths and natural rhythm",
- "Include personal observations and industry-specific insights",
- "Employ conversational connectors and human speech patterns",
+ "Include observations the client can stand behind: named methods, real numbers, cases from the fact sheet",
+ "Let the order of events carry the flow (เริ่มจาก, จากนั้น, ระหว่างนั้น) instead of connector words",
  "Maintain authentic tone throughout without artificial formality"
  ],
  "human_authenticity_techniques": {
  "sentence_variation": {
- "mix_structures": "Combine short punchy sentences with longer flowing ones",
- "natural_breaks": "Use ellipses, dashes, and natural pauses",
- "conversational_fragments": "Include incomplete thoughts and natural speech patterns",
- "emotional_punctuation": "Use exclamation marks and question marks naturally"
+ "mix_structures": "Combine short punchy sentences with longer flowing ones; every sentence still carries a fact, an answer or a step (facts_over_puffery R15)",
+ "natural_breaks": "Use sentence length and paragraph breaks for rhythm; no em dash, no pipe and no ellipsis in published copy",
+ "emotional_punctuation": "Question marks belong to real questions (FAQ, question headings of articles); no exclamation marks in service, local or product copy"
  },
  "content_humanization": {
- "personal_experience": "Include phrases like 'ในประสบการณ์ของผม', 'จากที่เคยเจอมา'",
+ "first_hand_facts": "Use first-hand facts the client supplied (jobs done, years in business, a real case, the method used) in the brand's own voice. Never invent experience and never write a gendered first person such as 'ในประสบการณ์ของผม' unless the named author really wrote it",
  "real_examples": "Use specific, verifiable examples rather than generic ones",
- "industry_slang": "Include natural industry terminology and colloquialisms",
- "cultural_references": "Add Thai cultural context and local references",
- "conversational_asides": "Include parenthetical thoughts and side comments"
+ "industry_terms": "Use the terms customers and the trade really use; define a term once where the reader may not know it",
+ "cultural_references": "Add Thai cultural context and local references when they help the reader decide (district names, local landmarks)",
+ "conversational_asides": "An aside is allowed only when it carries a fact (a condition, an exception, a cost); cut asides that only add voice"
  },
  "structural_humanization": {
- "non_linear_flow": "Don't always follow perfect logical progression",
- "natural_digressions": "Allow for small tangents that add value",
  "varied_section_lengths": "Mix short and long sections naturally",
- "organic_conclusions": "End sections naturally rather than formulaically"
+ "organic_conclusions": "End sections on the next fact or the next step rather than a restatement",
+ "decision_path_order": "Order sections by the reader's decision path. Service and local pages: service and price, method, warranty and conditions, area and booking. Articles: intro, H2 sections, conclusion, FAQ as in writing_modes (facts_over_puffery R15)",
+ "no_digressions": "No tangents in main content; side information goes to the supplementary zone or is cut"
  }
  },
  "thai_specific_humanization": {
  "natural_thai_expressions": [
- "แบบนี้เลย",
+ "เริ่มจาก",
+ "จากนั้น",
+ "ระหว่างนั้น",
+ "หลังจากนั้น",
+ "ถ้า...ให้...",
+ "แต่",
+ "ส่วน",
+ "เช่น",
  "ก็คือ",
- "อย่างที่บอก",
- "ตามที่เห็น",
- "ลองดูนะ",
- "อันนี้สำคัญ",
- "ส่วนนี้",
- "จริงๆแล้ว",
- "หลายคนอาจสงสัย",
- "ต้องยอมรับ"
+ "อย่างที่บอก"
  ],
  "avoid_ai_thai_patterns": [
  "ในบทความนี้เราจะ",
@@ -561,57 +562,51 @@
  "**ตอบ:**"
  ],
  "conversational_transitions": [
- "เอาล่ะ",
  "มาดูกันต่อ",
- "พูดถึง...แล้ว",
- "อีกเรื่องหนึ่ง",
- "ลองมาดู",
  "เรื่องถัดมา",
- "ส่วนนี้น่าสนใจ",
- "อีกจุดที่น่าสนใจ",
- "แล้วก็มี"
+ "ลองมาดู",
+ "พูดถึง...แล้ว",
+ "อีกเรื่องหนึ่ง"
  ],
  "dynamic_conclusion_heading_system": {
- "methodology": "CRITICAL: CRITICAL: ห้ามใช้ 'สรุป' หรือคำที่คล้ายกัน - เลือกหัวข้อตามบริบทของเนื้อหาอย่างเคร่งครัด",
+ "methodology": "CRITICAL: ห้ามใช้ 'สรุป' หรือคำที่คล้ายกัน หัวข้อปิดต้องบอกขั้นตอนถัดไปที่ทำได้จริงพร้อม central entity อ่านหัวข้ออย่างเดียวแล้วรู้ว่าจะได้อะไร (R15, R17) ห้ามหัวข้อลอยที่ใช้ได้กับทุกบทความ เช่น 'ก้าวแรกสู่ความเชี่ยวชาญ', 'มาสร้างอนาคตกัน', 'การตัดสินใจที่ฉลาด', 'ข้อคิดสุดท้าย'",
  "content_type_based_headings": {
+ "pattern": "[ขั้นตอนถัดไป] + [central entity] + [ตัวเลขหรือเงื่อนไขถ้ามี] แทน [X] ด้วยคำจริงของหน้า",
+ "service_local": [
+ "วิธีจองคิว[บริการ] [พื้นที่]",
+ "เตรียมอะไรก่อนช่างมา[บริการ]",
+ "ช่องทางติดต่อและเวลาทำการ[ชื่อบริการ]"
+ ],
  "health_medical": [
- "ความปลอดภัยที่ควรรู้",
- "เริ่มต้นดูแลตัวเอง",
- "ก้าวแรกสู่สุขภาพที่ดี",
- "เลือกวิธีที่เหมาะกับคุณ"
+ "สัญญาณที่ต้องพบแพทย์เรื่อง[X]",
+ "ดูแลตัวเองหลัง[X]ใน [N] วันแรก",
+ "เลือกวิธีรักษา[X]ตามอาการ"
  ],
  "business_finance": [
- "การตัดสินใจที่ฉลาด",
- "วางแผนการลงทุน",
- "เตรียมความพร้อม",
- "ขั้นตอนสู่ความสำเร็จ"
+ "เอกสารที่ต้องเตรียมก่อน[X]",
+ "[N] ขั้นตอนเริ่ม[X]",
+ "ตัวเลขที่ต้องเช็กก่อนตัดสินใจ[X]"
  ],
  "technology_howto": [
- "นำไปปรับใช้ในชีวิตจริง",
- "เริ่มต้นจากจุดนี้",
- "ก้าวแรกสู่ความเชี่ยวชาญ",
- "พัฒนาทักษะของคุณ"
+ "เริ่มใช้[X]จากขั้นแรก",
+ "ตั้งค่า[X]ให้ทำงานในครั้งแรก",
+ "แก้ปัญหาที่เจอบ่อยหลังติดตั้ง[X]"
  ],
  "lifestyle_review": [
- "ปรับปรุงชีวิตให้ดีขึ้น",
- "เลือกสิ่งที่เหมาะกับคุณ",
- "ระวังก่อนตัดสินใจ",
- "ข้อคิดสุดท้าย"
+ "เลือก[X]ตามงบและการใช้งาน",
+ "ระวังอะไรก่อนซื้อ[X]",
+ "[X]รุ่นไหนเหมาะกับใคร"
  ],
  "educational_guide": [
- "พัฒนาความรู้ต่อไป",
- "มาสร้างอนาคตกัน",
- "ผลลัพธ์ที่จะได้รับ",
- "เอาความรู้นี้ไปใช้"
+ "ฝึก[X]ต่อจากบทนี้",
+ "แบบฝึกหัด[X]ที่ทำได้วันนี้",
+ "แหล่งเรียน[X]ขั้นต่อไป"
  ]
  },
  "positive_alternatives": [
- "ประเด็นสำคัญ",
- "จะเห็นได้ว่า",
- "สิ่งที่ควรจำ",
- "ข้อคิดสุดท้าย",
- "น่าจะเป็นอย่างไรต่อไป",
- "เริ่มต้นจากจุดนี้"
+ "[X]ได้ผลเมื่อ[เงื่อนไขหลักของบทความ]",
+ "สิ่งที่ต้องจำก่อน[X]",
+ "เริ่ม[X]จากจุดนี้"
  ],
  "avoid_overly_friendly": [
  "มาเริ่มดูแลตัวเองกัน",
@@ -623,7 +618,10 @@
  "มาเก็บความรู้นี้ไว้กัน"
  ],
  "selection_criteria": "พิจารณาจากหัวข้อหลัก, เนื้อหาใน H2, และวัตถุประสงค์ของบทความ เลือกหัวข้อที่สื่อถึง call-to-action หรือ next step อย่างเป็นธรรมชาติ"
- }
+ },
+ "natural_thai_expressions_note": "คำบอกลำดับและเงื่อนไขที่ทำให้ไทยลื่นโดยไม่ต้องใช้คำเชื่อมฟุ่มเฟือย ข้อดีกับข้อจำกัดเชื่อมด้วย 'แต่' ไม่ใช่ 'และ' (R16) คำที่เอาออกเพราะเป็นคำเกริ่นที่ลบแล้วไม่มีอะไรหาย: 'หลายคนอาจสงสัย', 'จริงๆแล้ว', 'ต้องยอมรับ', 'ลองดูนะ', 'อันนี้สำคัญ', 'แบบนี้เลย', 'ตามที่เห็น', 'ส่วนนี้'",
+ "avoid_ai_thai_patterns_also": "รวมทุกคำในรายการ filler_openers ของ facts_over_puffery ใน thai-language-quality-standards.json",
+ "conversational_transitions_note": "ใช้ได้ในบทความให้ข้อมูลและโพสต์โซเชียลเท่านั้น และต้องตามด้วยข้อเท็จจริงทันที หน้า service, local และ product ไม่ใช้คำเปลี่ยนเรื่อง ให้หัวข้อทำหน้าที่แทน 'เอาล่ะ', 'ส่วนนี้น่าสนใจ', 'อีกจุดที่น่าสนใจ', 'แล้วก็มี' ถูกเอาออก"
  }
  },
  "h1_headline_creation": {
@@ -643,12 +641,13 @@
  "double_check": "Verify headline contains zero AI patterns and sounds conversational like human speech"
  },
  "natural_headline_approaches": [
- "Question-based: ใช้คำถามที่ผู้อ่านสงสัยจริง",
+ "Question-based: ใช้คำถามที่ผู้อ่านสงสัยจริง (บทความให้ข้อมูล)",
+ "Takeaway: หัวข้อเป็นข้อสรุปของส่วนนั้น เช่น 'ลูกค้าจาก AI สร้างรายได้ให้ธุรกิจได้จริงแล้ว' แล้วพิสูจน์ด้วยตัวเลขในย่อหน้าแรก ไม่ใช่ป้ายหัวเรื่อง 'ผลลัพธ์จาก AI' (R17)",
+ "Fact statement: [บริการหรือสินค้า] + [พื้นที่หรือรุ่น] + [ตัวเลขหลักหนึ่งตัว] สำหรับหน้า service, local และ product เช่น 'ล้างแอร์ดอนเมือง หลักสี่ สายไหม เริ่ม 500 บาท' (R17)",
  "Problem-solution: เริ่มด้วยปัญหาแล้วสแกนหาทางแก้",
- "Conversational: ใช้ภาษาพูดคุยธรรมชาติ",
  "Curiosity-driven: สร้างความอยากรู้โดยไม่ใช้ clickbait",
- "Direct benefit: บอกผลลัพธ์ที่ได้รับโดยตรง",
- "Personal experience: ใช้มุมมองประสบการณ์จริง"
+ "Direct benefit: บอกผลลัพธ์ที่ได้รับเป็นตัวเลขหรือเงื่อนไขที่ตรวจได้",
+ "First-hand: ใช้มุมมองจากงานจริงของลูกค้าเมื่อมีข้อเท็จจริงรองรับ"
  ],
  "h1_optimization_standards": {
  "character_length": {
@@ -690,13 +689,13 @@
  },
  "h1_examples_by_topic": {
  "health_wellness": [
- "ผมร่วง ผมบาง แก้ไขได้จริงหรือ? วิธีใดได้ผลมากที่สุด (53 ตัวอักษร)",
+ "ผมร่วง ผมบาง แก้ได้ไหม และวิธีไหนมีงานวิจัยรองรับ (49 ตัวอักษร)",
  "ลดน้ำหนักไม่โยโย่ มีวิธีไหนที่ใช้ได้จริงแล้วไม่อันตราย (58 ตัวอักษร)",
  "นอนไม่หลับทุกคืนแล้วเหนื่อยตลอดเวลา เกิดจากอะไรและแก้ยังไง (65 ตัวอักษร)"
  ],
  "business_finance": [
- "เริ่มธุรกิจออนไลน์ด้วยเงินหมื่นเดียว เป็นไปได้มากกว่าที่คิด (61 ตัวอักษร)",
- "ลงทุนหุ้นมือใหม่ ขั้นตอนไหนสำคัญที่สุดถึงจะไม่ขาดทุน (59 ตัวอักษร)"
+ "เริ่มธุรกิจออนไลน์ด้วยเงิน 10,000 บาท ต้องจ่ายค่าอะไรบ้าง (57 ตัวอักษร)",
+ "ลงทุนหุ้นมือใหม่ ต้องเช็กอะไรก่อนซื้อหุ้นตัวแรก (47 ตัวอักษร)"
  ]
  }
  },
@@ -728,6 +727,7 @@
  "ใช้คำถามหรือความรู้สึกที่ผู้อ่านมีจริง",
  "หลีกเลี่ยงคำศัพท์โคลิเช่ เช่น 'คู่มือ', 'ฉบับสมบูรณ์'",
  "สร้างความอยากรู้โดยไม่ over-promise",
+ "หัวข้อหน้า service, local และ product บอกข้อเท็จจริง ปิดเนื้อหาแล้วอ่านแค่หัวข้อต้องได้คำตอบ",
  "ใช้ภาษาสนทนาธรรมชาติแทนการเขียนเป็นทางการ"
  ]
  },
@@ -871,7 +871,7 @@
  },
  "service_page_template": {
  "structure_requirements": {
- "service_overview": "แนะนำบริการและประโยชน์หลักในย่อหน้าแรก",
+ "service_overview": "ย่อหน้าแรกเปิดด้วยชื่อธุรกิจ บริการ และราคาพร้อมขอบเขตจาก fact sheet (R13)",
  "service_details": "รายละเอียดบริการ วิธีการดำเนินการ",
  "benefits_features": "ข้อดีและคุณสมบัติเด่นของบริการ",
  "process_timeline": "ขั้นตอนการให้บริการและระยะเวลา",
@@ -880,26 +880,27 @@
  "call_to_action": "การเรียกร้องให้ติดต่อหรือสั่งซื้อ"
  },
  "heading_hierarchy": {
- "h1_format": "บริการ[service name] + สำหรับ[target audience] + ใน[location ถ้ามี]",
+ "h1_format": "[บริการ] + [พื้นที่หรือรุ่น] + [ตัวเลขหลักหนึ่งตัวจาก fact sheet] (R17) เช่น 'ล้างแอร์ติดผนัง บางนา ลาดพร้าว เริ่ม 500 บาท' ชื่อแบรนด์อยู่ใน H1 เฉพาะหน้าแรก",
  "h2_sections": [
- "รายละเอียดบริการ",
- "ขั้นตอนการดำเนินการ",
- "แพ็กเกจและราคา",
- "ผลงานและรีวิว"
+ "ค่าบริการ[X]และ[ขอบเขต] เช่น 'ค่าล้างแอร์ติดผนังและสิ่งที่รวมในราคา 500 บาท'",
+ "วิธี[X]และ[วิธีกันปัญหา] เช่น 'วิธีล้างแอร์แบบฉีดน้ำแรงดันและการคลุมผ้ากันน้ำหยด'",
+ "เงื่อนไขรับประกัน[X] [ระยะ] เช่น 'เงื่อนไขรับประกันงานล้างแอร์ 30 วัน'",
+ "เขต FAQ: คำถามก่อนจอง[X] (หัวข้อคำถามได้เฉพาะในเขตนี้ วางก่อนบล็อกจอง หรือซ้ำบรรทัดจองหลัง FAQ)",
+ "พื้นที่ให้บริการและวิธีจอง[X] เช่น 'พื้นที่ให้บริการและวิธีจองล้างแอร์ บางนา ลาดพร้าว' จบที่ช่องทางจองและเวลาทำการ ไม่ปิดด้วยย่อหน้าสรุป"
  ],
  "h3_subsections": "แยกตามประเภทบริการหรือแพ็กเกจ"
  },
  "content_elements": {
  "problem_solution": "ระบุปัญหาและวิธีแก้ไขที่บริการนำเสนอ",
- "unique_value": "จุดเด่นที่แตกต่างจากคู่แข่ง",
- "expertise_proof": "แสดงความเชี่ยวชาญและประสบการณ์",
+ "unique_value": "จุดต่างที่ตรวจได้หนึ่งข้อจาก fact sheet: วิธีทำ เงื่อนไข หรือหลักฐาน ไม่ใช่คำลอยอย่าง บริการดี หรือ ช่างมีประสบการณ์ (R13)",
+ "expertise_proof": "หลักฐานที่ตรวจได้จาก fact sheet เท่านั้น: ปีที่เปิด จำนวนงาน ใบอนุญาต วิธีทำที่ระบุได้ ไม่มีใน fact sheet ก็ตัด ห้ามแต่งตัวเลขหรือประสบการณ์ (R13, R14)",
  "social_proof": "คำรับรองลูกค้า รีวิว หรือสถิติ",
  "guarantee_assurance": "การรับประกันหรือข้อมูลให้ความมั่นใจ"
  },
  "conversion_optimization": {
  "clear_cta": "ใส่ CTA ที่ชัดเจนในทุกส่วนสำคัญ",
  "contact_info": "ข้อมูลติดต่อที่เข้าถึงง่าย",
- "urgency_scarcity": "สร้างความเร่งด่วนเมื่อเหมาะสม",
+ "urgency_scarcity": "ใส่เฉพาะเมื่อ fact sheet มีโปรโมชันที่มีวันหมดเขต โดยระบุวันที่และเงื่อนไขตามจริง ไม่มีก็ไม่ใส่ ห้ามแต่งจำนวนที่ว่างหรือเวลาจำกัด (R13, R14)",
  "trust_signals": "ใส่สัญลักษณ์ความน่าเชื่อถือ"
  },
  "seo_optimization": {
@@ -919,19 +920,21 @@
  "purchase_information": "ข้อมูลการสั่งซื้อและราคา"
  },
  "heading_hierarchy": {
- "h1_format": "[Product Name] + [Key Benefit] + สำหรับ[target user]",
+ "h1_format": "[ชื่อสินค้าและรุ่น] + [สเปกหรือขนาด] + [ตัวเลขหลักหนึ่งตัวจาก fact sheet] (R17) เช่น 'เครื่องฟอกอากาศ [รุ่น] ห้อง 40 ตร.ม. ราคา 4,990 บาท' ชื่อแบรนด์ร้านอยู่ใน H1 เฉพาะหน้าแรก",
  "h2_sections": [
- "คุณสมบัติเด่น",
- "วิธีการใช้งาน",
- "ข้อมูลจำเพาะ",
- "รีวิวจากผู้ใช้",
- "การสั่งซื้อ"
+ "ราคา[รุ่น]และ[สิ่งที่รวมในราคา] เช่น 'ราคา[รุ่น] 4,990 บาท รวมไส้กรอง 1 ชุด'",
+ "สเปก[รุ่น] [ตัวเลขหลัก] เช่น 'สเปก[รุ่น] กรองฝุ่น PM2.5 ห้อง 40 ตร.ม.'",
+ "วิธีใช้[รุ่น]และ[วิธีกันปัญหา] เช่น 'วิธีใช้[รุ่น]และรอบเปลี่ยนไส้กรองทุก 6 เดือน'",
+ "เงื่อนไขรับประกัน[รุ่น] [ระยะ]และการคืนสินค้า เช่น 'เงื่อนไขรับประกัน[รุ่น] 1 ปีและการคืนภายใน 7 วัน'",
+ "หลักฐานที่ตรวจได้ (ใส่เมื่อ fact sheet มีตัวเลข) เช่น 'คะแนนรีวิว[รุ่น] 4.7 จาก 320 รีวิว'",
+ "เขต FAQ: คำถามก่อนสั่ง[รุ่น] (หัวข้อคำถามได้เฉพาะในเขตนี้ วางก่อนบล็อกสั่งซื้อ หรือซ้ำบรรทัดสั่งซื้อหลัง FAQ)",
+ "การจัดส่งและช่องทางสั่งซื้อ[รุ่น] เช่น 'ส่งทั่วกรุงเทพใน 2 วันและสั่งทาง LINE' จบที่ช่องทางสั่งซื้อและเวลาทำการ"
  ],
  "h3_subsections": "แยกตามฟีเจอร์หรือประเภทการใช้งาน"
  },
  "content_elements": {
  "problem_solving": "ระบุปัญหาที่ผลิตภัณฑ์แก้ไข",
- "unique_selling_points": "จุดขายเด่นที่แตกต่างจากคู่แข่ง",
+ "unique_selling_points": "จุดต่างที่ตรวจได้จาก fact sheet: สเปก ตัวเลข เงื่อนไขรับประกัน หรือหลักฐาน ไม่ใช่คำลอยอย่าง คุณภาพสูง (R13)",
  "technical_details": "ข้อมูลเทคนิคที่จำเป็น",
  "usage_scenarios": "สถานการณ์การใช้งานจริง",
  "safety_warnings": "ข้อควรระวังในการใช้งาน (ถ้ามี)"
@@ -952,21 +955,23 @@
  },
  "local_service_page_template": {
  "structure_requirements": {
- "local_introduction": "แนะนำบริการในพื้นที่และความเชี่ยวชาญท้องถิ่น",
+ "local_introduction": "ย่อหน้าแรกเปิดด้วยชื่อธุรกิจ บริการ เขตที่รับงาน และราคาพร้อมขอบเขตจาก fact sheet (R13)",
  "service_area": "ระบุพื้นที่ให้บริการชัดเจน",
- "local_expertise": "แสดงความรู้และประสบการณ์ในพื้นที่",
- "community_involvement": "การมีส่วนร่วมในชุมชนท้องถิ่น",
+ "local_expertise": "ข้อเท็จจริงในพื้นที่จาก fact sheet เท่านั้น เช่น 'รับงานใน[เขต] [จำนวน] งานตั้งแต่ [ปี]' ไม่มีก็ตัด ห้ามแต่ง (R13, R14)",
+ "community_involvement": "ใส่เฉพาะกิจกรรมในชุมชนที่ fact sheet ระบุ (ชื่อกิจกรรม ปี สถานที่) ไม่มีก็ตัดส่วนนี้ ห้ามแต่ง (R13, R14)",
  "local_testimonials": "คำรับรองจากลูกค้าในพื้นที่",
  "contact_directions": "ข้อมูลติดต่อและการเดินทาง",
  "operating_hours": "เวลาทำการและวันหยุด"
  },
  "heading_hierarchy": {
- "h1_format": "บริการ[service] ใน[location] + [key benefit/differentiator]",
+ "h1_format": "[บริการ] + [เขตหรือย่าน] + [ตัวเลขหลักหนึ่งตัวจาก fact sheet] (R17) เช่น 'ล้างแอร์ ลาดพร้าว บางกะปิ เริ่ม 500 บาท' ชื่อแบรนด์อยู่ใน H1 เฉพาะหน้าแรก",
  "h2_sections": [
- "บริการในพื้นที่",
- "ความเชี่ยวชาญท้องถิ่น",
- "พื้นที่ให้บริการ",
- "ติดต่อเรา"
+ "ค่าบริการ[X]ใน[เขต]และ[ขอบเขต] เช่น 'ค่าล้างแอร์ในลาดพร้าวและสิ่งที่รวมในราคา 500 บาท'",
+ "วิธี[X]และ[วิธีกันปัญหา] เช่น 'วิธีล้างแอร์แบบฉีดน้ำแรงดันและการคลุมผ้ากันน้ำหยด'",
+ "เงื่อนไขรับประกัน[X] [ระยะ] เช่น 'เงื่อนไขรับประกันงานล้างแอร์ 30 วัน'",
+ "หลักฐานที่ตรวจได้ในพื้นที่ (ใส่เมื่อ fact sheet มีข้อมูล) เช่น 'งานล้างแอร์ในลาดพร้าว 1,200 งานตั้งแต่ 2562'",
+ "เขต FAQ: คำถามก่อนจอง[X]ใน[เขต] (หัวข้อคำถามได้เฉพาะในเขตนี้ วางก่อนบล็อกจอง หรือซ้ำบรรทัดจองหลัง FAQ)",
+ "พื้นที่ให้บริการและวิธีจอง[X] เช่น 'พื้นที่ให้บริการและวิธีจองล้างแอร์ ลาดพร้าว บางกะปิ วังทองหลาง' จบที่ช่องทางจองและเวลาทำการ"
  ],
  "h3_subsections": "แยกตามเขต/อำเภอ/จังหวัดที่ให้บริการ"
  },
@@ -1034,22 +1039,22 @@
  ]
  },
  "service_content": {
+ "_rule": "CTA มาจาก fact sheet เท่านั้น: ช่องทางจองและเวลาทำการ ใช้ urgency_cta เฉพาะเมื่อ fact sheet มีโปรโมชันที่มีวันหมดเขต ไม่มีก็ไม่ใช้ ห้ามแต่งจำนวนที่ว่าง ส่วนลด เวลาจำกัด หรือบริการที่ไม่คิดเงิน (facts_over_puffery R13, R14)",
  "consultation_cta": [
- "จองคำปรึกษาฟรี 30 นาที",
- "รับใบเสนอราคาฟรีวันนี้",
- "ปรึกษาผู้เชี่ยวชาญโดยไม่มีค่าใช้จ่าย"
+ "จอง[บริการ]ทาง [ช่องทางจองจาก fact sheet] [วันและเวลาทำการ] เช่น 'จองล้างแอร์ทาง LINE @[ไอดี] ทุกวัน 8:00 ถึง 18:00'",
+ "ขอใบเสนอราคา[บริการ]ทาง [ช่องทาง] ตอบภายใน [เวลาตอบกลับจาก fact sheet]",
+ "โทร [เบอร์] นัดช่างดูหน้างาน ค่าตรวจ [ค่าตรวจหรือเงื่อนไขจาก fact sheet]"
  ],
  "urgency_cta": [
- "โปรโมชั่นจำกัดเวลา - จองวันนี้",
- "เหลือที่ว่างเพียง [number] ท่าน",
- "ได้รับส่วนลดพิเศษก่อน [date]"
+ "ราคาโปรโมชัน [ราคา] บาท ถึงวันที่ [วันหมดเขตจาก fact sheet] จองทาง [ช่องทาง]",
+ "[เงื่อนไขโปรโมชันจาก fact sheet] สำหรับงานที่จองก่อน [วันที่]"
  ]
  },
  "product_content": {
  "purchase_cta": [
- "สั่งซื้อเลยวันนี้ - จัดส่งฟรี",
- "เพิ่มลงตะกร้าก่อนหมดสต็อก",
- "ลองใช้ฟรี 14 วัน - ไม่มีผูกมัด"
+ "สั่ง[รุ่น]ทาง [ช่องทาง] ค่าส่ง [ค่าส่งจาก fact sheet]",
+ "สั่งก่อน [เวลาตัดรอบ] ส่งถึงภายใน [จำนวนวันจาก fact sheet] วัน",
+ "คืน[รุ่น]ได้ภายใน [จำนวนวัน] วันตามเงื่อนไขใน fact sheet"
  ],
  "comparison_cta": [
  "เปรียบเทียบแพ็กเกจทั้งหมด",
@@ -1165,7 +1170,7 @@
  "First-hand knowledge and personal involvement",
  "Real-world application and testing evidence",
  "Specific examples and authentic insights",
- "Personal anecdotes and detailed usage"
+ "First-hand cases and usage details the client supplied (what was done, where, the measured result), never invented"
  ],
  "expertise_indicators": [
  "Technical accuracy and depth of knowledge",
@@ -1216,23 +1221,23 @@
  },
  "iterative_humanization": {
  "per_section_variation": {
- "opening_styles": "Vary how each section begins (question, statistic, story, statement)",
+ "opening_styles": "Open each section with its answer or a fact from the fact sheet (a number, a condition, a step) and vary the sentence form; no story openers and no invented scenes (facts_over_puffery R15)",
  "transition_methods": "Use different connection techniques between paragraphs",
- "example_types": "Mix personal experiences, case studies, industry data",
+ "example_types": "Use first-hand facts the client supplied (named cases, the method used, measured numbers) and cited industry data; never invent experience, cases or numbers (R13, R14)",
  "writing_rhythm": "Alternate between short punchy and longer flowing paragraphs"
  },
  "natural_flow_techniques": {
- "conversational_bridges": "Use phrases like 'เอาล่ะ มาดูกัน', 'อีกเรื่องหนึ่งที่สำคัญ'",
- "personal_interjections": "Include thoughts like 'ในประสบการณ์ที่ผมเจอ'",
+ "conversational_bridges": "No filler bridges such as 'เอาล่ะ มาดูกัน' or 'อีกเรื่องหนึ่งที่สำคัญ'; link paragraphs by the real order of the facts with sequence words such as 'ก่อนล้าง', 'จากนั้น', 'ระหว่างรอ' (R16)",
+ "personal_interjections": "First-hand statements only when the client supplied them, attributed and checkable, e.g. 'ช่างของร้านล้างแอร์ในลาดพร้าว 1,200 งานตั้งแต่ 2562' from the fact sheet; never an invented first-person anecdote such as 'ในประสบการณ์ที่ผมเจอ' (R13, R16)",
  "reader_engagement": "Ask direct questions and provide immediate answers",
- "organic_tangents": "Allow natural side points that add value"
+ "organic_tangents": "No tangents in main content; a useful side fact goes to the supplementary zone or is cut (R16, structural_humanization.no_digressions)"
  }
  },
  "ai_detection_prevention": {
  "section_level_checks": {
  "avoid_formulaic_starts": "Never begin sections identically",
  "vary_conclusion_styles": "End sections differently each time",
- "mix_sentence_structures": "Combine fragments, compound, and complex sentences",
+ "mix_sentence_structures": "Vary sentence length with complete simple, compound and complex sentences; no fragments (R16)",
  "natural_keyword_integration": "Keywords appear organically in context"
  },
  "content_authenticity_markers": {
@@ -1461,21 +1466,20 @@
  "keyword_placement_thai": {
  "beginning_preferred": "Place primary Thai keywords at beginning for maximum impact",
  "location_integration": "Natural location integration: '[บริการ] + [ใน] + [location]' pattern",
- "brand_positioning": "Brand name can be at end in Thai titles without losing effectiveness"
+ "brand_positioning": "Brand name goes in the homepage title only, as its first element (mandatory_output_rules.title_tag_brand_policy); never at the end of any other title"
  },
  "thai_terms": {
  "professional": [
- "มืออาชีพ",
- "ผู้เชี่ยวชาญ",
- "ผู้ชำนาญ",
- "คุณภาพสูง"
+ "ประสบการณ์ [จำนวน] ปี",
+ "ใบรับรอง [ชื่อใบรับรอง]",
+ "วุฒิบัตร [สาขา]",
+ "รับประกัน [ระยะ]"
  ],
  "urgency": [
- "24/7",
- "เร่งด่วน",
- "ฉับพลัน",
- "ทันที",
- "สำคัญ"
+ "24/7 (เมื่อเปิดจริง)",
+ "ช่างถึงใน [เวลา]",
+ "รับงานวันเดียวกันเมื่อจองก่อน [เวลา]",
+ "ส่งภายใน [จำนวน] วัน"
  ],
  "location": [
  "ใน[จังหวัด]",
@@ -1484,22 +1488,36 @@
  "ท้องถิน",
  "[พื้นที่]"
  ]
+ },
+ "thai_terms_avoid_vague": {
+ "note": "Vague claims under facts_over_puffery R13: never use them as title or description terms. Fill the fact slots from the client fact sheet or drop the term. Full lists: facts_over_puffery.claim_words in thai-language-quality-standards.json",
+ "professional": [
+ "มืออาชีพ",
+ "ผู้เชี่ยวชาญ",
+ "ผู้ชำนาญ",
+ "คุณภาพสูง"
+ ],
+ "urgency": [
+ "เร่งด่วน",
+ "ฉับพลัน",
+ "ทันที",
+ "สำคัญ"
+ ]
  }
  },
  "keyword_placement": "beginning_preferred",
  "location_importance": "high",
  "professional_terms": [
- "Professional",
- "Expert",
- "Specialist",
- "Certified"
+ "Certified [standard]",
+ "[N] years in [trade]",
+ "Licensed [licence]",
+ "[N] jobs since [year]"
  ],
  "urgency_terms": [
- "24/7",
- "Emergency",
- "Fast",
- "Immediate",
- "Same Day"
+ "24/7 (when true)",
+ "Same day if booked before [time]",
+ "On site in [N] minutes",
+ "Ships in [N] days"
  ],
  "local_modifiers": [
  "Near Me",
@@ -1528,6 +1546,43 @@
  },
  "thai_emotional_triggers": {
  "positive": [
+ "ลด [บาท] บาท",
+ "ราคาเริ่ม [ราคา] บาท",
+ "ผ่าน [ชื่อมาตรฐานความปลอดภัย]",
+ "คืนเงินภายใน [จำนวน] วัน",
+ "จองทาง [ช่องทาง] เปิด [เวลา]"
+ ],
+ "urgency": [
+ "ถึง [วันที่สิ้นสุด]",
+ "ช่างถึงใน [เวลา]",
+ "เหลือ [จำนวน] ที่ตามสต็อกจริง",
+ "ส่งภายใน [จำนวน] วัน",
+ "คิวว่างวันที่ [วันที่]"
+ ],
+ "trust": [
+ "รีวิว [คะแนน] จาก [จำนวน] รีวิว",
+ "รับรอง [ชื่อมาตรฐาน]",
+ "รับประกัน [ระยะ]",
+ "ก่อตั้งปี [ปี]",
+ "[ชื่อรางวัล] ปี [ปี]"
+ ]
+ },
+ "advanced_thai_features": {
+ "character_validation": {
+ "critical_check": "การนับตัวอักษรไทย ใช้กติกาเดียวกับสกิล `meta-basics-lite` เท่านั้น คือ สระบน สระล่าง และวรรณยุกต์ นับเป็นตัวอักษร 1 ตัวเสมอ ทั้ง title, meta description และ H1 ห้ามใช้ NFD normalization และห้ามตัดอักขระประกอบออกจากการนับ",
+ "zero_width_characters": "การนับตัวอักษรไทย ใช้กติกาเดียวกับสกิล `meta-basics-lite` เท่านั้น คือ สระบน สระล่าง และวรรณยุกต์ นับเป็นตัวอักษร 1 ตัวเสมอ ทั้ง title, meta description และ H1 ห้ามใช้ NFD normalization และห้ามตัดอักขระประกอบออกจากการนับ",
+ "validation_tools": "Verify with Google SERP Preview Tool or Meta Tag Analyzer for actual SERP display",
+ "manual_verification": "Verify character-based meta tags using SERP preview tools if needed (meta-tags.json v3.7 handles optimization)"
+ },
+ "display_optimization": {
+ "font_rendering": "Character-based counting system (50-60 chars title, 140-160 chars description) per meta-tags.json v3.7",
+ "mobile_display": "Test Thai meta tags on mobile devices - target 50-60 chars for titles, 140-160 chars for descriptions",
+ "serp_preview": "Use SERP preview tools that support Thai Unicode for accurate character-based visualization"
+ }
+ },
+ "thai_emotional_triggers_avoid_vague": {
+ "note": "Vague claims under facts_over_puffery R13: never use them as title or description terms. Fill the fact slots from the client fact sheet or drop the term. Full lists: facts_over_puffery.claim_words in thai-language-quality-standards.json. Urgency must come from a real end date, response time or stock count, never invented scarcity",
+ "positive": [
  "ประหยัด",
  "คุ้มค่า",
  "ปลอดภัย",
@@ -1548,19 +1603,6 @@
  "ยาวนาน",
  "คุณภาพ"
  ]
- },
- "advanced_thai_features": {
- "character_validation": {
- "critical_check": "การนับตัวอักษรไทย ใช้กติกาเดียวกับสกิล `meta-basics-lite` เท่านั้น คือ สระบน สระล่าง และวรรณยุกต์ นับเป็นตัวอักษร 1 ตัวเสมอ ทั้ง title, meta description และ H1 ห้ามใช้ NFD normalization และห้ามตัดอักขระประกอบออกจากการนับ",
- "zero_width_characters": "การนับตัวอักษรไทย ใช้กติกาเดียวกับสกิล `meta-basics-lite` เท่านั้น คือ สระบน สระล่าง และวรรณยุกต์ นับเป็นตัวอักษร 1 ตัวเสมอ ทั้ง title, meta description และ H1 ห้ามใช้ NFD normalization และห้ามตัดอักขระประกอบออกจากการนับ",
- "validation_tools": "Verify with Google SERP Preview Tool or Meta Tag Analyzer for actual SERP display",
- "manual_verification": "Verify character-based meta tags using SERP preview tools if needed (meta-tags.json v3.7 handles optimization)"
- },
- "display_optimization": {
- "font_rendering": "Character-based counting system (50-60 chars title, 140-160 chars description) per meta-tags.json v3.7",
- "mobile_display": "Test Thai meta tags on mobile devices - target 50-60 chars for titles, 140-160 chars for descriptions",
- "serp_preview": "Use SERP preview tools that support Thai Unicode for accurate character-based visualization"
- }
  }
  },
  "call_to_action": "required",
@@ -1571,10 +1613,10 @@
  },
  "professional_language": "required",
  "emotional_triggers": [
- "Save",
- "Discover",
- "Transform",
- "Achieve"
+ "Save [amount]",
+ "From [price]",
+ "[warranty term] warranty",
+ "Book via [channel]"
  ]
  },
  "scoring_weights": {

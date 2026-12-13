@@ -14,8 +14,8 @@
     "Brand names (Nike, Adidas → actual brands from client's industry)",
     "Technical terms (FG, AG, SG → industry-specific technical terms)",
     "Features/benefits (กระชับเท้า, ควบคุมลูกแม่น → product-specific benefits)",
-    "CTAs (ไซต์ครบ, พร้อมส่ง → industry-appropriate CTAs like บริการด่วน, ปรึกษาฟรี)",
-    "Value propositions (ของแท้ 100% → industry-relevant USPs like มาตรฐานสากล, รับประกันผล)"
+    "CTAs (ไซต์ครบ, พร้อมส่ง → industry-appropriate CTAs that state a fact or an action from the client fact sheet, like จองคิวทาง LINE [ไอดี], เปิด [เวลา], ปรึกษาครั้งแรก [ราคา] บาท; never a vague promise such as บริการด่วน (facts_over_puffery R13))",
+    "Value propositions (ของแท้ 100% → industry-relevant checkable USPs from the client fact sheet, like รับรอง [ชื่อมาตรฐาน], รับประกัน [ระยะ], ทันตแพทย์วุฒิบัตร [สาขา]; never มาตรฐานสากล or รับประกันผล without the named standard or written term (facts_over_puffery R13))"
   ],
   "homepage": {
     "url_pattern": "/",
@@ -24,7 +24,7 @@
     "title_format": "{{BRAND_NAME}} [Primary Value Proposition] [Key Product/Service Categories] [Unique Selling Point]",
     "website_brand_in_title": "REQUIRED - must be FIRST element in title",
     "h1_format": "[Brand Tagline or Value Proposition Statement]",
-    "h1_note": "Focus on value proposition, not just brand name repetition",
+    "h1_note": "Focus on value proposition, not just brand name repetition. The homepage is the only page type whose H1 may carry {{BRAND_NAME}} (facts_over_puffery R17). Every claim in it is a checkable fact from the client fact sheet (facts_over_puffery R13)",
     "psychological_frameworks": {
       "recommended": [
         "promise_benefit",
@@ -32,7 +32,7 @@
       ],
       "framework_priority": "Use both core frameworks: promise_benefit (value proposition + USP) + use_numbers (categories, years in business, quantity).",
       "application": "Brand name FIRST (required), then main benefit, specific numbers (categories, years, quantity), end with specific USP.",
-      "example_application": "{{BRAND_NAME}} (brand required) + รองเท้าฟุตบอลของแท้ 100% (promise_benefit: authenticity) + ทุกแบรนด์ดัง Nike Adidas Puma (specific brand names showing variety) + จัดส่งฟรีทั่วไทย (promise_benefit: free shipping)",
+      "example_application": "{{BRAND_NAME}} (brand required) + รองเท้าฟุตบอลของแท้ 100% (promise_benefit: authenticity) + Nike Adidas Puma [จำนวน] รุ่น (specific brand names and a model count instead of ทุกแบรนด์ดัง) + จัดส่งฟรีทั่วไทย (promise_benefit: free shipping)",
       "specificity_note": "Homepage uses specificity via exact brand names (Nike Adidas Puma) and specific value props (100%, free shipping). Apply as a quality, not a separate framework.",
       "avoid": [
         "urgency",
@@ -43,9 +43,9 @@
     },
     "example": {
       "url": "/",
-      "title": "{{BRAND_NAME}} รองเท้าฟุตบอลของแท้ 100% ทุกแบรนด์ดัง Nike Adidas Puma จัดส่งฟรีทั่วไทย",
-      "h1": "ร้านรองเท้าฟุตบอลและอุปกรณ์กีฬาครบวงจร ของแท้ มั่นใจได้",
-      "description": "{{BRAND_NAME}} ผู้จำหน่ายรองเท้าฟุตบอลและอุปกรณ์กีฬาครบวงจร ของแท้ 100% จากแบรนด์ชั้นนำ Nike, Adidas, Puma, Mizuno รองเท้าสตั๊ด FG, AG, SG และรองเท้าฟุตซอล ไซต์ครบทุกรุ่น ให้บริการมืออาชีพมาตั้งแต่ปี 2010 จัดส่งฟรีทั่วไทย รับประกันคุณภาพ ช้อปออนไลน์ง่าย ปลอดภัย"
+      "title": "{{BRAND_NAME}} รองเท้าฟุตบอลของแท้ 100% Nike Adidas Puma [จำนวน] รุ่น จัดส่งฟรีทั่วไทย",
+      "h1": "{{BRAND_NAME}} ร้านรองเท้าฟุตบอล Nike Adidas Puma [จำนวน] รุ่น ส่งฟรีเมื่อซื้อครบ [บาท]",
+      "description": "{{BRAND_NAME}} ร้านรองเท้าฟุตบอลและอุปกรณ์กีฬา Nike, Adidas, Puma, Mizuno รองเท้าสตั๊ด FG, AG, SG และรองเท้าฟุตซอล [จำนวน] รุ่น ไซต์ [ช่วงไซต์] เปิดขายตั้งแต่ปี [ปี] ส่งฟรีเมื่อซื้อครบ [บาท] เปลี่ยนไซต์ได้ภายใน [จำนวน] วัน"
     }
   },
   "product_pages": {
@@ -75,9 +75,9 @@
     },
     "example": {
       "url": "/products/nike-mercurial-superfly-9-elite-fg",
-      "title": "Nike Mercurial Superfly 9 Elite FG รองเท้าฟุตบอล ของแท้ กระชับเท้า ควบคุมลูกแม่น ไซต์ครบ",
+      "title": "Nike Mercurial Superfly 9 Elite FG รองเท้าฟุตบอล ของแท้ ส่วนบน Flyknit ไซต์ 39 ถึง 45",
       "h1": "Nike Mercurial Superfly 9 Elite FG",
-      "description": "รองเท้าฟุตบอล Nike Mercurial Superfly 9 Elite FG ของแท้ 100% เทคโนโลยี Flyknit กระชับเท้า ควบคุมลูกได้แม่นยำ พื้นรองเท้า FG เหมาะสนามหญ้าธรรมชาติ ไซต์ 39-45 พร้อมส่ง จัดส่งฟรีทั่วไทย ช้อปออนไลน์ที่ {{BRAND_NAME}}"
+      "description": "รองเท้าฟุตบอล Nike Mercurial Superfly 9 Elite FG ของแท้ 100% ส่วนบน Flyknit น้ำหนัก [ตัวเลข] กรัม พื้นรองเท้า FG เหมาะสนามหญ้าธรรมชาติ ไซต์ 39-45 พร้อมส่ง จัดส่งฟรีทั่วไทย ช้อปออนไลน์ที่ {{BRAND_NAME}}"
     },
     "brand_clarification": {
       "product_brand": "Nike, Adidas (brand of product being sold) - include in title naturally",
@@ -101,7 +101,7 @@
       ],
       "framework_priority": "Use first 2-3 only (promise_benefit + use_numbers are core, ask_questions optional if space allows)",
       "application": "Category name first, promise main benefits, add numbers (quantity/variety), optionally ask question to engage",
-      "example_application": "รองเท้าฟุตบอล (category) + คุณภาพสูง ทนทาน กระชับเท้า (promise_benefit: quality + benefits) + ทุกแบรนด์ดัง Nike Adidas Puma (use_numbers implied: multiple brands) + ไซต์ครบ พร้อมส่ง (promise_benefit: availability)",
+      "example_application": "รองเท้าฟุตบอล (category) + พื้น FG AG SG ส่วนบน [วัสดุ] (promise_benefit: a checkable stud and material fact from the fact sheet, never คุณภาพสูง or ทนทาน, facts_over_puffery R13) + Nike Adidas Puma [จำนวน] รุ่น (use_numbers: model count from the catalogue) + ไซต์ [ช่วงไซต์] พร้อมส่ง (promise_benefit: availability)",
       "optional_enhancement": "If title <52 chars after core frameworks, add: ask_questions pattern ('แบบไหนดีสุด') or specific brand examples (Nike Adidas Puma vs 'ทุกแบรนด์').",
       "avoid": [
         "urgency",
@@ -112,9 +112,9 @@
     },
     "example": {
       "url": "/category/football-boots",
-      "title": "รองเท้าฟุตบอล คุณภาพสูง ทนทาน กระชับเท้า ทุกแบรนด์ดัง ไซต์ครบ พร้อมส่ง",
+      "title": "รองเท้าฟุตบอล Nike Adidas Puma [จำนวน] รุ่น พื้น FG AG SG ไซต์ [ช่วงไซต์] พร้อมส่ง",
       "h1": "รองเท้าฟุตบอล",
-      "description": "รองเท้าฟุตบอลคุณภาพสูง ครบทุกแบรนด์ดัง Nike, Adidas, Puma, Mizuno ทั้งรองเท้าสตั๊ด FG, AG, SG และรองเท้าฟุตซอล ของแท้ 100% กระชับเท้า ทนทาน ไซต์ครบทุกรุ่น จัดส่งฟรีทั่วไทย ช้อปออนไลน์ที่ {{BRAND_NAME}}"
+      "description": "รองเท้าฟุตบอล Nike, Adidas, Puma, Mizuno [จำนวน] รุ่น ทั้งรองเท้าสตั๊ด FG, AG, SG และรองเท้าฟุตซอล ราคา [ราคาต่ำสุด] ถึง [ราคาสูงสุด] บาท ไซต์ [ช่วงไซต์] ส่งฟรีเมื่อซื้อครบ [บาท] สั่งออนไลน์ที่ {{BRAND_NAME}}"
     },
     "brand_clarification": {
       "product_brands": "Nike, Adidas, etc. - mention in description to show variety",
@@ -134,9 +134,9 @@
         "brand_order_rule": "Product brand FIRST, then collection name (Nike Max Voltage, NOT Max Voltage Nike)",
         "example": {
           "url": "/collection/nike-max-voltage",
-          "title": "Nike Max Voltage รองเท้าฟุตบอล คอลเลกชันใหม่ ดีไซน์โดดเด่น เทคโนโลยีสูง พร้อมส่ง",
+          "title": "Nike Max Voltage รองเท้าฟุตบอล คอลเลกชันใหม่ [จำนวน] รุ่น ส่วนบน [ชื่อเทคโนโลยี] พร้อมส่ง",
           "h1": "Nike Max Voltage",
-          "description": "Nike Max Voltage รองเท้าฟุตบอลคอลเลกชันใหม่ล่าสุด ดีไซน์โดดเด่นสะดุดตา เทคโนโลยี Nike ล้ำสมัย กระชับเท้า ควบคุมลูกได้แม่นยำ ของแท้ 100% ไซต์ครบ จัดส่งฟรีทั่วไทย ช้อปออนไลน์ที่ {{BRAND_NAME}}"
+          "description": "Nike Max Voltage รองเท้าฟุตบอลคอลเลกชัน [เดือนปีที่วางขาย] [จำนวน] รุ่น ส่วนบน [ชื่อเทคโนโลยี] พื้น FG และ AG ของแท้ 100% ไซต์ [ช่วงไซต์] ส่งฟรีเมื่อซื้อครบ [บาท] สั่งออนไลน์ที่ {{BRAND_NAME}}"
         },
         "brand_clarification": {
           "product_brand": "Nike, Adidas (in collection name 'Nike Max Voltage') - YES in title",
@@ -154,21 +154,21 @@
         "examples": {
           "new_arrivals": {
             "url": "/new-arrivals",
-            "title": "รองเท้าฟุตบอลของใหม่ล่าสุด คอลเลกชัน %%currentyear%% ทุกแบรนด์ดัง พร้อมส่ง",
+            "title": "รองเท้าฟุตบอลของใหม่ล่าสุด คอลเลกชัน %%currentyear%% Nike Adidas Puma พร้อมส่ง",
             "h1": "สินค้าใหม่ล่าสุด",
-            "description": "รองเท้าฟุตบอลและอุปกรณ์กีฬารุ่นใหม่ล่าสุด %%currentyear%% จาก Nike, Adidas, Puma คอลเลกชันใหม่ เทคโนโลยีล่าสุด ดีไซน์ทันสมัย ของแท้ 100% อัปเดตสินค้าใหม่ทุกสัปดาห์ พร้อมส่งทันที"
+            "description": "รองเท้าฟุตบอลและอุปกรณ์กีฬารุ่นใหม่ %%currentyear%% จาก Nike, Adidas, Puma เข้าใหม่ [จำนวน] รุ่นในเดือนนี้ ของแท้ 100% อัปเดตสินค้าใหม่ทุกสัปดาห์ พร้อมส่ง"
           },
           "bestsellers": {
             "url": "/bestsellers",
-            "title": "รองเท้าฟุตบอลขายดี ยอดนิยม รุ่นฮิต มั่นใจได้ รีวิวดี ราคาโดน",
+            "title": "รองเท้าฟุตบอลขายดี [จำนวน] รุ่น รีวิว [คะแนน] จาก [จำนวน] รีวิว ราคาเริ่ม [ราคา] บาท",
             "h1": "สินค้าขายดี ยอดนิยม",
-            "description": "รองเท้าฟุตบอลขายดีที่สุด ยอดนิยมสูงสุด ทุกรุ่นที่คนเลือกซื้อมากที่สุด มั่นใจได้ในคุณภาพ รีวิวดี คะแนนสูง Nike Mercurial, Adidas Predator, Puma Future รุ่นฮิตแห่งปี ราคาคุ้มค่า"
+            "description": "รองเท้าฟุตบอลขายดี [จำนวน] รุ่น เรียงตามยอดขาย [ช่วงเวลา] Nike Mercurial, Adidas Predator, Puma Future รีวิวเฉลี่ย [คะแนน] จาก [จำนวน] รีวิว ราคาเริ่ม [ราคา] บาท ไซต์ [ช่วงไซต์] พร้อมส่ง"
           },
           "sale": {
             "url": "/sale",
-            "title": "โปรโมชั่นรองเท้าฟุตบอล ลดราคาสูงสุด 50% ของแท้ มีประกัน จำนวนจำกัด",
+            "title": "โปรโมชั่นรองเท้าฟุตบอล ลดราคาสูงสุด 50% ของแท้ มีประกัน ถึง [วันที่สิ้นสุด]",
             "h1": "โปรโมชั่นพิเศษ ลดราคา",
-            "description": "โปรโมชั่นพิเศษ รองเท้าฟุตบอลและอุปกรณ์กีฬาลดราคา 20-50% ของแท้ทุกชิ้น มีประกัน รุ่นยอดนิยม แบรนด์ดัง Nike, Adidas, Puma จำนวนจำกัด โปรจบเร็ว รีบช้อปก่อนหมด"
+            "description": "โปรโมชั่นรองเท้าฟุตบอลและอุปกรณ์กีฬาลดราคา 20-50% ถึง [วันที่สิ้นสุด] ของแท้ทุกชิ้น รับประกัน [ระยะ] Nike, Adidas, Puma [จำนวน] รุ่นที่ร่วมรายการ"
           }
         }
       }
@@ -217,7 +217,7 @@
         "url": "/blog/how-to-choose-football-boots",
         "title": "วิธีเลือกรองเท้าฟุตบอลให้เหมาะกับสนาม ครบทุกเทคนิค FG AG SG TF",
         "h1": "วิธีเลือกรองเท้าฟุตบอลให้เหมาะกับสนาม",
-        "description": "คู่มือเลือกรองเท้าฟุตบอลให้เหมาะกับประเภทสนาม FG, AG, SG, TF ครบทุกเทคนิค เลือกตามรูปเท้า สไตล์การเล่น วิธีดูแลรักษา จากผู้เชี่ยวชาญ เคล็ดลับที่นักฟุตบอลต้องรู้"
+        "description": "คู่มือเลือกรองเท้าฟุตบอลให้เหมาะกับประเภทสนาม FG, AG, SG, TF ครบทุกเทคนิค เลือกตามรูปเท้า สไตล์การเล่น วิธีดูแลรักษา เขียนโดย [ชื่อผู้เขียน] [คุณวุฒิหรือประสบการณ์ที่ตรวจสอบได้]"
       },
       "comparison_article": {
         "url": "/blog/nike-mercurial-vs-adidas-x",
@@ -227,73 +227,73 @@
       },
       "listicle": {
         "url": "/blog/top-10-football-boots-%%currentyear%%",
-        "title": "10 รองเท้าฟุตบอลยอดนิยม %%currentyear%% รุ่นไหนดีที่สุด แนะนำโดยมืออาชีพ",
+        "title": "10 รองเท้าฟุตบอลยอดนิยม %%currentyear%% เทียบน้ำหนัก ราคา พื้นรองเท้า รุ่นไหนเหมาะกับสนามคุณ",
         "h1": "10 รองเท้าฟุตบอลยอดนิยมประจำปี %%currentyear%%",
-        "description": "รวม 10 รองเท้าฟุตบอลยอดนิยมที่สุดในปี %%currentyear%% รุ่นไหนดีที่สุด แนะนำโดยนักฟุตบอลมืออาชีพ ทั้ง Nike, Adidas, Puma, Mizuno วิเคราะห์จุดเด่น ราคา ความคุ้มค่า เหมาะกับนักเตะแบบไหน"
+        "description": "รวม 10 รองเท้าฟุตบอลยอดขายสูงสุดของ [แหล่งข้อมูลยอดขาย] ปี %%currentyear%% จาก Nike, Adidas, Puma, Mizuno เทียบน้ำหนักเป็นกรัม ราคาเป็นบาท และพื้น FG AG SG ทดสอบโดย [ชื่อผู้ทดสอบ] พร้อมบอกว่ารุ่นไหนเหมาะกับนักเตะแบบไหน"
       }
     }
   },
   "trust_credibility_pages": {
     "purpose": "Build trust, establish credibility, provide transparency",
     "user_intent": "Navigational/Informational - checking YOUR business specifically",
-    "website_brand_in_title": "REQUIRED - user came to learn about YOUR brand",
+    "website_brand_in_title": "NEVER (meta-basics-lite and plugin output rule: the brand goes in the title on the homepage only; Google shows the Sitename in the SERP). The brand may sit in the description",
     "h1_format": "[Page Purpose]",
     "subcategories": {
       "legal_policy_pages": {
         "url_pattern": "/privacy-policy, /terms-and-conditions, /cookie-policy, /disclaimer, /refund-policy",
-        "title_format": "[Policy Name] - {{BRAND_NAME}}",
+        "title_format": "[Policy Name] [scope]",
         "example": {
           "url": "/privacy-policy",
-          "title": "นโยบายความเป็นส่วนตัว - {{BRAND_NAME}}",
+          "title": "นโยบายความเป็นส่วนตัว การเก็บและใช้ข้อมูลลูกค้า",
           "h1": "นโยบายความเป็นส่วนตัว",
           "description": "นโยบายความเป็นส่วนตัวของ {{BRAND_NAME}} ครอบคลุมการเก็บรักษา ใช้งาน และปกป้องข้อมูลส่วนบุคคลของลูกค้า เป็นไปตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562"
         }
       },
       "company_pages": {
         "url_pattern": "/about-us, /our-story, /our-team, /team, /careers, /press",
-        "title_format": "[Page Name] - {{BRAND_NAME}} [Key Value/Differentiator]",
+        "title_format": "[Page Name] [Key fact/Differentiator]",
         "example": {
           "url": "/about-us",
-          "title": "เกี่ยวกับเรา - {{BRAND_NAME}} ผู้จำหน่ายอุปกรณ์ฟุตบอลครบวงจรมืออาชีพ",
+          "title": "เกี่ยวกับเรา ร้านอุปกรณ์ฟุตบอลตั้งแต่ปี [ปีก่อตั้ง] [จำนวน] สาขา",
           "h1": "เกี่ยวกับเรา",
-          "description": "{{BRAND_NAME}} ก่อตั้งขึ้นในปี 2010 ด้วยความมุ่งมั่นในการจำหน่ายรองเท้าฟุตบอลและอุปกรณ์กีฬาของแท้ 100% จากแบรนด์ชั้นนำระดับโลก ให้บริการลูกค้ามากกว่า 50,000 คน ด้วยทีมงานมืออาชีพที่เข้าใจความต้องการของนักกีฬาทุกระดับ"
+          "description": "{{BRAND_NAME}} ก่อตั้งในปี 2010 จำหน่ายรองเท้าฟุตบอลและอุปกรณ์กีฬาของแท้จาก Nike, Adidas, Puma ให้บริการลูกค้ามากกว่า 50,000 คน ทีมขาย [จำนวน] คนผ่านการอบรมวัดไซต์เท้าจาก [ชื่อหลักสูตรหรือแบรนด์]"
         }
       },
       "customer_service_pages": {
         "url_pattern": "/contact-us, /contact, /customer-service, /help-center, /help, /support",
-        "title_format": "[Service Name] - {{BRAND_NAME}} [Service Hours/Availability]",
+        "title_format": "[Service Name] [Service Hours/Availability]",
         "example": {
           "url": "/contact-us",
-          "title": "ติดต่อเรา - {{BRAND_NAME}} บริการลูกค้า 7 วัน ตอบไว ช่วยเหลือจริง",
+          "title": "ติดต่อเรา บริการลูกค้า 7 วัน ตอบแชตภายใน [เวลา]",
           "h1": "ติดต่อเรา",
-          "description": "ติดต่อ {{BRAND_NAME}} ผ่านช่องทางที่สะดวก LINE, Facebook, Email, โทรศัพท์ ทีมงานพร้อมให้บริการ จันทร์-อาทิตย์ 9:00-20:00 น. ตอบคำถาม แนะนำสินค้า แก้ไขปัญหา ด้วยความเป็นมืออาชีพ"
+          "description": "ติดต่อ {{BRAND_NAME}} ผ่านช่องทางที่สะดวก LINE, Facebook, Email, โทรศัพท์ ทีมงานพร้อมให้บริการ จันทร์-อาทิตย์ 9:00-20:00 น. ตอบคำถาม แนะนำสินค้า แก้ไขปัญหา ตอบแชตภายใน [เวลา] ในเวลาทำการ"
         }
       },
       "trust_building_pages": {
         "url_pattern": "/testimonials, /customer-reviews, /reviews, /success-stories, /faqs",
-        "title_format": "[Page Name] - {{BRAND_NAME}} [Trust Signal/Social Proof]",
+        "title_format": "[Page Name] [Trust Signal/Social Proof]",
         "example": {
           "url": "/testimonials",
-          "title": "รีวิวจากลูกค้า - {{BRAND_NAME}} มากกว่า 5,000 รีวิว คะแนน 4.9/5",
+          "title": "รีวิวจากลูกค้า มากกว่า 5,000 รีวิว คะแนน 4.9/5",
           "h1": "รีวิวจากลูกค้า",
           "description": "รีวิวจริงจากลูกค้า {{BRAND_NAME}} มากกว่า 5,000 รีวิว คะแนนเฉลี่ย 4.9/5 ความพึงพอใจในคุณภาพสินค้า บริการจัดส่ง และการดูแลลูกค้า อ่านประสบการณ์จริงก่อนตัดสินใจซื้อ"
         }
       },
       "service_information_pages": {
         "url_pattern": "/shipping, /shipping-and-delivery, /delivery, /payment-methods, /returns, /returns-and-exchanges, /order-tracking, /warranty, /guarantee, /authenticity-guarantee",
-        "title_format": "[Service Name] - {{BRAND_NAME}} [Key Benefit]",
+        "title_format": "[Service Name] [Key fact]",
         "examples": {
           "shipping": {
             "url": "/shipping-and-delivery",
-            "title": "การจัดส่งและการคืนสินค้า - {{BRAND_NAME}} จัดส่งฟรีทั่วไทย คืนสินค้าได้ 30 วัน",
+            "title": "การจัดส่งและการคืนสินค้า จัดส่งฟรีทั่วไทย คืนสินค้าได้ 30 วัน",
             "h1": "การจัดส่งและการคืนสินค้า",
-            "description": "{{BRAND_NAME}} จัดส่งฟรีทั่วประเทศไทย ส่งไว 1-3 วันทำการ คืนสินค้าได้ภายใน 30 วัน เปลี่ยนสินค้าได้หากมีปัญหา รับประกันความพึงพอใจ 100% ตรวจสอบสถานะพัสดุได้ตลอดเวลา"
+            "description": "{{BRAND_NAME}} จัดส่งฟรีทั่วประเทศไทย ส่งไว 1-3 วันทำการ คืนสินค้าได้ภายใน 30 วัน เปลี่ยนสินค้าได้หากมีปัญหา ตรวจสอบสถานะพัสดุด้วยเลขพัสดุทาง [ช่องทาง]"
           },
           "authenticity": {
             "url": "/authenticity-guarantee",
-            "title": "รับประกันของแท้ - {{BRAND_NAME}} ของแท้ 100% ตรวจสอบได้ คืนเงินเต็มถ้าปลอม",
+            "title": "รับประกันของแท้ 100% ตรวจสอบได้ คืนเงินเต็มถ้าปลอม",
             "h1": "รับประกันของแท้ 100%",
-            "description": "{{BRAND_NAME}} รับประกันสินค้าของแท้ 100% จากศูนย์จำหน่ายอย่างเป็นทางการ ตรวจสอบได้ทุกชิ้น มีใบรับประกัน หากพบว่าสินค้าไม่ใช่ของแท้ คืนเงินเต็มจำนวนทันที ช้อปได้อย่างมั่นใจ"
+            "description": "{{BRAND_NAME}} รับประกันสินค้าของแท้ 100% จากศูนย์จำหน่ายอย่างเป็นทางการ ตรวจสอบได้ทุกชิ้น มีใบรับประกัน หากพบว่าสินค้าไม่ใช่ของแท้ คืนเงินเต็มจำนวนภายใน [จำนวน] วัน"
           }
         }
       }
@@ -318,21 +318,21 @@
     "examples": {
       "dental_clinic": {
         "url": "/services/dental-implant",
-        "title": "รากฟันเทียม ทันตแพทย์ผู้เชี่ยวชาญ เทคโนโลยีล้ำสมัย ปลอดภัย รับประกัน 10 ปี",
+        "title": "รากฟันเทียม [ยี่ห้อรากฟัน] ทันตแพทย์วุฒิบัตร [สาขา] รับประกัน 10 ปี",
         "h1": "บริการรากฟันเทียม",
-        "description": "{{BRAND_NAME}} คลินิกทันตกรรม บริการรากฟันเทียม โดยทันตแพทย์ผู้เชี่ยวชาญ มากกว่า 15 ปี เทคโนโลยี Implant มาตรฐานสากล ปลอดภัย ไม่เจ็บ รับประกัน 10 ปี ราคาชัดเจน ปรึกษาฟรี ผ่อนได้ 0% นัดหมายง่าย โทร 02-XXX-XXXX"
+        "description": "{{BRAND_NAME}} คลินิกทันตกรรม รากฟันเทียม [ยี่ห้อรากฟัน] โดยทันตแพทย์วุฒิบัตร [สาขา] ประสบการณ์ 15 ปี ราคาเริ่ม [ราคา] บาท รับประกัน 10 ปี ปรึกษาครั้งแรกฟรี ผ่อน 0% [จำนวน] เดือน โทร 02-XXX-XXXX"
       },
       "law_firm": {
         "url": "/services/divorce-consultation",
-        "title": "ปรึกษาคดีหย่า ทนายเชี่ยวชาญคดีครอบครัว ดูแลครบ จากเจรจาจนจบคดี",
+        "title": "ปรึกษาคดีหย่า ทนายคดีครอบครัว ประสบการณ์ 20 ปี ดูแลตั้งแต่เจรจาจนจบคดี",
         "h1": "บริการปรึกษาคดีหย่า",
-        "description": "{{BRAND_NAME}} สำนักงานทนายความ บริการปรึกษาคดีหย่า โดยทนายเชี่ยวชาญคดีครอบครัว ประสบการณ์ 20 ปี ดูแลตั้งแต่เจรจา ยื่นฟ้อง จนจบคดี อัตราชนะคดีสูง ค่าบริการชัดเจน ปรึกษาฟรีครั้งแรก โทร 02-XXX-XXXX"
+        "description": "{{BRAND_NAME}} สำนักงานทนายความ บริการปรึกษาคดีหย่า โดยทนายคดีครอบครัว ประสบการณ์ 20 ปี ดูแลตั้งแต่เจรจา ยื่นฟ้อง จนจบคดี ค่าปรึกษา [ราคา] บาทต่อชั่วโมง ปรึกษาฟรีครั้งแรก โทร 02-XXX-XXXX"
       },
       "digital_marketing": {
         "url": "/services/seo-service",
-        "title": "บริการ SEO ปั้นเว็บขึ้นหน้าแรก Google เพิ่มยอดขาย รับประกันผล",
+        "title": "บริการ SEO วางแผนคีย์เวิร์ด รายงานผลทุกเดือน เริ่ม [ราคา] บาทต่อเดือน",
         "h1": "บริการ SEO",
-        "description": "{{BRAND_NAME}} บริการ SEO มืออาชีพ ปั้นเว็บขึ้นหน้าแรก Google เพิ่มยอดขาย เพิ่มลูกค้า วิเคราะห์คู่แข่ง วางแผนคีย์เวิร์ด รายงานผลทุกเดือน รับประกันผลภายใน 90 วัน ราคาคุ้มค่า ปรึกษาฟรี โทร 098-XXX-XXXX"
+        "description": "{{BRAND_NAME}} บริการ SEO วิเคราะห์คู่แข่ง วางแผนคีย์เวิร์ด แก้ปัญหาเทคนิค รายงานอันดับและทราฟฟิกทุกเดือน แพ็กเกจเริ่ม [ราคา] บาทต่อเดือน สัญญาขั้นต่ำ [จำนวน] เดือน ผลงาน [ชื่อเคสและตัวเลขที่ตรวจสอบได้] ปรึกษาฟรี โทร 098-XXX-XXXX"
       }
     },
     "psychological_frameworks": {
@@ -341,7 +341,7 @@
         "target_audience",
         "use_numbers"
       ],
-      "reasoning": "Service pages need clear benefit promise, audience targeting, and numbers (24/7, same day, 10+ years experience)"
+      "reasoning": "Service pages need clear benefit promise, audience targeting, and numbers (24/7, same day, 10+ years experience), each taken from the client fact sheet and never invented (facts_over_puffery R13)"
     }
   },
   "local_seo_pages": {
@@ -359,21 +359,21 @@
         "examples": {
           "dental_clinic": {
             "url": "/dental-implant/bangkok",
-            "title": "รากฟันเทียม กรุงเทพ ทันตแพทย์ผู้เชี่ยวชาญ มาตรฐานสากล รับประกัน 10 ปี ปรึกษาฟรี",
+            "title": "รากฟันเทียม กรุงเทพ ใกล้ BTS อโศก [ยี่ห้อรากฟัน] รับประกัน 10 ปี ปรึกษาฟรี",
             "h1": "รากฟันเทียม ในกรุงเทพ",
-            "description": "{{BRAND_NAME}} คลินิกทันตกรรม รากฟันเทียม ในกรุงเทพ โดยทันตแพทย์ผู้เชี่ยวชาญ มากกว่า 15 ปี เทคโนโลยี Implant มาตรฐานสากล รับประกัน 10 ปี ราคาชัดเจน ปรึกษาฟรี นัดหมายง่าย ย่านสุขุมวิท ใกล้ BTS อโศก"
+            "description": "{{BRAND_NAME}} คลินิกทันตกรรม รากฟันเทียม ในกรุงเทพ ย่านสุขุมวิท เดิน [ระยะ] เมตรจาก BTS อโศก ทันตแพทย์วุฒิบัตร [สาขา] ประสบการณ์ 15 ปี รากฟัน [ยี่ห้อรากฟัน] ราคาเริ่ม [ราคา] บาท รับประกัน 10 ปี ปรึกษาฟรี"
           },
           "law_firm": {
             "url": "/divorce-lawyer/bangkok",
-            "title": "ทนายหย่า กรุงเทพ เชี่ยวชาญคดีครอบครัว ประสบการณ์สูง ปรึกษาฟรี ค่าบริการชัดเจน",
+            "title": "ทนายหย่า กรุงเทพ คดีครอบครัว ประสบการณ์ 20 ปี ปรึกษาฟรี ค่าปรึกษา [ราคา] บาท",
             "h1": "ทนายหย่า ในกรุงเทพ",
-            "description": "{{BRAND_NAME}} สำนักงานทนายความ ทนายหย่า ในกรุงเทพ เชี่ยวชาญคดีครอบครัว หย่า แบ่งทรัพย์ สิทธิบุตร ประสบการณ์ 20 ปี อัตราชนะคดีสูง ค่าบริการชัดเจน ปรึกษาฟรีครั้งแรก โทร 02-XXX-XXXX"
+            "description": "{{BRAND_NAME}} สำนักงานทนายความ ทนายหย่า ในกรุงเทพ รับคดีครอบครัว หย่า แบ่งทรัพย์ สิทธิบุตร ประสบการณ์ 20 ปี สำนักงานย่าน [ชื่อเขต] ค่าปรึกษา [ราคา] บาทต่อชั่วโมง ปรึกษาฟรีครั้งแรก โทร 02-XXX-XXXX"
           },
           "ac_repair": {
             "url": "/ac-repair/bangkok",
-            "title": "ซ่อมแอร์ กรุงเทพ บริการด่วน 24/7 ช่างมืออาชีพ รับประกัน 6 เดือน ราคาชัดเจน",
+            "title": "ซ่อมแอร์ กรุงเทพ ตรวจเช็ก [ราคา] บาท ช่างถึงใน [เวลา] รับประกัน 6 เดือน",
             "h1": "ซ่อมแอร์ ในกรุงเทพ",
-            "description": "{{BRAND_NAME}} บริการซ่อมแอร์ กรุงเทพ ทุกแบรนด์ ทุกรุ่น ช่างมืออาชีพ มีใบรับรอง บริการด่วน 24 ชั่วโมง ตรวจเช็กฟรี รับประกัน 6 เดือน ราคาชัดเจน ไม่มีค่าแอบแฝง โทร 098-XXX-XXXX"
+            "description": "{{BRAND_NAME}} ซ่อมแอร์ กรุงเทพ เขต [ชื่อเขตที่รับงาน] ซ่อม [ยี่ห้อแอร์ที่รับ] ช่างมีใบรับรอง [ชื่อใบรับรอง] รับงาน [ช่วงเวลาทำการ] ตรวจเช็ก [ราคา] บาท รับประกัน 6 เดือน แจ้งราคาก่อนซ่อม โทร 098-XXX-XXXX"
           }
         }
       },
@@ -381,14 +381,14 @@
         "url_pattern": "/stores/[location], /locations/[area]",
         "primary_goal": "Store location information + local foot traffic",
         "user_intent": "Navigational - finding YOUR physical store",
-        "title_format": "ร้าน[Location/Branch] - {{BRAND_NAME}} [Address Highlight] [Opening Hours]",
-        "website_brand_in_title": "REQUIRED",
-        "h1_format": "{{BRAND_NAME}} สาขา[Location]",
+        "title_format": "ร้าน[Location/Branch] [Address Highlight] [Opening Hours]",
+        "website_brand_in_title": "NEVER (meta-basics-lite and plugin output rule: the brand goes in the title on the homepage only; Google shows the Sitename in the SERP). Put the brand in the description",
+        "h1_format": "[Store type] สาขา[Location] (never {{BRAND_NAME}} in the title, H1 or H2; the brand goes in the description, facts_over_puffery R17)",
         "example": {
           "url": "/stores/siam-square",
-          "title": "ร้านสยามสแควร์ - {{BRAND_NAME}} ใกล้ BTS สยาม เปิดทุกวัน 10:00-22:00",
-          "h1": "{{BRAND_NAME}} สาขาสยามสแควร์",
-          "description": "{{BRAND_NAME}} สาขาสยามสแควร์ ชั้น 3 Siam Center ใกล้ BTS สยาม ทางออก 1 สินค้าครบ มีบริการทดลอง ที่จอดรถสะดวก เปิดทุกวัน 10:00-22:00 น. โทร 02-XXX-XXXX LINE: @brandname"
+          "title": "ร้านรองเท้าฟุตบอล สยามสแควร์ ใกล้ BTS สยาม เปิดทุกวัน 10:00-22:00",
+          "h1": "ร้านรองเท้าฟุตบอล สาขาสยามสแควร์",
+          "description": "{{BRAND_NAME}} สาขาสยามสแควร์ ชั้น 3 Siam Center ใกล้ BTS สยาม ทางออก 1 ลองไซต์ได้ [จำนวน] รุ่น จอดรถฟรี [จำนวน] ชั่วโมงเมื่อซื้อครบ [บาท] เปิดทุกวัน 10:00-22:00 น. โทร 02-XXX-XXXX LINE: @brandname"
         }
       }
     },
@@ -398,7 +398,7 @@
         "target_audience",
         "use_numbers"
       ],
-      "reasoning": "Local pages need benefit (near you, fast service), location targeting, numbers (5 min away, 24/7)"
+      "reasoning": "Local pages need benefit (near you, fast service), location targeting, numbers (5 min away, 24/7), each stated as a checkable fact from the client fact sheet: named district, minutes or metres, hours (facts_over_puffery R13)"
     }
   },
   "critical_rules": {
@@ -408,10 +408,10 @@
       "rule": "These are DIFFERENT brands - don't confuse them!"
     },
     "brand_name_placement": {
-      "homepage": "REQUIRED - {{BRAND_NAME}} must be FIRST element in title, NEVER in H1",
-      "trust_credibility_pages": "REQUIRED - {{BRAND_NAME}} in title after dash, NEVER in H1",
+      "homepage": "REQUIRED - {{BRAND_NAME}} must be FIRST element in title; MAY appear in H1 (the only page type whose H1 may carry it); NEVER in H2 (facts_over_puffery R17)",
+      "trust_credibility_pages": "NEVER {{BRAND_NAME}} in title, H1 or H2 (meta-basics-lite and plugin output rule: the brand goes in the title on the homepage only; Google shows the Sitename in the SERP); the brand belongs in the description",
       "service_pages": "NEVER {{BRAND_NAME}} - user researching service generally",
-      "local_seo_pages": "NEVER {{BRAND_NAME}}: user searches 'service + location', not a brand (exception: store_location_pages CAN have brand)",
+      "local_seo_pages": "NEVER {{BRAND_NAME}}: user searches 'service + location', not a brand (store_location_pages included: the brand goes in the description, NEVER in the title, H1 or H2, facts_over_puffery R17)",
       "product_pages": "NEVER {{BRAND_NAME}} - product brand (Nike/Adidas) only if part of product name",
       "category_pages": "NEVER {{BRAND_NAME}} - focus on category keywords",
       "collection_pages": {
@@ -419,7 +419,7 @@
         "curated_collections": "NO brand at all in title (/bestsellers, /new-arrivals, /sale)"
       },
       "informational_pages": "NEVER {{BRAND_NAME}} - must appear objective for SEO",
-      "h1_rule_all_pages": "NEVER include {{BRAND_NAME}} or any brand suffix in H1 tags (exception: store_location_pages can have brand in H1)"
+      "h1_rule_all_pages": "{{BRAND_NAME}} may appear in the H1 of the homepage only. Every other page type, store_location_pages included, NEVER has {{BRAND_NAME}} or any brand suffix in its H1, and no page ever has it in an H2 (facts_over_puffery R17)"
     },
     "collection_name_format": {
       "correct_order": "Product brand FIRST, then collection name",
@@ -438,16 +438,17 @@
     "cta_variety": {
       "rule": "NEVER use same CTA twice in same batch optimization",
       "rotation_required": "Use 12 varied CTAs from thai_language_quality_standards.alternatives",
-      "exception": "OK to repeat if optimizing single page in isolation"
+      "exception": "OK to repeat if optimizing single page in isolation",
+      "content_rule": "Variety never licenses vague promises. Every CTA states a fact or an action from the client fact sheet: booking channel (จองคิวทาง LINE [ไอดี]), hours (เปิด [เวลา]), warranty term (รับประกัน [ระยะ]), price (ตรวจเช็ก [ราคา] บาท). Rotate different facts, not synonyms of one vague word such as บริการด่วน, มั่นใจได้, รับประกันผล (facts_over_puffery R13)"
     },
     "decision_tree": {
       "question_1": "Is URL = '/' (homepage)?",
       "answer_yes_1": "ADD {{BRAND_NAME}} as first element",
       "question_2": "Is this trust/legal/company page? (/about, /contact, /privacy, /terms, etc.)",
-      "answer_yes_2": "ADD {{BRAND_NAME}}",
+      "answer_yes_2": "NEVER ADD {{BRAND_NAME}} to the title; name the business in the description",
       "question_3": "Is this product/category/collection/blog page?",
       "answer_yes_3": "NEVER ADD {{BRAND_NAME}}",
-      "default": "When in doubt: Is user searching for YOUR brand specifically? YES = add brand, NO = don't add"
+      "default": "Only the homepage title carries {{BRAND_NAME}}"
     }
   },
   "brand_name_and_separator_policy": {
@@ -456,5 +457,5 @@
     "wrong": "บริการรับทำ SEO เพิ่มยอดขาย ติดอันดับ | BIQDADDY",
     "right": "บริการรับทำ SEO เพิ่มยอดขาย ติดอันดับ และรองรับ AI Search"
   },
-  "_lite_note": "Lite edition: the title framework, psychological trigger and click optimization sections of the full file are not included. Per-page-type guidance below is complete."
+  "_lite_note": "Lite edition: the title framework, psychological trigger and click optimization sections of the full file are not included. Per-page-type guidance below is complete. facts_over_puffery R13 to R17 below refers to the block of that name in thai-language-quality-standards.json (this folder); every [slot] is filled from the client fact sheet in client-profile.md or the claim is dropped."
 }

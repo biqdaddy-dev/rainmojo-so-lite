@@ -26,6 +26,10 @@ These override any conflicting guidance below.
   - Wrong: `บริการรับทำ SEO เพิ่มยอดขาย ติดอันดับ | BIQDADDY`
   - Right: `บริการรับทำ SEO เพิ่มยอดขาย ติดอันดับ และรองรับ AI Search`
 - No em dash and no pipe `|` in generated title tags, meta descriptions, headings, or body content and recommendations. Use commas, spaces, the word และ, or rephrase. Markdown table delimiters are exempt because they are structural formatting, not content.
+- เขียนด้วยข้อเท็จจริงแทนคำโฆษณาลอย (R13 ถึง R17 ในบล็อก `facts_over_puffery` ของ `{PLUGIN_ROOT}/skills/rainmojo-so-lite/reference/frameworks/thai-language-quality-standards.json`): คำอ้างเรื่องราคา เวลา คุณภาพ ประสบการณ์ และพื้นที่ ต้องเป็นตัวเลขหรือชื่อที่ตรวจได้จาก fact sheet ใน client-profile.md ไม่มีข้อมูลให้ลบคำนั้นแล้วถามลูกค้า ห้ามแต่งตัวเลขเอง ส่วนคำถามของผู้ค้นที่มีคำลอย เช่น "แอร์รุ่นไหนดีที่สุด" ใช้ได้
+  - Wrong: `ร้านเราบริการดีที่สุด ราคาย่อมเยา ช่างมีประสบการณ์ ใส่ใจทุกงาน`
+  - Right: `[ชื่อร้าน] ล้างแอร์ติดผนังขนาด 9,000 ถึง 24,000 BTU เครื่องละ 500 บาท ใช้เวลา 45 นาที รับประกัน 30 วัน ให้บริการดอนเมือง หลักสี่ และสายไหม จองคิวทาง LINE`
+- หน้า service, local และ product: ย่อหน้าแรกเรียกชื่อธุรกิจ (ไม่ใช่ "เรา") บอกว่าทำอะไร ให้ใคร ที่ไหน และจุดต่างที่ตรวจได้หนึ่งข้อ เรียงข้อเท็จจริงก่อน ปิดด้วย FAQ แล้วบล็อกจอง ไม่มีบทนำแบบบทความและไม่มีหัวข้อสรุป หัวข้อเป็นประโยคข้อเท็จจริง เช่น "ล้างแอร์ติดผนัง 500 บาท รับประกัน 30 วัน" ห้าม "ทำไมต้องเลือกเรา" หรือ "Why Choose Us" บทความใช้หัวข้อคำถามหรือหัวข้อสรุปใจความ และทุกหน้าเรียกสิ่งเดียวด้วยชื่อเดียว
 
 
 Read and execute the agent workflow from [agent.json](agent.json).

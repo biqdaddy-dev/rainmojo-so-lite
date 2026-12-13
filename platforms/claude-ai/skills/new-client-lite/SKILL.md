@@ -134,7 +134,8 @@ Ask all five verbatim:
 1. What is your brand's personality? (Professional, Friendly, Expert, Approachable, etc.)
 2. How formal should your content sound? (Very formal, Professional, Conversational, Casual)
 3. Who is your primary target audience? (Demographics, expertise level, interests)
-4. What makes your business different from competitors?
+4. What is one checkable difference from competitors: a method, a condition, or a proof?
+   (Examples: the cleaning method and how it stops water damage, a warranty with a free re-clean, a job count since a given year. "Good service" or "experienced team" is not an answer.)
 5. What language/region should we optimize for? (American English, British English, Thai, etc.)
 
 Write the answers into brand-guidelines.md and client-profile.md in the new workspace, replacing
@@ -142,6 +143,12 @@ the demo fields rather than sitting beside them. Those two files are the brand s
 other skill reads. A later skill that finds them missing may ask the same five questions as a
 fallback scoped to its own run, but it must not write either file. Leave an unanswered question
 recorded as open in brand-guidelines.md rather than filling it with a guess.
+
+**Fact sheet.** Service, local, product and GBP copy may state only facts from it (`facts_over_puffery` R13 and R14 in
+`reference/frameworks/thai-language-quality-standards.json`). For each service or product ask: price and what it covers, job time
+and how soon the client can start, warranty length and what it covers, areas served by name, booking channel with the exact
+number or LINE ID, booking hours, and one proof (job count, year opened, licence or dated award). Write one fact per line
+under `## Fact sheet` in client-profile.md; record a missing answer as open, never an estimate.
 
 ### Decision rules and shared terms (LITE-013)
 

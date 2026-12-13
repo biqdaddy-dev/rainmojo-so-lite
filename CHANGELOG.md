@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.10.0 (2026-12-14)
+
+### สิ่งที่ผู้ใช้จะเห็น
+
+- บทความและหน้าบริการที่เขียนได้ บอกราคา เวลา ประกัน และพื้นที่เป็นตัวเลขจริงแทนคำโฆษณาลอย
+- หัวข้อบอกใจความได้ในตัว อ่านแค่หัวข้อก็รู้เรื่อง ทั้งหน้าบริการ บทความ และโพสต์
+- ตอนเริ่มลูกค้าใหม่ ระบบถามจุดต่างที่พิสูจน์ได้และข้อมูลจริงของร้าน เพื่อใช้เขียนทุกหน้า
+
+### Under the hood
+
+- Facts over puffery from rainmojo-so 3.30.0 (LITE-017, after RSO-049). Lite has no authorship-rules skill, so
+  the rules live in one new block, `facts_over_puffery` in `reference/frameworks/thai-language-quality-standards.json`,
+  keeping the full edition's ids R13 to R17: business description opens with the business name and one checkable
+  difference (R13), facts first on service pages with FAQ then booking (R15), one name per thing (R16), headings as a
+  question, a takeaway or a fact statement with the brand in the H1 on the homepage only (R17). Article intro and
+  conclusion rules apply to articles only. A searcher's question that contains a claim word is exempt.
+- `seo-content-creation-lite`, `content-draft-lite`, `seo-heading-matrix-lite`, `meta-basics-lite`,
+  `seo-local-seo-lite`, `seo-content-enhancement-lite` and `new-client-lite` carry the rules; examples that presented
+  puffery as good copy became fact slots such as `[ราคา] บาท` and `รับประกัน [ระยะ]`. The new-client interview asks for
+  one checkable difference and a short fact sheet saved in `client-profile.md`.
+- Conflicts removed: `page-type-specific-optimization.json` put the brand in trust, about, contact, legal and store
+  page titles, and `seo-content-creation-lite` allowed the brand at the end of any title; both now keep it on the
+  homepage title only, matching `meta-basics-lite`.
+
 ## 2.9.0 (2026-11-23)
 
 ### สิ่งที่ผู้ใช้จะเห็น
