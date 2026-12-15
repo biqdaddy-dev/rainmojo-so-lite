@@ -1,17 +1,17 @@
 """Local delivery inventory. Generated from SO source and per-edition policies."""
 EDITION = "lite"
-VERSION = "2.11.1"
+VERSION = "2.11.2"
 FILES = {
     "agent_readiness_lite.py": "77a55ccdbd1f203f7d827f86bc89996165baeba68c3375294d1fc834d32b876e",
-    "agent_web.py": "d5178b85c3c02e6251d3e94f8fe97bed3706b309237a8600c5fe0bd1625d0d0d",
+    "agent_web.py": "e74b447d7d30ae160ad499b5522c08ecaedfea3e130934a5f748c9aa43ff5397",
     "page_analyzer.py": "d60ed9267a32a5e4d845b6f6ecf4f7f87d74748d379ede9eea7b9bec85a6a587",
     "robots_generator.py": "bafe39154f78887f2c7908b8bf8da9d03d1d731b3865d891d5da8dd8b4c1f513",
     "schema_validator.py": "c7ddeaf49e34b8d300672a0805b889ebc6bf4bb11f8a1f1227b27ed7ebaf17c5",
     "scope_gate.py": "8b233ec7ded90c24dd283058efd304e4f4c728e6ef599419b27bbea85b8927fa",
     "sitemap_parser.py": "a13612ec19efa67f990cb8e3f2bf17c773e237553404fb019deddb612548a299",
-    "so_contract.py": "a5b7582117fd62c390ed34eb7a57010ec16b6132a13f3dfc0df91c299048b388",
-    "so_export.py": "6162cd81e4d2abd77c081ef69710f4b447ccb68316f3bb83ac351476d68e3731",
-    "so_export_template.py": "55b1664bae676fbe7640f1e399e0e686bbb666ce060742e76647cb4cb5f47a89",
+    "so_contract.py": "da7fd97b6b8d80d4a392007d2b3c2be1fe0781e19e41bae3e1834bde61b1d954",
+    "so_export.py": "bf8504efe1571153e967698f40ab9eb455236f7e4bedbd08dbe4734b0772c585",
+    "so_export_template.py": "3f2e8e33041f62874f8285a9827fe4a645ff9cbf0a1701704ec96ec1b12deb6f",
     "so_extend.py": "7a97ed2fe93c444c7e2203e98ff9f8545486ade2a8ac66ed9c9f0ad390e7987c",
     "so_extend_review.py": "722275e82c546e99e0c42795674d51644964f9fb332ccf54db773d2c8370848c",
     "so_google.py": "d4effbd3f0d936f1351a79a97bb1cf3b4ab26c59cb7d39385535ac5c950ec146",

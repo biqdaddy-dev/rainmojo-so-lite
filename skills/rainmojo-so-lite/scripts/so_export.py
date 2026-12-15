@@ -17,7 +17,7 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
-from so_contract import fingerprint
+from so_contract import display_rows, fingerprint
 from so_export_template import HEADING_TH, report_html
 
 KEYS = ("metric", "value", "unit", "coverage", "source_ref")
@@ -105,6 +105,11 @@ def validate(report):
         source = Grid()
         source.feed(report["html"])
         source.close()
+        lang = report.get("display_language")
+        if lang is not None:
+            if lang not in ("th", "en") or (lang == "th") != (columns[0] == "รายการ"):
+                raise ValueError("Unexpected display language")
+            rows = display_rows(rows, lang)
         if source.rows != [[display(v) for v in row] for row in [columns, *rows]]:
             raise ValueError("HTML cells differ from the table")
     except (TypeError, KeyError, IndexError) as exc:
@@ -179,7 +184,7 @@ def spreadsheet(columns, rows):
 
     book = Workbook()
     sheet = book.active
-    sheet.title = "Evidence"
+    sheet.title = "ผลการตรวจ" if columns[0] == "รายการ" else "Evidence"
     sheet.freeze_panes = "B2"
     sheet.sheet_view.showGridLines = False
     widths = [34, 21, 23, 26, 42]
@@ -272,7 +277,7 @@ def slides(columns, rows, digest, thai):
             PP_ALIGN.LEFT,
         )
         title(
-            f"{digest[:12]}     /     {index:02d} of {len(pages):02d}",
+            (f"หน้า {index:02d} จาก {len(pages):02d}" if thai else f"Page {index:02d} of {len(pages):02d}"),
             8.1,
             4.75,
             13,
