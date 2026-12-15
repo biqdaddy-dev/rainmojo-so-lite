@@ -124,6 +124,23 @@ def render(rows, lang):
         for r in rows
     ]
     body = "".join(cells(row, "td") for row in grid)
+    notice = ""
+    if any(str(row[0]).startswith("agent_web.") for row in grid):
+        notice = ("ตรวจความพร้อมสำหรับ AI จาก HTML ที่ให้มา ยังไม่ได้ทดลองทำรายการจริง "
+                  "ควรตั้งชื่อปุ่มและช่องกรอกให้ชัดเจน การไม่พบ WebMCP ไม่ทำให้เสียคะแนน"
+                  if lang == "th" else "Local HTML only. Label controls and fields. "
+                  "Agent actions have not been tested. WebMCP is optional.")
+        notice = "<p>" + notice + "</p>"
+        advice = {
+            "unnamed_controls": ("ใส่ชื่อที่สื่อความหมายให้ปุ่มและลิงก์", "Name each control and link"),
+            "unlabelled_fields": ("ใส่ป้ายกำกับช่องกรอกที่ผูกกับช่องนั้น", "Associate each input with its label"),
+            "clickable_non_buttons": ("ใช้ปุ่มหรือลิงก์ที่กดด้วยแป้นพิมพ์ได้", "Use keyboard-operable buttons or links"),
+            "incomplete_forms": ("ตรวจชื่อและคำอธิบายฟอร์ม WebMCP ที่ยังไม่ครบ", "Review incomplete WebMCP form declarations"),
+        }
+        for key, value, *_ in grid:
+            label = advice.get(str(key).removeprefix("agent_web.")) if str(key).startswith("agent_web.") else None
+            if label and type(value) is int and value > 0:
+                notice += f"<p>{label[lang != 'th']} ({value})</p>"
     title = "หลักฐานการวัดผล" if lang == "th" else "Measurement evidence"
     header = cells(labels[lang], "th")
     doc = (
@@ -131,7 +148,7 @@ def render(rows, lang):
         f"<title>{title}</title><style>body{{margin:5%;font:16px/1.6 system-ui;color:#132e33}}"
         "table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.7rem;border-bottom:1px solid #ccd}"
         "th{background:#123941;color:white}main{overflow:auto}@media print{main{overflow:visible}tr{break-inside:avoid}}"
-        f"</style><h1>{title}</h1><main><table><thead>{header}</thead><tbody>{body}</tbody></table></main></html>"
+        f"</style><h1>{title}</h1>{notice}<main><table><thead>{header}</thead><tbody>{body}</tbody></table></main></html>"
     )
     return {
         "card": {r["metric"]: r["value"] for r in rows},

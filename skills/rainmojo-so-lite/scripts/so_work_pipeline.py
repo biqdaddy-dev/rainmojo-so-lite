@@ -12,6 +12,7 @@ from so_site_search import property_contains
 SKILLS = {
     "baseline": "technical-audit",
     "crawl": "technical-audit",
+    "agent_web": "aiso-agent-readiness",
     "compare": "compare",
     "gsc": "seo-website-overview",
     "page_plan": "seo-keyword-clustering",
@@ -26,6 +27,8 @@ LOCKED = {"op", "site", "workspace_id", "site_id", "before", "after", "gsc",
 
 
 def aggregate(key, result):
+    if key == "agent_web":
+        return result["metrics"]
     if key in ("baseline", "crawl"):
         return {"checked": result["checked"], "pending": result["pending"]}
     if key == "compare":
@@ -87,6 +90,12 @@ def pipeline(p, run, edition, space):
             require("property" not in args or args["property"] == prop, "Wrong property")
         if key in ("baseline", "crawl", "compare"):
             args["site"] = site
+        if key == "agent_web":
+            args.update(workspace_id=binding["workspace_id"], site_id=binding["site_id"], site=site)
+            if "pages" not in args:
+                require("crawl" in results and tasks["crawl"].get("pages"), "Supply local HTML snapshots")
+                deps = ("crawl",)
+                args["pages"] = tasks["crawl"]["pages"]
         if key == "compare":
             args.update(before=results["baseline"], after=results["crawl"])
         if key == "page_plan":

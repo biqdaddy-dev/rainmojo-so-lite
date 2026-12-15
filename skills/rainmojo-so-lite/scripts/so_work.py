@@ -17,7 +17,7 @@ from so_contract import RULE_VERSION, Workspace, evidence, render, verify
 
 OUTCOMES = [
     ("ค้นหาเครื่องมือ", "find tools", "capabilities"),
-    ("ความพร้อมเอเจนต์", "agent readiness", "ai_evidence"),
+    ("ความพร้อมเอเจนต์", "agent readiness", "agent_web"),
     ("ตรวจทั้งเว็บ", "site audit", "crawl"),
     ("แหล่งลิงก์", "backlinks", "link_review"),
     ("ตรวจ Bing", "IndexNow", "index_plan"),
@@ -78,7 +78,7 @@ def capabilities():
         + SITE
         + UX
         + MORE
-        + ["report", "schema", "route", "capabilities", "pipeline"]
+        + ["report", "schema", "route", "capabilities", "pipeline", "agent_web"]
         + (FULL if EDITION == "full" else []),
         wordpress="draft_only" if EDITION == "lite" else "approved_plan",
         budget="disabled unless locally configured",
@@ -90,6 +90,8 @@ def capabilities():
 def route(q):
     if not isinstance(q, str):
         raise ValueError("Text is required")
+    if any(term in q.casefold() for term in ("webmcp", "modern web guidance", "ai-ready web", "เว็บพร้อมสำหรับ ai", "ตรวจเว็บสำหรับ ai", "เว็บสมัยใหม่", "ai agent readiness")):
+        q += " agent readiness"
     matched = [(f"U{i:02d}", op) for i, (th, en, op) in enumerate(OUTCOMES, 1)
                if any(v.casefold() in q.casefold() for v in (th, en))]
     if len(matched) > 1:
@@ -154,6 +156,10 @@ def run(p, space=None):
     if op == "pipeline":
         from so_work_pipeline import pipeline
         return pipeline(p, run, EDITION, space)
+    if op == "agent_web":
+        from agent_web import measure
+        from agent_readiness_lite import inspect_static
+        return measure(p, inspect_static)
     if op == "schema":
         import schema_validator
 
