@@ -419,7 +419,9 @@ def inspect_static(html, url):
     # citations only
     out["h1_count"] = len(soup.find_all("h1"))
     out["tables_without_th"] = len([t for t in body.find_all("table") if not t.find("th") and t.get("role") != "presentation"])
-    out["webmcp_signal"] = bool(re.search(r"(?:navigator|document)\.modelContext", html or ""))
+    from agent_web import signals
+    out["webmcp"] = signals(soup)
+    out["webmcp_signal"] = bool(out["webmcp"]["forms"] or out["webmcp"]["inline_scripts"])
     out["dom_elements"] = len(body.find_all())
     return out
 
@@ -636,9 +638,11 @@ def checklist_page(st, rd=None, tools=None):
             cnv.append("CTL-01 rendered click listeners (static approximation only)")
     declared = sorted(k for k, v in (tools or {}).items() if v == "declared")
     obsolete = sorted(k for k, v in (tools or {}).items() if v == "obsolete")
-    add("ACC-02", "INFO", "webmcp=%s declared=%s obsolete=%s probed=%d" % (st.get("webmcp_signal"), ",".join(declared) or "none", ",".join(obsolete) or "none", len(tools or {})))
+    from agent_web import summary
+    hint = summary(st["webmcp"])
+    add("ACC-02", "INFO", "%s declared=%s obsolete=%s probed=%d" % (hint, ",".join(declared) or "none", ",".join(obsolete) or "none", len(tools or {})))
     verdicts = [c["verdict"] for c in checks.values()]
-    return {"url": st["url"], "template": st["template"], "checks": checks, "defects": defects, "could_not_verify": cnv,
+    return {"url": st["url"], "template": st["template"], "checks": checks, "webmcp": st["webmcp"], "defects": defects, "could_not_verify": cnv,
             "passed": verdicts.count("PASS"), "failed": verdicts.count("FAIL"),
             "applicable": verdicts.count("PASS") + verdicts.count("FAIL"),
             "unnamed": rd["ax_unnamed_interactive"] if rd and rd.get("ax_interactive") else len(st["controls_unnamed"]),
