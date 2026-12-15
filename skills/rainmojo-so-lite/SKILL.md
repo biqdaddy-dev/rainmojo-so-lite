@@ -22,6 +22,8 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 งานไฟล์ Google, crawl, SERP, ร้านค้า, UX/CRO หรือหลายสกิล อ่าน [คู่มือ](reference/so-work.md) ก่อน ห้ามส่งข้อมูลลูกค้าไป Daddy Dock
 
+[google](reference/so-google.md) [site](reference/so-site.md) [ux](reference/so-ux.md) [extend](reference/so-extend.md) [export](reference/so-export.md)
+
 ## ถ้าผู้ใช้เพิ่งเริ่ม ให้ตอบแบบนี้
 
 **ขั้นแรกเสมอคือ `new-workspace-lite`** เพื่อสร้างโฟลเดอร์ `work/{domain}/` ให้ผลลัพธ์ทุกอย่างมีที่อยู่
