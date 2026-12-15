@@ -153,8 +153,15 @@ def writable_state_dir(folder):
     for part in (path, *path.parents):
         if (part / "workspace-routing.json").is_file():
             relative = path.relative_to(part)
-            if not relative.parts or relative.parts[0].casefold() != "work" or len(relative.parts) < 2:
+            if not relative.parts or relative.parts[0].casefold() != "work" or len(relative.parts) < 3:
                 raise ValueError("Use the registered client work subdirectory for operational state")
+            from client_workspace import WorkspaceError, route_novel_work
+            try:
+                route = route_novel_work(part, relative.parts[1], "/".join(relative.parts[2:]))
+            except (WorkspaceError, OSError) as exc:
+                raise ValueError("Unregistered workspace state directory") from exc
+            if Path(route["directory"]).resolve(strict=True) != path:
+                raise ValueError("Unexpected workspace destination")
             break
     return path
 

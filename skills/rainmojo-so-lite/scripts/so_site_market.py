@@ -331,7 +331,14 @@ def reconcile(p):
             if len(candidates) > 1 and len({k[:4] + k[5:] for k in candidates}) == 1:
                 common = ("price", "regular_price", "sale_price", "currency", "unit", "tax")
                 fields = [f for f in common if record.get(f) is not None]
-                if fields and all(len({index[k].get(f) for k in candidates}) == 1 for f in fields):
+
+                def comparable(key, field):
+                    value = index[key].get(field)
+                    if field in ("price", "regular_price", "sale_price") and value not in (None, ""):
+                        return number(value)
+                    return value
+
+                if fields and all(len({comparable(k, f) for k in candidates}) == 1 for f in fields):
                     matched.update(candidates)
                     if any(record.get(f) is not None for f in ("stock", "availability")):
                         diffs.append({"source": name, "source_ref": ref, "field": "ambiguous",

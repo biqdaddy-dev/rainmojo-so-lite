@@ -677,6 +677,11 @@ def traffic(s, p):
     else:
         rows = file_rows(p)
     require(rows, "no_data")
+    s.scope["host_verified"] = s.live or all(
+        any(row.get(label) for label in ("hostName", "hostname", "host")) for row in rows
+    )
+    if not s.scope["host_verified"]:
+        s.notes.append("unverified_host")
     index = {}
     for row in rows:
         date_text = row["date"]
@@ -1100,6 +1105,8 @@ def pair(s, p):
         all(x.get(k) == y.get(k) for k in ("start", "end", "timezone", "account")),
         "scope_mismatch",
     )
+
+    require(y.get("host_verified") is True, "unverified_host")
 
     def unique(rows, key):
         result = {}

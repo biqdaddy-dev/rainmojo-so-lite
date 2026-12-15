@@ -79,6 +79,7 @@ def rows(data):
 
 
 def ordered(data, stages, start, end):
+    sale_sequences = defaultdict(set)
     units, events, sales, refunds = defaultdict(list), {}, {}, set()
     users, sessions, depths = set(), set(), []
     dup = dead = repeat = ambiguous = 0
@@ -119,12 +120,15 @@ def ordered(data, stages, start, end):
                 check(sales[key][0] == user and sales[key][1] == row["currency"])
                 dup += 1
             # The earliest observed purchase owns a duplicated transaction even if input is shuffled.
+            group = sale_sequences[key, when]
+            if group:
+                check(seq is not None and None not in group and seq not in group)
+            group.add(seq)
             current = (user, row["currency"], when, event, seq)
             prior = sales.get(key)
             if prior is None or when < prior[2]:
                 sales[key] = current
             elif when == prior[2]:
-                check(seq is not None and prior[4] is not None and seq != prior[4])
                 if seq < prior[4]:
                     sales[key] = current
         else:

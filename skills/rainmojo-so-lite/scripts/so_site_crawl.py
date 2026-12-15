@@ -212,6 +212,7 @@ def crawl(p, reader=None):
     deadline = time.monotonic() + float(p.get("seconds", 300))
     while (
         queue
+        and not state["maps"]["pending"]
         and batch > 0
         and state["checked"] < int(p.get("max_pages", 10000))
         and time.monotonic() < deadline
@@ -412,7 +413,7 @@ def crawl(p, reader=None):
             elif (own and not own.intersection(back)) or (target and lang.lower() not in target):
                 returns[v] = "mismatch"
             else:
-                returns.setdefault(v, "found")
+                returns.setdefault(v, "found" if own and target else "unknown")
         row["hreflang_return"] = returns
     result["states"] = dict(Counter(row["state"] for row in rows.values()))
     return dict(result, pages=rows)

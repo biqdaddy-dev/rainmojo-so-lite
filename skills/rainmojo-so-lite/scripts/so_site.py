@@ -24,9 +24,7 @@ from so_site_search import overlap, page_plan
 def run(payload: dict) -> dict:
     op = payload["op"]
     if op in ("catalog_live", "crawl_live"):
-        from so_site_online import catalog_live, crawl_live
-
-        return {"catalog_live": catalog_live, "crawl_live": crawl_live}[op](payload)
+        raise ValueError("Lite accepts file operations only")
     handlers = (
         crawl,
         compare,
