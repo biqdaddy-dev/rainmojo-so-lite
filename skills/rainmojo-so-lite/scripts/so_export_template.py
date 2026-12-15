@@ -18,6 +18,6 @@ th{{color:white;background:#{ink}}}tr:nth-child(even){{background:#{pale}}}
 th:first-child,th:last-child{{width:23%}}td:nth-child(2){{color:#{green};font-weight:bold}}
 @media print{{body{{margin:0;width:100%;font-size:10pt}}main{{overflow:visible}}table{{min-width:0}}
 tr{{break-inside:avoid}}thead{{display:table-header-group}}}}
-</style></head><body><header><h1>{heading}</h1><code>SHA-256 / {digest[:16]}</code></header>
+</style></head><body><header><h1>{heading}</h1><code>{"รหัสรายงาน" if lang == "th" else "Report ID"} {digest[:12]}</code></header>
 <main><table><thead>{titles}</thead><tbody>
 {body}</tbody></table></main></body></html>"""

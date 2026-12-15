@@ -9,6 +9,7 @@ import _isolated_mode  # noqa: F401
 import hashlib
 import html
 import json
+import re
 import secrets
 import sqlite3
 import time
@@ -103,6 +104,61 @@ def evidence(audit, source, zone, window=None, now=None):
     return rows
 
 
+# Stable evidence IDs remain in the data contract. Translate only the visible grid.
+_METRICS = {
+    "baseline.checked": ("หน้าที่ตรวจก่อนแก้", "Pages checked before changes"),
+    "baseline.pending": ("หน้าที่ยังไม่ได้ตรวจก่อนแก้", "Pages pending before changes"),
+    "crawl.checked": ("หน้าที่ตรวจแล้ว", "Pages checked"),
+    "crawl.pending": ("หน้าที่รอตรวจ", "Pages pending"),
+    "agent_web.inspected": ("หน้าที่ตรวจปุ่มและช่องกรอกได้", "Pages assessed for controls"),
+    "agent_web.skipped": ("หน้าที่ตรวจปุ่มและช่องกรอกไม่ได้", "Pages without assessable controls"),
+    "agent_web.unnamed_controls": ("ปุ่มหรือลิงก์ที่ไม่มีชื่อ", "Buttons or links without names"),
+    "agent_web.unlabelled_fields": ("ช่องกรอกที่ไม่มีป้ายกำกับ", "Fields without labels"),
+    "agent_web.clickable_non_buttons": ("จุดที่คลิกได้แต่ไม่ได้ใช้ปุ่มหรือลิงก์", "Clickable elements without a button or link"),
+    "agent_web.forms": ("ฟอร์มที่ระบุชื่อและคำอธิบายให้ AI ครบ", "Forms with a name and description for AI"),
+    "agent_web.incomplete_forms": ("ฟอร์มที่ระบุข้อมูลให้ AI ไม่ครบ", "Forms missing details for AI"),
+    "agent_web.inline_scripts": ("สคริปต์ที่อาจเปิดให้ AI ใช้เครื่องมือ", "Scripts that may offer tools to AI"),
+    "compare.expected": ("หน้าที่เปลี่ยนตามแผน", "Pages changed as planned"),
+    "compare.unexpected": ("หน้าที่เปลี่ยนนอกแผน", "Pages with unexpected changes"),
+    "compare.unchanged": ("หน้าที่ไม่เปลี่ยน", "Unchanged pages"),
+    "compare.unknown": ("หน้าที่ยังเปรียบเทียบไม่ได้", "Pages that could not be compared"),
+    "gsc.clicks": ("ยอดคลิกจากผลค้นหาที่อ่านได้", "Clicks in search results reviewed"),
+    "gsc.gap": ("ยอดคลิกที่ต่างจากยอดรวม", "Difference from total search clicks"),
+    "page_plan.pairs": ("คู่คำค้นที่ใช้วางแผนหน้า", "Keyword pairs considered for page planning"),
+    "page_plan.merge": ("คู่คำค้นที่แนะนำให้ใช้หน้าเดียวกัน", "Keyword pairs suited to one page"),
+    "page_plan.review": ("คู่คำค้นที่ต้องตรวจเพิ่ม", "Keyword pairs needing review"),
+    "overlap.pairs": ("คู่คำค้นที่เปรียบเทียบผลค้นหา", "Keyword pairs compared by search results"),
+    "catalog.items": ("รายการสินค้า", "Products"),
+    "funnel.rate_pct": ("อัตราทำรายการสำเร็จ (%)", "Completion rate (%)"),
+    "funnel.orders": ("จำนวนคำสั่งซื้อ", "Orders"),
+}
+_COVERAGE = {
+    "measured": ("ตรวจแล้ว", "Measured"),
+    "partial": ("ข้อมูลบางส่วน", "Partial data"),
+    "failed": ("ตรวจไม่สำเร็จ", "Check failed"),
+    "unavailable": ("ไม่มีข้อมูล", "No data"),
+    "not_applicable": ("ไม่เกี่ยวข้อง", "Not applicable"),
+}
+_UNITS = {
+    "ms": ("มิลลิวินาที", "milliseconds"), "seconds": ("วินาที", "seconds"),
+    "pages": ("หน้า", "pages"), "items": ("รายการ", "items"),
+    "clicks": ("ครั้ง", "clicks"), "sessions": ("ครั้งที่เข้าชม", "sessions"),
+    "percent": ("เปอร์เซ็นต์", "percent"), "THB": ("บาท", "THB"),
+}
+
+
+def display_rows(grid, lang):
+    index = {"th": 0, "en": 1}[lang]
+    output = []
+    for key, value, unit, status, source in grid:
+        title = _METRICS.get(key, (key, key))[index]
+        if isinstance(source, str) and re.fullmatch("[0-9a-f]{64}", source):
+            source = ("ชุดข้อมูล " if lang == "th" else "Data set ") + source[:12]
+        output.append([title, value, _UNITS.get(unit, (unit, unit))[index],
+                       _COVERAGE.get(status, (status, status))[index], source])
+    return output
+
+
 def render(rows, lang):
     labels = {
         "th": ("รายการ", "ค่า", "หน่วย", "สถานะ", "ที่มา"),
@@ -123,7 +179,7 @@ def render(rows, lang):
         [r[k] for k in ("metric", "value", "unit", "coverage", "source_ref")]
         for r in rows
     ]
-    body = "".join(cells(row, "td") for row in grid)
+    body = "".join(cells(row, "td") for row in display_rows(grid, lang))
     notice = ""
     if any(str(row[0]).startswith("agent_web.") for row in grid):
         notice = ("ตรวจความพร้อมสำหรับ AI จาก HTML ที่ให้มา ยังไม่ได้ทดลองทำรายการจริง "
@@ -154,6 +210,7 @@ def render(rows, lang):
         "card": {r["metric"]: r["value"] for r in rows},
         "html": doc,
         "rows": grid,
+        "display_language": lang,
         "columns": list(labels[lang]),
         "evidence": rows,
         "digest": fingerprint(grid),

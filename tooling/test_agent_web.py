@@ -62,5 +62,56 @@ class AgentWeb(unittest.TestCase):
             self.assertEqual(scalars["AXR_TCR_LABEL"], "not run")
 
 
+
+    def test_no_markup_required_for_a_webmcp_hint(self):
+        raw = "<script>navigator.modelContext.registerTool({})</script>"
+        p = dict(op="pipeline", workspace_id="demo", site_id="example", site=SITE,
+                 timezone="UTC", tasks={"agent_web": {"pages": {SITE: raw}}})
+        for mixed in (False, True):
+            if mixed:
+                p["tasks"]["agent_web"]["pages"][SITE+"other"] = "<button>OK</button>"
+            r = so_work.run(p)
+            self.assertEqual(r["status"], "partial")
+            card = r["report"]["card"]
+            self.assertEqual(card["agent_web.skipped"], 1)
+            self.assertEqual(card["agent_web.inspected"], int(mixed))
+            self.assertEqual(card["agent_web.inline_scripts"], 1)
+            if not mixed:
+                self.assertIsNone(card["agent_web.unnamed_controls"])
+            self.assertFalse(r["results"]["agent_web"]["tools_executed"])
+
+    def test_js_regular_expressions_not_tool_registrations(self):
+        api = "navigator.modelContext.registerTool"
+        samples = ["/"+api+"()/i", "const pattern = /"+api+"()/;",
+                   r"let x = /[a/b]\/"+api+"()/g", "if (check) /"+api+"()/.test(v)",
+                   "function f(){ return /*test*/ /"+api+"()/ }",
+                   "const rules = [/"+api+"()/, /x/];", "const s = '"+api+"()';"]
+        for code in samples:
+            with self.subTest(code=code):
+                signal = readiness.inspect_static("<script>"+code+"</script>", SITE)
+                self.assertFalse(signal["webmcp_signal"])
+        for code in ("a / "+api+"({}) / 2", "const x=/abc/; "+api+"({})",
+                     "document /*hint*/ .modelContext?.provideContext({})"):
+            self.assertTrue(readiness.inspect_static("<script>"+code+"</script>", SITE)["webmcp_signal"])
+
+    def test_report_labels_and_evidence_are_separate(self):
+        import so_contract
+        import so_export
+        for lang, label in (("th", "ช่องกรอกที่ไม่มีป้ายกำกับ"), ("en", "Fields without labels")):
+            fields = {"agent_web.unlabelled_fields": 0, "crawl.checked": 1,
+                      "agent_web.inline_scripts": None, "gsc.clicks": 9, "compare.unexpected": 2}
+            rows = so_contract.evidence({"scalars": fields}, "0"*64, "UTC")
+            r = so_contract.render(rows,lang)
+            self.assertEqual(r["card"], fields)
+            self.assertEqual(r["evidence"], rows)
+            self.assertEqual(r["rows"][0][0], "agent_web.unlabelled_fields")
+            self.assertIn(label, r["html"])
+            for raw in [*fields, "0"*64, ">unavailable<", ">measured<"]:
+                self.assertNotIn(raw, r["html"])
+            self.assertEqual(so_export.validate(r)[1][0][0], label)
+            with self.assertRaises(ValueError):
+                so_export.validate(dict(r, html=r["html"].replace(label, "bad")))
+
+
 if __name__ == "__main__":
     unittest.main()
