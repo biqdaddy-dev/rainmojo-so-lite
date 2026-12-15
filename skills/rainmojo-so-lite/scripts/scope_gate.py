@@ -69,7 +69,7 @@ sys.path.insert(0, HERE)
 import _isolated_mode  # noqa: E402,F401  python -I leaves out user site-packages (LITE-009)
 
 import ai_platforms  # noqa: E402
-from robots_generator import parse_robots, _status_from_rules  # noqa: E402
+from robots_generator import parse_robots, _status_from_rules, policy_state  # noqa: E402
 from text_words import count_words  # noqa: E402
 
 THRESHOLD_WORDS = 50
@@ -338,6 +338,16 @@ def run_gate(site, pages=None, fetch=http_fetch, threshold=THRESHOLD_WORDS):
     if not urlparse(base).path:
         base += "/"
     robots_status, _h, robots_txt = fetch(urljoin(base, "/robots.txt"))
+    if policy_state(robots_status) == "unknown":
+        return {
+            "scorable": False, "policy": "unknown", "fetch_status": robots_status,
+            "reasons": ["robots.txt could not be verified (%s), crawl suspended" % _status_text(robots_status)],
+            "blocked_all": None, "noindex_pages": 0, "pages": 0, "main_text_words": 0,
+            "threshold_words": threshold, "client_rendered_pages": 0, "discovery": "suspended",
+            "site": base, "robots_status": robots_status, "reopened_by": [], "page_results": [],
+            "facts": {"robots_txt_status": robots_status, "sitemap_url": None, "sitemap_status": None,
+                      "llms_txt_status": None, "missing": []},
+        }
     if robots_status != 200:
         robots_txt = ""
     blocked_all, declared_sitemaps, reopened = robots_verdict(robots_txt)
@@ -432,6 +442,16 @@ def _status_text(status):
 def missing_facts(robots_status, sm_url, sm_status, llms_status, page_results):
     """Plain-word list of what is absent site-wide. Reported, never scored."""
     out = []
+    if policy_state(robots_status) == "unknown":
+        return {
+            "scorable": False, "policy": "unknown", "fetch_status": robots_status,
+            "reasons": ["robots.txt could not be verified (%s), crawl suspended" % _status_text(robots_status)],
+            "blocked_all": None, "noindex_pages": 0, "pages": 0, "main_text_words": 0,
+            "threshold_words": threshold, "client_rendered_pages": 0, "discovery": "suspended",
+            "site": base, "robots_status": robots_status, "reopened_by": [], "page_results": [],
+            "facts": {"robots_txt_status": robots_status, "sitemap_url": None, "sitemap_status": None,
+                      "llms_txt_status": None, "missing": []},
+        }
     if robots_status != 200:
         out.append("robots.txt (%s)" % _status_text(robots_status))
     if sm_status != 200:
