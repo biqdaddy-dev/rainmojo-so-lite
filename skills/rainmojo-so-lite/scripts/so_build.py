@@ -3,7 +3,7 @@ EDITION = "lite"
 VERSION = "2.11.1"
 FILES = {
     "agent_readiness_lite.py": "77a55ccdbd1f203f7d827f86bc89996165baeba68c3375294d1fc834d32b876e",
-    "agent_web.py": "752fabe5122b5d0a98e79c11d3c7fdfeeba1a333a3e6ec742b1df189d9643fd4",
+    "agent_web.py": "d5178b85c3c02e6251d3e94f8fe97bed3706b309237a8600c5fe0bd1625d0d0d",
     "page_analyzer.py": "d60ed9267a32a5e4d845b6f6ecf4f7f87d74748d379ede9eea7b9bec85a6a587",
     "robots_generator.py": "bafe39154f78887f2c7908b8bf8da9d03d1d731b3865d891d5da8dd8b4c1f513",
     "schema_validator.py": "c7ddeaf49e34b8d300672a0805b889ebc6bf4bb11f8a1f1227b27ed7ebaf17c5",

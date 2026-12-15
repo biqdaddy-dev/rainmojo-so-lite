@@ -1,5 +1,10 @@
 """Read local evidence only. Never invoke tools, scripts, package managers or web APIs."""
+import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _isolated_mode  # noqa: E402,F401
 
 _JS = re.compile(r"""//[^\r\n]*|/\*.*?(?:\*/|\Z)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`""", re.S)
 _API = re.compile(r"\b(?:document|navigator)\s*\??\.\s*modelContext\s*\??\.\s*(?:registerTool|provideContext)\s*\(")
