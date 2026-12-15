@@ -21,5 +21,6 @@ FILES = {
     "so_ux_browser.py": "26eac39d66c0135e89c52e5dc7b961e519d1c2ddc0a0ca4131eecc80afaa020a",
     "so_ux_design.py": "60b57352f89b079dac7ec8e16d01e73ed0b35c42d04bc40026293846d9d6be87",
     "so_ux_metrics.py": "f9f37a8403a2757f47b7c53952c1fcb50486ab7dd1657ade667890cc788c94d0",
-    "so_work.py": "b5161fd59c8b1725ea1401bfb37d8ecd9b6c32722d5279f9ed5a07c72bf257dc"
+    "so_work.py": "ed37ca11a97f0a0a2a82b279a73c67edaee42c344f0b3f2174cbeac8563b39b0",
+    "so_work_pipeline.py": "21967e291b6a355cab1ed071c75293c552e6a89f4739a05b480b94554e827544"
 }

@@ -78,7 +78,7 @@ def capabilities():
         + SITE
         + UX
         + MORE
-        + ["report", "schema", "route", "capabilities"]
+        + ["report", "schema", "route", "capabilities", "pipeline"]
         + (FULL if EDITION == "full" else []),
         wordpress="draft_only" if EDITION == "lite" else "approved_plan",
         budget="disabled unless locally configured",
@@ -90,6 +90,19 @@ def capabilities():
 def route(q):
     if not isinstance(q, str):
         raise ValueError("Text is required")
+    matched = [(f"U{i:02d}", op) for i, (th, en, op) in enumerate(OUTCOMES, 1)
+               if any(v.casefold() in q.casefold() for v in (th, en))]
+    if len(matched) > 1:
+        from so_work_pipeline import DEPS, SKILLS
+        required = set()
+        for _, op in matched:
+            required.update([op, *DEPS.get(op, ())])
+        extra = sorted(required - set(SKILLS))
+        return dict(status="clarify" if extra else "suggested",
+                    op="route" if extra else "pipeline", outcomes=[k for k, _ in matched],
+                    tasks=[k for k in SKILLS if k in required], separate=extra,
+                    requires="Local files for one site. Review external permissions separately.",
+                    mode="file", live=False, edition=EDITION)
     for n, (th, en, op) in enumerate(OUTCOMES, 1):
         if (
             any(k.casefold() in q.casefold() for k in (th, en))
@@ -138,6 +151,9 @@ def run(p, space=None):
         return capabilities()
     if op == "route":
         return route(p["query"])
+    if op == "pipeline":
+        from so_work_pipeline import pipeline
+        return pipeline(p, run, EDITION, space)
     if op == "schema":
         import schema_validator
 
@@ -254,11 +270,14 @@ def main():
     else:
         result = run(p, space)
     if args.export:
-        if p["op"] != "report" or args.export.exists():
+        if p.get("op") not in ("report", "pipeline") or args.export.exists():
             raise ValueError("Only a report can create a new export directory")
         import so_export
 
-        so_export.export(result, args.export)
+        payload = result.get("report") if p["op"] == "pipeline" else result
+        if not payload:
+            raise ValueError("No report generated")
+        so_export.export(payload, args.export)
     print(json.dumps(result, ensure_ascii=False, allow_nan=False))
     if result.get("status") in ("unavailable", "failed", "blocked", "unknown"):
         return 2
