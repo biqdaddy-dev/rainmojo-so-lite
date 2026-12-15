@@ -20,6 +20,13 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # RAINMOJO SO Lite
 
+## ตรวจด้วยข้อมูลในพื้นที่ลูกค้า
+
+สำหรับ Google, BigQuery, เปรียบเทียบการเปลี่ยนแปลง, technical crawl, SERP overlap, Shopify, WooCommerce, คู่แข่ง, UX/UI และ CRO ให้เปิด `{PLUGIN_ROOT}/skills/rainmojo-so-lite/reference/so-work.md` แล้วใช้ `python "{PLUGIN_ROOT}/skills/rainmojo-so-lite/scripts/so_work.py" --check` เพื่อตรวจรุ่นก่อนรับงาน เลือกคำสั่งตามสิทธิ์ รับเฉพาะไฟล์ที่เจ้าของระบุ แยกงานลูกค้า คงส่วนที่ผ่านและขออนุมัติเฉพาะครั้งก่อนเปลี่ยนเว็บจริง ห้ามส่งข้อมูลลูกค้าไป Daddy Dock
+
+คู่มือประกอบ [work](reference/so-work.md) · [google](reference/so-google.md) · [site](reference/so-site.md) · [ux](reference/so-ux.md) · [extend](reference/so-extend.md) · [export](reference/so-export.md)
+
+
 สกิลนี้เป็น**จุดเริ่มต้น** ไม่ได้ตรวจเว็บเอง แต่บอกว่าควรไปใช้ตัวไหนต่อ
 และเป็นที่เก็บไฟล์อ้างอิงกลางที่สกิลกลุ่มผลิตเนื้อหาเรียกใช้
 
