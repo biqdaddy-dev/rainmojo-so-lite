@@ -95,13 +95,27 @@ def route(q):
             any(k.casefold() in q.casefold() for k in (th, en))
             or q.upper() == f"U{n:02d}"
         ):
+            text = q.casefold()
+            needs = []
+            if op == "gsc" and any(word in text for word in ("api", "เชื่อม", "บัญชี", "ดึง")):
+                needs.append("Google read access for the selected property and local quota")
+            if op == "index_plan" and any(word in text for word in ("ส่ง", "submit", "push")):
+                needs.append("verified site ownership, IndexNow key and approval for this URL list")
+            if op in ("catalog", "reconcile") and any(word in text for word in ("เขียน", "ปรับ", "แก้", "sync", "update", "write")):
+                needs.append("store write access, verified source and approved plan per field")
+            if op == "wp_draft" and any(word in text for word in ("เผยแพร่", "publish")):
+                needs.append("WordPress publish rights and approval for this draft")
+            if needs and EDITION == "lite":
+                needs.insert(0, "Full required for external operations. Lite is file and draft only")
             return dict(
                 status="suggested",
                 outcome=f"U{n:02d}",
                 op=op,
                 edition=EDITION,
                 mode="file",
-                requires="local evidence",
+                requires=", ".join(needs) or "local evidence",
+                fallback="local file for review only",
+                external_request=bool(needs),
                 live=False,
             )
     return dict(status="clarify", choices=[r[0] for r in OUTCOMES])
@@ -165,6 +179,8 @@ def run(p, space=None):
     if op in SITE + ["crawl_live", "catalog_live"]:
         import so_site
 
+        if space is not None:
+            p = dict(p, workspace_id=space.team, site_id=space.site)
         return so_site.run(p)
     if op in UX:
         import so_ux

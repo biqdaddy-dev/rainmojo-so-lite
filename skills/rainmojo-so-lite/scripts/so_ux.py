@@ -335,14 +335,22 @@ def shop(data):
     }
 
 
+REQUIRED_CHANNELS = (
+    ("codex", "full"),
+    ("claude-code", "full"),
+    ("cowork", "full"),
+    ("antigravity", "full"),
+    ("lite", "lite"),
+    ("claude-web", "connector"),
+)
+
+
 def matrix(rows):
     require(isinstance(rows, list) and rows and all("receipts" not in r for r in rows))
     indexed = {(label(r["host"]), label(r["edition"])) for r in rows}
     require(len(indexed) == len(rows))
-    missing = sorted(
-        {"full", "lite", "connector"}
-        - {edition for host, edition in indexed if host != "unknown"}
-    )
+    pending = sorted(set(REQUIRED_CHANNELS) - indexed)
+    missing = sorted({edition for host, edition in pending})
     results = [postcheck(row) for row in rows]
     states = {r["status"] for r in results}
     status = (
@@ -358,6 +366,7 @@ def matrix(rows):
         "business": "see_receipts",
         "receipts": results,
         "pending_editions": missing,
+        "pending_channels": [{"host": h, "edition": e} for h, e in pending],
         "release_authorized": False,
         "rollback_executed": False,
     }

@@ -141,7 +141,7 @@ COPY = {
             "Level",
             "Beginner",
             "Practiced",
-            "Join the course",
+            "Enroll now",
         ),
     ],
     "hotel": [

@@ -308,8 +308,10 @@ def crawl(p, reader=None):
             x_robots=page.get("x_robots", ""), status=status, template=row["template"]
         )
         fields["noindex"] = any(
-            "noindex" in str(v).lower() or str(v).lower() == "none"
-            for v in [*fields["robots"], fields["x_robots"]]
+            token in ("noindex", "none")
+            for value in [*fields["robots"], fields["x_robots"]]
+            if value
+            for token in str(value).lower().replace(",", " ").split()
         )
         row.update(fields=fields, content_digest=digest(fields))
         for link in sorted(links):
@@ -347,6 +349,7 @@ def crawl(p, reader=None):
         "version": VERSION,
         "workspace_id": p["workspace_id"],
         "site": origin,
+        **({"site_id": p["site_id"]} if "site_id" in p else {}),
         "run_id": p.get("run_id", scope),
         "status": "measured" if complete else "partial",
         "pending": len(queue),
@@ -404,7 +407,18 @@ def crawl(p, reader=None):
 
 def compare(p):
     before, after = p.get("before"), p["after"]
-    if not before:
+    # Check the caller's binding even when both snapshots agree with each other.
+    for snapshot in ([after] if before is None else [before, after]):
+        require(
+            isinstance(snapshot, dict)
+            and bool(snapshot.get("workspace_id"))
+            and bool(snapshot.get("site"))
+            and snapshot["workspace_id"] == p.get("workspace_id", snapshot["workspace_id"])
+            and snapshot["site"] == root(p.get("site", snapshot["site"]))
+            and snapshot.get("site_id") == p.get("site_id", after.get("site_id")),
+            "snapshot outside request",
+        )
+    if before is None:
         return {"status": "baseline_required", "baseline": after}
     for k in ("workspace_id", "site", "version"):
         require(before[k] == after[k], "incompatible snapshots")

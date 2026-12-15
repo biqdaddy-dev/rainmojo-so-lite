@@ -8,8 +8,9 @@ import _isolated_mode  # noqa: F401
 
 
 import itertools
+import re
 from collections import defaultdict
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from so_site_common import require, table, urlkey
 
@@ -117,12 +118,60 @@ def overlap(p):
     }
 
 
+def property_contains(prop, page):
+    """A GSC domain covers subdomains. A URL-prefix property keeps its path."""
+    parsed = urlsplit(page)
+    if prop.startswith("sc-domain:"):
+        domain = prop.removeprefix("sc-domain:").lower().encode("idna").decode()
+        return bool(
+            domain
+            and (parsed.hostname == domain or parsed.hostname.endswith("." + domain))
+        )
+    prefix = urlsplit(urlkey(prop))
+    if (prefix.scheme, prefix.netloc) != (parsed.scheme, parsed.netloc) or prefix.query:
+        return False
+    for path in (prefix.path, parsed.path):
+        if re.search(r"%(?:25|2f|5c)", path, re.IGNORECASE) or set(
+            unquote(path).split("/")
+        ) & {
+            ".",
+            "..",
+        }:
+            return False
+    return parsed.path.startswith(prefix.path)
+
+
 def page_plan(p):
+    scope = ("workspace_id", "site_id", "property")
+    require(
+        all(
+            k not in row or row[k] == p.get(k)
+            for row in table(p["rows"])
+            for k in scope
+        ),
+        "search export scope mismatch",
+    )
     data = overlap(p)
     gsc = defaultdict(lambda: defaultdict(set))
+    rejected = set()
     for row in table(p.get("gsc", [])):
+        query = row["query"]
+        if not all(
+            isinstance(p.get(k), str) and p[k].strip() and p[k] == row.get(k)
+            for k in scope
+        ):
+            rejected.add(query)
+            continue
+        try:
+            page = urlkey(row["page"])
+            if not property_contains(p["property"], page):
+                rejected.add(query)
+                continue
+        except (KeyError, ValueError):
+            rejected.add(query)
+            continue
         if row.get("source_ref") and int(row.get("clicks", 0)) > 0:
-            gsc[row["query"]][urlkey(row["page"])].add(row["source_ref"])
+            gsc[query][page].add(row["source_ref"])
     intent = p.get("intent", {})
     topics = p.get("topics", {})
     edges = []
@@ -133,6 +182,14 @@ def page_plan(p):
             topic=[topics.get(a), topics.get(b)],
             intent=[intent.get(a), intent.get(b)],
         )
+        if a in rejected or b in rejected:
+            item.update(
+                reason="gsc_scope_mismatch",
+                landing_pages=[{}, {}],
+                multiple_landing_pages=[False, False],
+            )
+            data["status"] = "partial"
+            continue
         pages = [
             {
                 page: sorted(refs - set(item["sources"]))

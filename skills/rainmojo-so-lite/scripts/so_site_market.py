@@ -19,6 +19,26 @@ from so_site_common import digest, instant, require, table, urlkey, utc
 
 KEY = ("store", "platform", "product", "variant", "location", "channel", "currency")
 
+# Only these scalar inventory fields may leave a file or native export adapter.
+CATALOG_FIELDS = frozenset(KEY) | {
+    "sku",
+    "unit",
+    "tax",
+    "stock",
+    "stock_owner",
+    "inventory_item",
+    "availability",
+    "price",
+    "regular_price",
+    "sale_price",
+    "promo_start",
+    "promo_end",
+    "updated_at",
+    "observed_at",
+    "source_ref",
+    "source_kind",
+}
+
 
 def identity(row):
     require(all(row.get(k) not in (None, "") for k in KEY), "incomplete inventory key")
@@ -42,6 +62,10 @@ def numeric(field, value):
 
 def shopify_rows(context, variants):
     for v in variants:
+        require(
+            v.get("store", context.get("store")) == context.get("store"),
+            "catalog store mismatch",
+        )
         item = v.get("inventoryItem") or {}
         levels = (item.get("inventoryLevels") or {}).get("nodes") or [{}]
         for level in levels:
@@ -106,6 +130,10 @@ def bulk_rows(context, data):
 
 def woo_rows(context, products):
     for product in products:
+        require(
+            product.get("store", context.get("store")) == context.get("store"),
+            "catalog store mismatch",
+        )
         variable = product["type"] == "variable"
         children = product.get("variant_rows", []) if variable else [product]
         require(
@@ -114,6 +142,10 @@ def woo_rows(context, products):
             "variation coverage",
         )
         for v in children:
+            require(
+                v.get("store", context.get("store")) == context.get("store"),
+                "catalog store mismatch",
+            )
             own = v.get("manage_stock") is True
             parent = variable and not own and product.get("manage_stock") is True
             status = v.get("stock_status")
@@ -151,6 +183,15 @@ def woo_rows(context, products):
 def catalog(p):
     fmt = p.get("format", "rows")
     context = p.get("context", {})
+    stores = set()
+    for scope in (p, context):
+        if "store" in scope:
+            require(
+                isinstance(scope["store"], str) and scope["store"].strip(),
+                "store required",
+            )
+            stores.add(scope["store"])
+    require(len(stores) <= 1, "catalog store mismatch")
     if fmt == "shopify_jsonl":
         data = bulk_rows(context, p["data"])
     elif fmt == "shopify":
@@ -165,8 +206,14 @@ def catalog(p):
     rows = []
     skus = defaultdict(set)
     for raw in data:
-        row = dict(raw)
+        row = {k: v for k, v in raw.items() if k in CATALOG_FIELDS}
+        require(
+            all(v is None or isinstance(v, (str, float, int)) for v in row.values()),
+            "expected scalar catalog fields",
+        )
         key = identity(row)
+        stores.add(key[0])
+        require(len(stores) == 1, "catalog store mismatch")
         require(key not in seen, "duplicate inventory key")
         seen.add(key)
         row.update(zip(KEY, key))
@@ -506,7 +553,7 @@ def indexed(rows, store):
     return indexed_rows
 
 
-def operation(row, field, value, ref, observed, reason, limit):
+def operation(row, field, value, ref, observed, reason, limit, source=None):
     op = {
         "key": list(identity(row)),
         "field": field,
@@ -518,7 +565,17 @@ def operation(row, field, value, ref, observed, reason, limit):
         "reason": reason,
         "limit": limit,
     }
+    if source is not None:
+        for k in ("promo_start", "promo_end"):
+            if source.get(k):
+                op[k] = source[k]
     return dict(op, id=digest(op))
+
+
+def promotion_active(source, now):
+    return (
+        not source.get("promo_start") or instant(source["promo_start"]) <= now
+    ) and (not source.get("promo_end") or now < instant(source["promo_end"]))
 
 
 def sync_plan(p):
@@ -557,8 +614,7 @@ def sync_plan(p):
         ):
             reason = "terms"
         elif field == "stock" and (
-            row.get("stock_owner") in ("unknown", "unmanaged", "parent")
-            or key[4] == "unknown"
+            row.get("stock_owner") != "variant" or key[4] == "unknown"
         ):
             reason = "stock_ownership"
         elif any(
@@ -567,11 +623,8 @@ def sync_plan(p):
             for x in [row, change]
         ):
             reason = "stale"
-        elif (
-            change.get("promo_end")
-            and now >= instant(change["promo_end"])
-            or change.get("promo_start")
-            and now < instant(change["promo_start"])
+        elif not promotion_active(change, now) or (
+            field == "price" and not promotion_active(row, now)
         ):
             reason = "promotion_window"
         else:
@@ -591,6 +644,7 @@ def sync_plan(p):
                         change["observed_at"],
                         "approved " + field,
                         p["limits"][field],
+                        source=change,
                     )
                 )
         if reason:
@@ -652,6 +706,12 @@ def simulate(p):
         expected = op["proposed"]
         if not row or versions[key] != op["before_digest"]:
             result = "stale"
+        elif field == "stock" and row.get("stock_owner") != "variant":
+            result = "stock_ownership"
+        elif not promotion_active(op, instant(p["now"])) or (
+            field == "price" and not promotion_active(row, instant(p["now"]))
+        ):
+            result = "promotion_window"
         elif p.get("conditional") is not True:
             result = "supervised_only"
         elif oid in p.get("fail", []):

@@ -17,6 +17,8 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
+from so_contract import fingerprint
+
 KEYS = ("metric", "value", "unit", "coverage", "source_ref")
 INK = "123941"
 PALE = "EDF6F4"
@@ -97,6 +99,8 @@ def validate(report):
             raise ValueError("Card values or metric count differ from the table")
         if canonical(rows) != canonical([[r[key] for key in KEYS] for r in evidence]):
             raise ValueError("Evidence and table differ")
+        if digest != fingerprint(rows):
+            raise ValueError("Table digest mismatch")
         source = Grid()
         source.feed(report["html"])
         source.close()

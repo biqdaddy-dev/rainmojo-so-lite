@@ -74,3 +74,5 @@
 - โค้ด คำสั่ง SVG และข้อมูลสมมุติสร้างใหม่ในโครงการนี้ การทดสอบสาธิตใช้จำนวนและชื่อสมมุติ ไม่ใช้ข้อมูลลูกค้า ชุดสอบปิด หรือโค้ดคู่แข่ง
 - Python 3.12.10 standard library (PSF) สำหรับคำนวณในเครื่อง Playwright Python 1.64.1 (Apache-2.0) และ Chrome 158.0.8127.108 ที่ผู้ใช้ติดตั้งเป็นเครื่องมือทดสอบเสริม ไม่รวมไบนารีหรือโค้ดจากผู้ให้บริการ ฟอนต์เรียกจากเครื่อง เกณฑ์ที่เกี่ยวข้องจากข้อกำหนดเจ้าของอ้าง WCAG 2.2 AA เพื่อคัดจุดที่ต้องตรวจด้วยคน
 - `python -m unittest discover -s tests -p "test_so_ux*.py" -v` เปิดการทดสอบเบราว์เซอร์เพิ่มด้วยตัวแปร SO_UX_BROWSER=chrome ในเครื่องที่พร้อม งานนี้ไม่แทนการสอบปิด การตรวจโดยคนอิสระ หรือการอนุมัติจากเจ้าของ
+
+For postcheck receipts provide host/edition pairs codex/full, claude-code/full, cowork/full, antigravity/full, lite/lite and claude-web/connector. A missing pair is unknown. Technical checks cannot authorize release.

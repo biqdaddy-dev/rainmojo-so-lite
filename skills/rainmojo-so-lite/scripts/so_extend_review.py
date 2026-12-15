@@ -23,9 +23,13 @@ NUMBER = re.compile(r"(?<![\d.,])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\d
 
 
 def quantity(claim, fact):
+    """Compare an attributed number and its unit. Never verify the claim's meaning."""
     text = claim["text"].translate(DIGITS)
     if not fact or not fact.get("source_ref"):
         return "missing_source"
+    for field in ("subject", "product", "product_id", "sku", "variant"):
+        if (field in claim or field in fact) and claim.get(field) != fact.get(field):
+            return "subject_mismatch"
     if not text.strip():
         return "empty"
     if "value" not in fact:
@@ -159,6 +163,12 @@ def content_review(p):
                 "fact": claim.get("fact"),
                 "verdict": verdict,
                 "source_ref": fact.get("source_ref") if fact else None,
+                "scope": "quantity_and_unit_only"
+                if fact and "value" in fact
+                else "excerpt_only"
+                if fact
+                else "unverified",
+                "claim_verified": False,
             }
         )
     brief = []
@@ -181,6 +191,7 @@ def content_review(p):
     )
     return {
         "claims": claims,
+        "claim_review_note": "A quantity match checks the number and unit only. A reviewer must verify the product, subject and meaning against the source.",
         "brief": brief,
         "images": images,
         "duplicates": pairs,
@@ -343,6 +354,31 @@ def ai_evidence(p):
     results = []
     for row in table(p["rows"]):
         url = urlkey(row["url"])
+        if any(
+            str(item.get("dry_run")).strip().lower() in ("true", "1", "yes")
+            for item in (p, row)
+        ):
+            # Keep rehearsal context isolated from evidence of an actual observation.
+            results.append(
+                {
+                    "url": url,
+                    "source_ref": row.get("source_ref"),
+                    "version": row.get("version"),
+                    "observed_at": None,
+                    "dry_run": True,
+                    "readiness": "simulated",
+                    "rendered_ref": None,
+                    "webmcp": "simulated",
+                    "tool_names": [],
+                    "registration_ref": None,
+                    "citation_url": None,
+                    "citation": "simulated",
+                    "quote": None,
+                    "task": "simulated",
+                    "task_ref": None,
+                }
+            )
+            continue
         confirmed = bool(
             row.get("source_ref") and row.get("version") and row.get("observed_at")
         )
@@ -356,11 +392,9 @@ def ai_evidence(p):
             and row.get("citation_url")
             and urlkey(row["citation_url"]) == url
         )
-        simulated = str(row.get("dry_run")).lower() == "true"
-        task = "simulated" if simulated else "unknown"
+        task = "unknown"
         if (
             confirmed
-            and not simulated
             and row.get("read_only") is True
             and row.get("task_ref")
             and row.get("task") in ("completed", "failed")

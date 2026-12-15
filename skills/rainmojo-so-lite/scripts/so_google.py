@@ -229,8 +229,7 @@ def file_rows(p):
     for row in rows:
         require(isinstance(row, dict) and None not in row)
         if p["op"] == "gsc":
-            for k, default in (("scope", "overall"), ("type", "web")):
-                require(k not in row or row[k] == p.get(k, default), "mixed_scope")
+            continue  # GSC validates both detail and total against resolved defaults.
         for key in (
             "workspace_id",
             "site_id",
@@ -308,6 +307,52 @@ def site_path(s, p):
     else:
         require(not checked_url(prop).query)
     return "www.googleapis.com/webmasters/v3/sites/" + quote(prop, safe="")
+
+
+def _gsc_check(session, record, grouped=None):
+    """Reject conflicting scope labels and preserve uncertainty for unlabelled exports."""
+    require(isinstance(record, dict))
+    scope = session.scope
+    for key in (
+        "workspace_id",
+        "site_id",
+        "property",
+        "stream",
+        "account",
+        "timezone",
+        "platform",
+        "type",
+        "scope",
+        "start",
+        "end",
+        "total_aggregation",
+    ):
+        if key in record:
+            require(record[key] == scope.get(key), "mixed_scope")
+    aggregation = scope["total_aggregation" if grouped is None else "aggregation"]
+    require(
+        record.get("aggregation", aggregation) == aggregation, "aggregation_mismatch"
+    )
+    declared = record.get("filters", {})
+    filters = scope["filters"]
+    require(
+        isinstance(declared, dict) and set(declared) <= set(filters), "filter_mismatch"
+    )
+    for name, expected in filters.items():
+        values = [
+            part[name] for part in (record, grouped or {}, declared) if name in part
+        ]
+        if not values and not session.live:
+            session.notes.append("filter_unverified")
+        for observed in values:
+            if name in ("country", "device"):
+                require(
+                    isinstance(observed, str)
+                    and observed.casefold() == expected.casefold(),
+                    "filter_mismatch",
+                )
+            else:
+                require(observed == expected, "filter_mismatch")
 
 
 def gsc(s, p):
@@ -419,6 +464,8 @@ def gsc(s, p):
         rows = file_rows(p)
         total = p.get("total")
     require(rows or total, "no_data")
+    if total is not None:
+        _gsc_check(s, total)
 
     def metrics(row):
         data = {
@@ -444,6 +491,7 @@ def gsc(s, p):
             and all(isinstance(x, str) for x in keys)
         )
         item = dict(zip(dims, keys), **metrics(row))
+        _gsc_check(s, row, item)
         if "date" in item:
             require(item["date"] in days, "outside_window")
         if "page" in item and not social:
