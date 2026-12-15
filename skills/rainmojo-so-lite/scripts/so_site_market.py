@@ -320,12 +320,24 @@ def reconcile(p):
                     and row.get("sku") == record["sku"]
                     and all(
                         str(record[key]) == row[key]
-                        for key in ("store", "variant", "product", "location")
+                        for key in ("store", "platform", "product", "variant", "location", "channel")
                         if record.get(key)
                     )
                 ]
             )
             ref = record.get("source_ref", name)
+            # A location-free offer can describe a single variant across warehouses.
+            # Only compare common price attributes. Never pool inventory quantities.
+            if len(candidates) > 1 and len({k[:4] + k[5:] for k in candidates}) == 1:
+                common = ("price", "regular_price", "sale_price", "currency", "unit", "tax")
+                fields = [f for f in common if record.get(f) is not None]
+                if fields and all(len({index[k].get(f) for k in candidates}) == 1 for f in fields):
+                    matched.update(candidates)
+                    if any(record.get(f) is not None for f in ("stock", "availability")):
+                        diffs.append({"source": name, "source_ref": ref, "field": "ambiguous",
+                                      "reason": "location_required", "sku": record["sku"]})
+                    record = {f: record[f] for f in fields}
+                    candidates = [min(candidates)]
             if len(candidates) != 1 or candidates[0] not in index:
                 diffs.append(
                     {

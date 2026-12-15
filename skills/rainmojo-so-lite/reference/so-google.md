@@ -18,29 +18,6 @@ RSO-060 B13-B18 ใช้ Python 3.10 ขึ้นไปกับไลบรา
 - ระบุที่มารายช่องด้วย evidence_id และตำแหน่ง เช่น `/value/rows/0/clicks` เก็บ scope, input_kind, fetched_at, reasons และรหัสรอบของโฮสต์ไปด้วย fetched_at คือเวลาประมวลผล รหัสเป็นแฮชของขอบเขตกับข้อมูล ไม่ใช้แทนการรับรองสิทธิ์
 - ใช้ op compare กับ left และ right ที่เป็นผลทั้งก้อนจากบัญชีและขอบเขตเดียวกัน ตรวจ equal และ coverage_equal แยกกัน ระบุ account ในไฟล์เมื่อเทียบกับ API ระวังการเปิดเผยคำค้นและ URL ให้ใช้ผลภายในพื้นที่เดิมเท่านั้น
 
-## เชื่อมตรงใน Full
-
-โฮสต์ของเจ้าของต้องแยก process ต่อบัญชีและลูกค้า เลือกบัญชีและตรวจสิทธิ์ทรัพยากรกับ Google ก่อนออกค่าผูก ห้ามให้ข้อความในแชตหรือไฟล์นำเข้ากำหนด environment ใช้ OAuth ของผู้ใช้พร้อม openid และสิทธิ์ขั้นต่ำของบริการ เพิ่ม webmasters.readonly, analytics.readonly, bigquery.readonly หรือ yt-analytics.readonly เฉพาะงานนั้น Google Ads ต้องมี adwords และบัญชีที่จำกัดสิทธิ์อ่าน ส่วนตรวจภาษาใช้ cloud-translation แยกสิทธิ์จากงานอื่น ถ้าบังคับการอ่านอย่างเดียวไม่ได้ให้ใช้ไฟล์
-
-ให้โฮสต์ส่ง access token อายุสั้นใน SO_GOOGLE_TOKEN ผ่านสภาพแวดล้อมส่วนตัว ไม่ใส่ในคำสั่ง ไฟล์โครงการ บันทึก หรือผลรายงาน การเข้าสู่ระบบ ต่ออายุ และถอนสิทธิ์อยู่ที่โฮสต์และ Google เมื่อยกเลิกให้หยุด process เดิม ถอนการเชื่อมต่อที่ Google และล้างตัวแปรหรือกำหนด enabled เป็น false ทุกงาน API ตรวจ sub จาก UserInfo ก่อนอ่าน ไม่เลือกบัญชีแรก ใช้ SO_GOOGLE_BINDING เป็นข้อความ JSON ของสิทธิ์ที่ตรวจแล้ว ตัวอย่างไม่มีความลับ
-
-```json
-{"workspace_id":"demo","site_id":"a","account":"123","enabled":true,"ops":["connection","gsc","inspect","sitemaps"],"quota":8,"property":"https://a.example/"}
-```
-
-เพิ่ม `"mode":"api","account":"123"` ในคำขอที่มีรหัสตรงกัน ลบข้อมูลไฟล์ทิ้ง เริ่มจาก op connection ซึ่งยืนยันตัวตนเท่านั้น quota เป็นจำนวนคำขอ HTTP ต่อการทำงาน รวมตรวจบัญชี สูงสุด 50 ครั้ง โฮสต์ยังต้องคุมโควตารวมและสิทธิ์จริง ระบบไม่ลองซ้ำเอง 401, 403, 404 และ 429 ต้องตรวจเหตุผลก่อนทำงานต่อ
-
-## ลงชื่อเข้าใช้บนเครื่องด้วย OAuth Desktop
-
-ใช้วิธีนี้แทนการจัดหา SO_GOOGLE_TOKEN เอง เฉพาะเมื่อเจ้าของเลือกเชื่อมบัญชี จัดเตรียม Python environment ส่วนตัวพร้อม `python -m pip install "google-auth-oauthlib>=1.2.2,<2" "keyring>=25,<27"` และเปิด API ที่จะใช้ใน Google Cloud ของเจ้าของ สร้าง OAuth client ประเภท Desktop app กำหนด SO_GOOGLE_CLIENT_ID และ SO_GOOGLE_CLIENT_SECRET จากระบบเก็บความลับของเครื่อง ห้ามใส่ค่าลงในแชต คำสั่ง หรือประวัติงาน
-
-1. กำหนด SO_GOOGLE_BINDING ตามตัวอย่างด้านบน ใส่เฉพาะ ops และทรัพยากรที่ได้รับอนุญาต หากยังไม่ทราบ sub ให้ใช้ account เป็น select เฉพาะขั้นลงชื่อเข้าใช้
-2. เจ้าของรัน `python skills/rainmojo-so-lite/scripts/so_google_auth.py login` ด้วยตัวเอง เลือกบัญชีในเบราว์เซอร์และตรวจสิทธิ์ ตัวช่วยใช้ PKCE กับพอร์ตสุ่มบน 127.0.0.1 เท่านั้น ขอ openid และขอบเขตที่สอดคล้องกับ ops เปลี่ยน select เป็นค่า account ที่คืนมาใน binding และในทุกคำขอต่อไป ถ้าเลือกผิดให้ logout บัญชีนั้น
-3. ตรวจ `python skills/rainmojo-so-lite/scripts/so_google_auth.py status` เพื่อดูว่ามีสิทธิ์บันทึกในเครื่องหรือไม่ คำสั่งนี้ไม่ตรวจสิทธิ์ระยะไกล ส่ง JSON โหมด api ผ่าน stdin ให้ `python skills/rainmojo-so-lite/scripts/so_google_auth.py run` หรือเรียก `so_google_auth.run(payload, reserve=reserve)` ระบบต่ออายุสิทธิ์ ตรวจบัญชี แล้วใช้ access token เฉพาะระหว่างคำขอ เมื่อเปลี่ยนทรัพยากรหรือ ops ต้องลงชื่อเข้าใช้อีกครั้ง
-4. รัน `python skills/rainmojo-so-lite/scripts/so_google_auth.py logout` เพื่อลบ refresh token เฉพาะ OAuth client บัญชี พื้นที่ และไซต์ที่เลือกในเครื่อง การลบในเครื่องไม่ถอนสิทธิ์ที่ Google หากต้องการถอนสิทธิ์ทั้งหมดให้ยกเลิกการเชื่อมต่อผ่าน [บัญชี Google](https://myaccount.google.com/connections) และหยุดงานที่กำลังรัน
-
-การเก็บสิทธิ์ใช้ Windows Credential Locker, macOS Keychain หรือ Linux Secret Service หากไม่มีคลังที่รองรับหรือใช้ไม่ได้ให้ใช้ไฟล์ ตัวช่วยไม่ใช้ไฟล์ข้อความสำรอง อย่าเปิด login หรือ logout เป็นเครื่องมือที่โมเดลเรียกจากข้อมูลนำเข้า และอย่าเปิดบันทึก HTTP ระดับดีบัก
-
 ## ขอบเขตแต่ละคำสั่ง
 
 ช่วง start และ end รวมวันแรกและวันสุดท้าย รูป YYYY-MM-DD ไม่เกิน 731 วัน ค่ารหัสส่งเป็นข้อความ

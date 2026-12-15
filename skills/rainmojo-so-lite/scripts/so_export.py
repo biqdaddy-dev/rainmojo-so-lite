@@ -18,6 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from so_contract import fingerprint
+from so_export_template import HEADING_TH, report_html
 
 KEYS = ("metric", "value", "unit", "coverage", "source_ref")
 INK = "123941"
@@ -115,7 +116,7 @@ def validate(report):
 
 def markup(columns, rows, digest, thai):
     lang = "th" if thai else "en"
-    heading = "หลักฐานการวัดผล" if thai else "Measurement evidence"
+    heading = HEADING_TH if thai else "Measurement evidence"
 
     def cells(row, tag):
         return (
@@ -124,23 +125,16 @@ def markup(columns, rows, digest, thai):
             + "</tr>"
         )
 
-    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{heading}</title>
-<style>
-@page{{size:A4 landscape;margin:14mm}}
-body{{font:1rem/1.6 Tahoma,Arial,sans-serif;color:#{INK};margin:4% auto;width:92%;max-width:80rem}}
-header{{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}}
-code{{color:#{GREEN}}}h1{{font-size:1.7rem}}main{{overflow:auto}}
-table{{width:100%;border-collapse:collapse;table-layout:fixed;min-width:48rem}}
-th,td{{padding:.72rem;text-align:left;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}}
-th{{color:white;background:#{INK}}}tr:nth-child(even){{background:#{PALE}}}
-th:first-child,th:last-child{{width:23%}}td:nth-child(2){{color:#{GREEN};font-weight:bold}}
-@media print{{body{{margin:0;width:100%;font-size:10pt}}main{{overflow:visible}}table{{min-width:0}}
-tr{{break-inside:avoid}}thead{{display:table-header-group}}}}
-</style></head><body><header><h1>{heading}</h1><code>SHA-256 / {digest[:16]}</code></header>
-<main><table><thead>{cells(columns, "th")}</thead><tbody>
-{"".join(cells(r, "td") for r in rows)}</tbody></table></main></body></html>"""
+    return report_html(
+        lang,
+        heading,
+        digest,
+        cells(columns, "th"),
+        "".join(cells(r, "td") for r in rows),
+        INK,
+        GREEN,
+        PALE,
+    )
 
 
 def pdf(document):
@@ -271,7 +265,7 @@ def slides(columns, rows, digest, thai):
             p.font.color.rgb = RGBColor.from_string(INK)
 
         title(
-            "หลักฐานการวัดผล" if thai else "Measurement evidence",
+            HEADING_TH if thai else "Measurement evidence",
             0.48,
             7,
             26,
@@ -336,7 +330,7 @@ def export(report, directory):
     if target.exists() or target.is_symlink():
         raise FileExistsError("Choose a new run directory")
     columns, rows, digest = validate(report)
-    thai = bool(re.search("[ก-๙]", columns[0]))
+    thai = bool(re.search(r"[\u0e01-\u0e59]", columns[0]))
     document = markup(columns, rows, digest, thai)
     try:
         content = {

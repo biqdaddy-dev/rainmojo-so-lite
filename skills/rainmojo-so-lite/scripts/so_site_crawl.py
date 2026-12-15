@@ -88,16 +88,20 @@ def diff(a, b):
     }
 
 
-def read_maps(p, reader):
+def read_maps(p, reader, prior=None):
     from sitemap_parser import _read_file
 
     maps = p.get("sitemaps", {})
-    queue = deque(dict.fromkeys(p.get("sitemap_seeds", maps)))
-    known = set(queue)
-    errors = []
+    prior = prior or {}
+    queue = deque(dict.fromkeys(prior.get("pending", p.get("sitemap_seeds", maps))))
+    visited = list(prior.get("visited", []))
+    known = set(queue).union(visited)
+    errors = list(prior.get("errors", []))
     sources = []
-    visited = []
-    while queue and len(visited) < int(p.get("max_maps", 50)):
+    budget = int(p.get("max_maps", 50))
+    require(budget > 0, "max_maps")
+    limit = len(visited) + budget
+    while queue and len(visited) < limit:
         ref = queue.popleft()
         visited.append(ref)
         try:
@@ -125,7 +129,7 @@ def read_maps(p, reader):
         "visited": visited,
         "errors": errors,
         "pending": list(queue),
-        "found": len(sources),
+        "found": prior.get("found", 0) + len(sources),
     }
 
 
@@ -139,7 +143,7 @@ def crawl(p, reader=None):
             {
                 k: v
                 for k, v in p.items()
-                if k not in {"batch", "checkpoint", "seconds", "max_pages", "max_bytes"}
+                if k not in {"batch", "checkpoint", "seconds", "max_pages", "max_bytes", "max_maps"}
             },
         ]
     )
@@ -199,7 +203,8 @@ def crawl(p, reader=None):
             add(url, "sf")
         for url in legacy:
             add(url, "fetch_page")
-        sources, state["maps"] = read_maps(p, reader)
+    if not previous or state["maps"]["pending"]:
+        sources, state["maps"] = read_maps(p, reader, state.get("maps"))
         for url, source in sources:
             add(url, source)
         require(rows or state["maps"]["errors"] or state["maps"]["pending"], "no seeds")
@@ -359,7 +364,7 @@ def crawl(p, reader=None):
         "bytes": state["bytes"],
         "renders": state["renders"],
     }
-    if queue:
+    if queue or maps["pending"]:
         saved = deepcopy(dict(state, queue=list(queue)))
         result["checkpoint"] = {"state": saved, "digest": digest(saved)}
     for url, row in rows.items():
@@ -390,16 +395,24 @@ def crawl(p, reader=None):
             if rows[v]["state"] == "measured" and rows[v]["status"] >= 400
         ]
         returns = {}
-        for _, v in fields.get("hreflang", []):
+        labels = fields.get("hreflang", [])
+        own = {lang.lower() for lang, link in labels if link == url}
+        for lang, v in labels:
+            if not v:
+                continue
             other = rows.get(v, {}).get("fields")
-            if v:
-                returns[v] = (
-                    "unknown"
-                    if not other
-                    else "found"
-                    if any(back == url for _, back in other["hreflang"])
-                    else "missing"
-                )
+            if not other:
+                returns[v] = "unknown"
+                continue
+            alternate = other["hreflang"]
+            back = {code.lower() for code, link in alternate if link == url}
+            target = {code.lower() for code, link in alternate if link == v}
+            if not back:
+                returns[v] = "missing"
+            elif (own and not own.intersection(back)) or (target and lang.lower() not in target):
+                returns[v] = "mismatch"
+            else:
+                returns.setdefault(v, "found")
         row["hreflang_return"] = returns
     result["states"] = dict(Counter(row["state"] for row in rows.values()))
     return dict(result, pages=rows)

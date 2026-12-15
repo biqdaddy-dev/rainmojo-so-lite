@@ -143,13 +143,29 @@ def render(rows, lang):
     }
 
 
+def writable_state_dir(folder):
+    """Never place operational databases at a client root or in its upload tree."""
+    path = Path(folder).absolute()
+    for part in (path, *path.parents):
+        if part.is_symlink() or getattr(part, "is_junction", lambda: False)():
+            raise ValueError("Workspace must use a plain directory")
+    path = path.resolve(strict=True)
+    for part in (path, *path.parents):
+        if (part / "workspace-routing.json").is_file():
+            relative = path.relative_to(part)
+            if not relative.parts or relative.parts[0].casefold() != "work" or len(relative.parts) < 2:
+                raise ValueError("Use the registered client work subdirectory for operational state")
+            break
+    return path
+
+
 class Workspace:
     """The local directory, actor and host come from the caller, not a saved plan."""
 
     def __init__(self, root, team, site, host, actor):
         if not all(isinstance(s, str) and s.strip() for s in (team, site, host, actor)):
             raise ValueError("Explicit workspace, site, host and actor are required")
-        self.root = Path(root).resolve(strict=True)
+        self.root = writable_state_dir(root)
         self.team, self.site, self.host, self.actor = team, site, host, actor
         self.db = self.root / ".so-ledger.sqlite3"
 

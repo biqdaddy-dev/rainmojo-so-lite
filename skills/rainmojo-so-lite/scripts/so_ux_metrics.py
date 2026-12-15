@@ -119,10 +119,14 @@ def ordered(data, stages, start, end):
                 check(sales[key][0] == user and sales[key][1] == row["currency"])
                 dup += 1
             # The earliest observed purchase owns a duplicated transaction even if input is shuffled.
-            sales[key] = min(
-                sales.get(key, (user, row["currency"], when, event)),
-                (user, row["currency"], when, event),
-            )
+            current = (user, row["currency"], when, event, seq)
+            prior = sales.get(key)
+            if prior is None or when < prior[2]:
+                sales[key] = current
+            elif when == prior[2]:
+                check(seq is not None and prior[4] is not None and seq != prior[4])
+                if seq < prior[4]:
+                    sales[key] = current
         else:
             check(not refund)
             key = None

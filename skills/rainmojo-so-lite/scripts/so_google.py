@@ -228,6 +228,22 @@ def file_rows(p):
     require(isinstance(rows, list) and len(rows) <= 250000)
     for row in rows:
         require(isinstance(row, dict) and None not in row)
+        extra = {"youtube": ("channel", "country"), "ads": ("customer", "geo", "language"),
+                 "ga4": ("origin",)}.get(p["op"], ())
+        for label in extra:
+            if label in row:
+                require(row[label] == p.get(label), "mixed_scope")
+        if p["op"] in ("ads", "youtube"):
+            for k in ("start", "end"):
+                if k in row:
+                    require(row[k] == p[k], "mixed_scope")
+            if "date" in row:
+                day = date.fromisoformat(row["date"]).isoformat()
+                require(p["start"] <= day <= p["end"], "outside_window")
+        if p["op"] == "ga4":
+            for label in ("hostName", "hostname", "host"):
+                if label in row:
+                    require(str(row[label]).casefold() == checked_url(p["origin"]).hostname, "mixed_scope")
         if p["op"] == "gsc":
             continue  # GSC validates both detail and total against resolved defaults.
         for key in (
@@ -610,12 +626,12 @@ def traffic(s, p):
                     "metrics": [{"name": k} for k in METRICS],
                     "dateRanges": [{"startDate": p["start"], "endDate": p["end"]}],
                     "dimensionFilter": {
-                        "filter": {
-                            "fieldName": "streamId",
-                            "stringFilter": {
-                                "matchType": "EXACT",
-                                "value": p["stream"],
-                            },
+                        "andGroup": {
+                            "expressions": [
+                                {"filter": {"fieldName": field,
+                                            "stringFilter": {"matchType": "EXACT", "value": value}}}
+                                for field, value in (("streamId", p["stream"]), ("hostName", u.hostname))
+                            ]
                         }
                     },
                     "orderBys": [{"dimension": {"dimensionName": k}} for k in dims],
