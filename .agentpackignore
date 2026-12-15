@@ -4,3 +4,6 @@ docs/
 .agent-state/
 tooling/test_so_files.py
 tooling/test_robots_policy.py
+.pytest_cache
+.ruff_cache
+.mypy_cache

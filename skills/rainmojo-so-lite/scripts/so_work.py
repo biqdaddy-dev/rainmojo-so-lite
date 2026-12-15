@@ -248,9 +248,9 @@ def main():
             so_store.prepare(p, space) if args.plan_store else so_store.submit(p, space)
         )
     elif args.submit_index:
-        import so_extend
+        import so_extend_index
 
-        result = so_extend.submit(p["plan"], p["current"], space)
+        result = so_extend_index.submit(p["plan"], p["current"], space)
     else:
         result = run(p, space)
     if args.export:
