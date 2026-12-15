@@ -20,10 +20,9 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 # RAINMOJO SO Lite
 
-สกิลนี้เป็น**จุดเริ่มต้น** ไม่ได้ตรวจเว็บเอง แต่บอกว่าควรไปใช้ตัวไหนต่อ
-และเป็นที่เก็บไฟล์อ้างอิงกลางที่สกิลกลุ่มผลิตเนื้อหาเรียกใช้
+งานไฟล์ Google, crawl, SERP, ร้านค้า, UX/CRO หรือหลายสกิล อ่าน [คู่มือ](reference/so-work.md) ก่อน ห้ามส่งข้อมูลลูกค้าไป Daddy Dock
 
----
+[google](reference/so-google.md) [site](reference/so-site.md) [ux](reference/so-ux.md) [extend](reference/so-extend.md) [export](reference/so-export.md)
 
 ## ถ้าผู้ใช้เพิ่งเริ่ม ให้ตอบแบบนี้
 
@@ -32,19 +31,19 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 แล้วถามผู้ใช้ว่าอยากได้อะไร แล้วชี้ไปตามตารางนี้
 
-| ผู้ใช้อยากรู้ว่า | ให้ใช้ |
+|ผู้ใช้อยากรู้ว่า|ให้ใช้|
 |---|---|
-| AI มองเห็นเว็บเราไหม ครบทุกด้าน | agent `aiso-audit-lite` |
-| SEO พื้นฐานของเว็บเป็นยังไง | agent `seo-audit-lite` |
-| อยากได้ทั้งสองอย่างในรอบเดียว | agent `so-audit-lite` |
-| บอทของ AI เข้าเว็บได้ไหม | สกิล `aiso-crawlers-lite` |
-| ควรเขียนอะไรก่อนหลัง | agent `seo-content-lite` |
-| คู่แข่งคือใคร เขาได้เปรียบตรงไหน | agent `seo-offpage-lite` |
-| อยากเขียนบทความแล้วส่งขึ้นเว็บ | agent `content-production-orchestrator-lite` |
-| แก้เว็บไปแล้ว อยากรู้ว่าดีขึ้นไหม | สกิล `compare-lite` |
-| อยากได้รายงานรวมส่งลูกค้า | สกิล `report-lite` |
-| AI agent (ChatGPT agent, Claude in Chrome) กดใช้เว็บเราได้ไหม | สกิล `aiso-agent-readiness-lite` |
-| อยากได้การ์ดสรุปในแชตจากผลที่ตรวจไปแล้ว | สกิล `so-present-lite` |
+|AI มองเห็นเว็บเราไหม ครบทุกด้าน|agent `aiso-audit-lite`|
+|SEO พื้นฐานของเว็บเป็นยังไง|agent `seo-audit-lite`|
+|อยากได้ทั้งสองอย่างในรอบเดียว|agent `so-audit-lite`|
+|บอทของ AI เข้าเว็บได้ไหม|สกิล `aiso-crawlers-lite`|
+|ควรเขียนอะไรก่อนหลัง|agent `seo-content-lite`|
+|คู่แข่งคือใคร เขาได้เปรียบตรงไหน|agent `seo-offpage-lite`|
+|อยากเขียนบทความแล้วส่งขึ้นเว็บ|agent `content-production-orchestrator-lite`|
+|แก้เว็บไปแล้ว อยากรู้ว่าดีขึ้นไหม|สกิล `compare-lite`|
+|อยากได้รายงานรวมส่งลูกค้า|สกิล `report-lite`|
+|AI agent (ChatGPT agent, Claude in Chrome) กดใช้เว็บเราได้ไหม|สกิล `aiso-agent-readiness-lite`|
+|อยากได้การ์ดสรุปในแชตจากผลที่ตรวจไปแล้ว|สกิล `so-present-lite`|
 
 **ถ้าไม่แน่ใจ ให้เริ่มที่ `so-audit-lite`** เพราะครอบคลุมที่สุด แล้วค่อยเจาะทีหลัง
 
@@ -52,17 +51,17 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 ## สกิลทั้งหมด 43 ตัว แบ่ง 9 กลุ่ม
 
-| กลุ่ม | สกิล |
+|กลุ่ม|สกิล|
 |---|---|
-| เปิดงานและจบงาน | `new-workspace-lite` `report-lite` `compare-lite` `so-present-lite` |
-| ตรวจฝั่ง AI | `aiso-crawlers-lite` `aiso-llmstxt-lite` `aiso-schema-lite` `aiso-technical-lite` `aiso-content-lite` `aiso-citability-lite` `aiso-platform-lite` `aiso-brand-mentions-lite` `aiso-agent-readiness-lite` |
-| ตรวจฝั่ง SEO | `seo-website-overview-lite` `technical-audit-lite` `seo-heading-matrix-lite` `meta-basics-lite` `seo-schema-lite` `seo-internal-linking-lite` `seo-image-optimizer-lite` `sitemap-architecture-lite` |
-| คำค้นและช่องว่าง | `seo-keyword-research-lite` `seo-keyword-clustering-lite` `seo-content-gap-analysis-lite` `seo-competitor-lite` `seo-topical-authority-lite` |
-| ตรวจและปรับเนื้อหา | `seo-content-audit-lite` `seo-content-enhancement-lite` `seo-content-strategy-lite` `seo-video-lite` |
-| นอกเว็บและท้องถิ่น | `seo-local-seo-lite` `seo-backlink-strategy-lite` |
-| โรงงานเนื้อหา | `new-client-lite` `seo-content-creation-lite` `content-production-lite` `wp-rest-ops-lite` `wp-content-publisher-lite` |
-| เส้นทางง่าย | `content-draft-lite` `wp-connect-lite` `wp-publish-draft-lite` |
-| ย้ายเว็บและพิสูจน์ผล | `seo-migration-lite` `seo-experiment-lite` |
+|เปิดงานและจบงาน|`new-workspace-lite` `report-lite` `compare-lite` `so-present-lite`|
+|ตรวจฝั่ง AI|`aiso-crawlers-lite` `aiso-llmstxt-lite` `aiso-schema-lite` `aiso-technical-lite` `aiso-content-lite` `aiso-citability-lite` `aiso-platform-lite` `aiso-brand-mentions-lite` `aiso-agent-readiness-lite`|
+|ตรวจฝั่ง SEO|`seo-website-overview-lite` `technical-audit-lite` `seo-heading-matrix-lite` `meta-basics-lite` `seo-schema-lite` `seo-internal-linking-lite` `seo-image-optimizer-lite` `sitemap-architecture-lite`|
+|คำค้นและช่องว่าง|`seo-keyword-research-lite` `seo-keyword-clustering-lite` `seo-content-gap-analysis-lite` `seo-competitor-lite` `seo-topical-authority-lite`|
+|ตรวจและปรับเนื้อหา|`seo-content-audit-lite` `seo-content-enhancement-lite` `seo-content-strategy-lite` `seo-video-lite`|
+|นอกเว็บและท้องถิ่น|`seo-local-seo-lite` `seo-backlink-strategy-lite`|
+|โรงงานเนื้อหา|`new-client-lite` `seo-content-creation-lite` `content-production-lite` `wp-rest-ops-lite` `wp-content-publisher-lite`|
+|เส้นทางง่าย|`content-draft-lite` `wp-connect-lite` `wp-publish-draft-lite`|
+|ย้ายเว็บและพิสูจน์ผล|`seo-migration-lite` `seo-experiment-lite`|
 
 รายละเอียดของแต่ละตัวอยู่ใน `CLAUDE.md` ของปลั๊กอิน
 
@@ -72,15 +71,15 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 
 โฟลเดอร์นี้เก็บของที่สกิลกลุ่มโรงงานเนื้อหาเรียกใช้
 
-| โฟลเดอร์ | คืออะไร |
+|โฟลเดอร์|คืออะไร|
 |---|---|
-| `reference/` | ข้อกำหนดและตัวอย่างที่สกิลผลิตเนื้อหาอ่าน |
-| `scripts/` | สคริปต์ Python ที่สกิลเรียกใช้ ทุกตัวมี `--self-test`: `client_workspace.py`, `content_pipeline.py`, `content_formatter.py`, `image_production.py`, `wordpress_publisher.py`, `robots_generator.py`, `page_analyzer.py`, `agent_readiness_lite.py`, `ai_platforms.py`, `present.py`, `present_html.py`, `build_summary.py`, `routing_instruction_gate.py`, `presentation_instruction_gate.py` และตัวช่วย `_isolated_mode.py` ที่ทำให้สคริปต์ยังหาแพ็กเกจเจอเมื่อถูกรันด้วย `python -I` |
-| `templates/widget/` | สัญญาข้อมูลการ์ด Tier 1 (`summary.schema.json`), ป้ายข้อความ, ไอคอน SVG, สไตล์ และตัวอย่าง 6 โหมด |
-| `reference/frameworks/ai-platform-registry.json` | ทะเบียนบอท 68 token และ 11 การ์ดของ 10 แพลตฟอร์ม ข้อเท็จจริงสาธารณะ ไม่มีน้ำหนักคะแนน |
-| `_base/presentation-scaffold.md` | ชั้นแสดงผลสองระดับและ 7 โหมดคำตอบที่ทุกสกิลสืบทอด |
-| `clients/demo-client/` | ตัวอย่างโครงโฟลเดอร์ลูกค้า ใช้เป็นแบบตอนสร้างของจริง |
-| `_base/` | แบบร่างโครงสกิล |
+|`reference/`|ข้อกำหนดและตัวอย่างที่สกิลผลิตเนื้อหาอ่าน|
+|`scripts/`|สคริปต์ Python ที่สกิลเรียกใช้ ทุกตัวมี `--self-test`: `client_workspace.py`, `content_pipeline.py`, `content_formatter.py`, `image_production.py`, `wordpress_publisher.py`, `robots_generator.py`, `page_analyzer.py`, `agent_readiness_lite.py`, `ai_platforms.py`, `present.py`, `present_html.py`, `build_summary.py`, `routing_instruction_gate.py`, `presentation_instruction_gate.py` และตัวช่วย `_isolated_mode.py` ที่ทำให้สคริปต์ยังหาแพ็กเกจเจอเมื่อถูกรันด้วย `python -I`|
+|`templates/widget/`|สัญญาข้อมูลการ์ด Tier 1 (`summary.schema.json`), ป้ายข้อความ, ไอคอน SVG, สไตล์ และตัวอย่าง 6 โหมด|
+|`reference/frameworks/ai-platform-registry.json`|ทะเบียนบอท 68 token และ 11 การ์ดของ 10 แพลตฟอร์ม ข้อเท็จจริงสาธารณะ ไม่มีน้ำหนักคะแนน|
+|`_base/presentation-scaffold.md`|ชั้นแสดงผลสองระดับและ 7 โหมดคำตอบที่ทุกสกิลสืบทอด|
+|`clients/demo-client/`|ตัวอย่างโครงโฟลเดอร์ลูกค้า ใช้เป็นแบบตอนสร้างของจริง|
+|`_base/`|แบบร่างโครงสกิล|
 
 **ห้ามแก้ไฟล์ในโฟลเดอร์เหล่านี้ระหว่างทำงานให้ลูกค้า** เพราะสกิลอื่นอ่านจากที่นี่ร่วมกัน
 ถ้าอยากได้ค่าเฉพาะลูกค้ารายไหน ให้ไปตั้งในโฟลเดอร์ของลูกค้ารายนั้นแทน

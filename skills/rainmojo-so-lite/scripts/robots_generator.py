@@ -16,7 +16,8 @@ import argparse
 import sys
 import json
 import re
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit, urljoin
+from fnmatch import fnmatchcase
 
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -70,6 +71,12 @@ for _c in _reg.crawlers():
         AI_CRAWLERS[_c["token"]] = _entry
 
 
+def _policy_text(response):
+    """Robots files use UTF-8 even for text/plain without a charset."""
+    raw = getattr(response, "content", None)
+    return raw.decode("utf-8-sig", "replace") if isinstance(raw, bytes) else response.text
+
+
 def fetch_robots(url: str) -> dict:
     """Fetch and parse robots.txt from a URL."""
     parsed = urlparse(url)
@@ -89,11 +96,12 @@ def fetch_robots(url: str) -> dict:
             "User-Agent": "Mozilla/5.0 (compatible; RobotsTxtAnalyzer/1.0)"
         }, timeout=10)
 
+        result["fetch_status"] = resp.status_code
         if resp.status_code == 200:
             result["exists"] = True
-            result["raw"] = resp.text
-            result["rules"], result["sitemaps"] = parse_robots(resp.text)
-            result["declared_preferences"] = parse_declared_preferences(resp.text)
+            result["raw"] = _policy_text(resp)
+            result["rules"], result["sitemaps"] = parse_robots(result["raw"])
+            result["declared_preferences"] = parse_declared_preferences(result["raw"])
             known = {c["token"].lower() for c in _reg.crawlers()} | {"*", "googlebot", "bingbot", "googlebot-image",
                      "googlebot-news", "googlebot-video", "adsbot-google", "mediapartners-google", "yandex", "yandexbot",
                      "baiduspider", "duckduckbot", "slurp", "facebot", "linkedinbot", "pinterestbot", "twitterbot", "ia_archiver",
@@ -101,38 +109,20 @@ def fetch_robots(url: str) -> dict:
             result["unregistered_tokens"] = sorted({v.get("token", k) for k, v in result["rules"].items()
                                                     if k not in known and not k.startswith("*")}, key=str.lower)
 
-            # Check each AI crawler
-            for bot_name, bot_info in AI_CRAWLERS.items():
-                status = get_bot_status(result["rules"], bot_name)
-                result["ai_status"][bot_name] = {
-                    "status": status,
-                    "owner": bot_info["owner"],
-                    "purpose": bot_info["purpose"],
-                    "recommended": bot_info["recommended"],
-                    "ok": bot_info["recommended"] == "Site decides" or
-                          (status in ("ALLOWED", "NOT_SPECIFIED") and bot_info["recommended"] == "Allow") or
-                          (status == "BLOCKED" and bot_info["recommended"] == "Block"),
-                    "role": bot_info.get("role"),
-                    "evidence_tier": bot_info.get("evidence_tier"),
-                    "respects_robots_txt": bot_info.get("respects_robots_txt"),
-                    "platform_ids": bot_info.get("platform_ids", []),
-                }
-
-            # Check search crawlers
-            for bot_name, bot_info in SEARCH_CRAWLERS.items():
-                status = get_bot_status(result["rules"], bot_name)
-                result["ai_status"][bot_name] = {
-                    "status": status,
-                    "owner": bot_info["owner"],
-                    "purpose": bot_info["purpose"],
-                    "recommended": "Allow",
-                    "ok": status == "ALLOWED",
-                }
-        else:
-            result["exists"] = False
-
     except requests.RequestException as e:
         result["error"] = str(e)
+        result["fetch_status"] = "timeout" if isinstance(e, requests.Timeout) else "error"
+
+    result["policy"] = policy_state(result["fetch_status"])
+    if result["policy"] == "unknown":
+        result["exists"] = None
+    for bot, info in {**AI_CRAWLERS, **SEARCH_CRAWLERS}.items():
+        decision = decide(result["rules"], bot, url, result["fetch_status"])
+        recommended = "Allow" if bot in SEARCH_CRAWLERS else info["recommended"]
+        ok = None if decision["permission"] == "UNKNOWN" else (
+            recommended == "Site decides" or
+            decision["permission"] == ("ALLOWED" if recommended == "Allow" else "BLOCKED"))
+        result["ai_status"][bot] = {**info, **decision, "recommended": recommended, "ok": ok}
 
     return result
 
@@ -172,7 +162,7 @@ def parse_robots(text: str) -> tuple:
     current_agents = []
     last_was_agent = False
 
-    for line in (text or "").lstrip("\ufeff").split("\n"):
+    for line in (text or "").lstrip("\ufeff").splitlines():
         line = line.split("#", 1)[0].strip()
         if not line or ":" not in line:
             continue
@@ -199,7 +189,8 @@ def parse_robots(text: str) -> tuple:
                 rules[agent]["disallow"].append(value)
         elif key == "sitemap":
             sitemaps.append(value)
-        last_was_agent = False
+        if key in ("allow", "disallow"):
+            last_was_agent = False
 
     return rules, sitemaps
 
@@ -212,30 +203,91 @@ HYGIENE_PATH_RE = re.compile(r"^/(?:wp-admin|wp-includes|wp-json|wp-login|xmlrpc
 def _status_from_rules(bot_rules: dict) -> str:
     disallow = [d for d in bot_rules.get("disallow", []) if d]
     allow = [a for a in bot_rules.get("allow", []) if a]
-    if "/" in disallow and "/" not in allow:
-        return "BLOCKED"
-    content_blocks = [d for d in disallow if d != "/" and not HYGIENE_PATH_RE.match(d)]
-    if content_blocks:
+    disallow = [d for d in disallow if d not in allow]
+    if any(d.rstrip("*") == "/" for d in disallow):
+        return "PARTIAL" if allow else "BLOCKED"
+    if any(not HYGIENE_PATH_RE.match(d) for d in disallow):
         return "PARTIAL"
     return "ALLOWED"
 
 
-def get_bot_status(rules: dict, bot_name: str) -> str:
-    """Determine if a bot is allowed, blocked, partially blocked, or not specified.
-
-    Lookup is case-insensitive (RFC 9309); a group that names the bot wins over the
-    wildcard group; a bot named nowhere inherits the wildcard group; no wildcard and
-    no group means NOT_SPECIFIED (crawling permitted by default)."""
+def _group(rules, bot_name):
     key = (bot_name or "").lower()
     if key in rules:
-        return _status_from_rules(rules[key])
-    for agent, agent_rules in rules.items():
-        if agent.lower() == key:
-            return _status_from_rules(agent_rules)
-    if "*" in rules:
-        wild = _status_from_rules(rules["*"])
-        return wild if wild != "ALLOWED" else "ALLOWED"
-    return "NOT_SPECIFIED"
+        return rules[key]
+    return next((v for k, v in rules.items() if k.lower() == key), rules.get("*"))
+
+
+def get_bot_status(rules: dict, bot_name: str) -> str:
+    """Site summary only. Use decide() for actual URL permissions."""
+    group = _group(rules, bot_name)
+    return _status_from_rules(group) if group is not None else "NOT_SPECIFIED"
+
+
+def request_policy(session, url, timeout):
+    parsed = urlsplit(url)
+    try:
+        response = session.get(f"{parsed.scheme}://{parsed.netloc}/robots.txt", timeout=timeout)
+    except requests.Timeout:
+        return "timeout", ""
+    except requests.RequestException:
+        return "error", ""
+    return response.status_code, _policy_text(response) if response.status_code == 200 else ""
+
+
+def request_page(session, url, timeout):
+    """Verify each origin before fetching its page, including across redirects."""
+    policies = {}
+    seen = set()
+    while url not in seen and len(seen) <= requests.sessions.DEFAULT_REDIRECT_LIMIT:
+        seen.add(url)
+        origin = urlsplit(url)[:2]
+        if origin not in policies:
+            policies[origin] = request_policy(session, url, timeout)
+        status, text = policies[origin]
+        if policy_state(status) == "unknown":
+            return url, status, text, None
+        try:
+            response = session.get(url, timeout=timeout, allow_redirects=False)
+        except requests.RequestException:
+            break
+        if not response.is_redirect:
+            return url, status, text, response
+        url = urljoin(url, response.headers["Location"])
+    return url, status, text, None
+
+
+def policy_state(status):
+    if status == 200:
+        return "available"
+    return "absent" if status in (404, 410) else "unknown"
+
+
+def _matches(pattern, path):
+    # Only * and a final $ are special. Escape shell glob syntax.
+    anchored = pattern.endswith("$")
+    pattern = pattern.removesuffix("$").replace("[", "[[]").replace("?", "[?]")
+    return fnmatchcase(path, pattern if anchored else pattern + "*")
+
+
+def decide(rules, bot, url, fetch_status=200):
+    """Keep site-level policy separate from the winning rule for one request."""
+    parsed = urlsplit(url)
+    path = (parsed.path or "/") + ("?" + parsed.query if parsed.query else "")
+    policy = policy_state(fetch_status)
+    if policy != "available":
+        rules = {}
+    group = _group(rules, bot) or {}
+    matches = ((len(pattern.encode("utf-8")), directive == "allow", pattern)
+               for directive in ("allow", "disallow")
+               for pattern in group.get(directive, []) if pattern and _matches(pattern, path))
+    _, allowed, pattern = max(matches, default=(0, True, None))
+    winning_rule = ("Allow: " if allowed else "Disallow: ") + pattern if pattern else None
+    return {
+        "bot": bot, "path": path, "group": group.get("token"), "winning_rule": winning_rule,
+        "status": "UNKNOWN" if policy == "unknown" else get_bot_status(rules, bot),
+        "permission": "UNKNOWN" if policy == "unknown" else ("ALLOWED" if allowed else "BLOCKED"),
+    }
 
 
 def generate_robots(policy: str, sitemap_url: str = "", domain: str = "") -> str:
@@ -298,6 +350,8 @@ def generate_robots(policy: str, sitemap_url: str = "", domain: str = "") -> str
 
 def format_analysis(data: dict) -> str:
     """Format analysis as markdown."""
+    if data.get("policy") == "unknown":
+        return "robots.txt COULD NOT VERIFY (%s)" % data.get("fetch_status")
     lines = [
         f"# robots.txt Analysis",
         f"",
@@ -506,6 +560,8 @@ def main():
             print(f"```\n{content}```")
 
     elif args.mode == "diff":
+        if data.get("policy") == "unknown":
+            sys.exit(format_analysis(data))
         if not data["exists"]:
             print("No current robots.txt found, generating a new one.")
             content = generate_robots(args.policy, args.sitemap or "", domain)

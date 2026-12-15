@@ -142,69 +142,29 @@ def detect_ssr(html):
 # 2. AI crawler access (RFC 9309 robots.txt)
 # ---------------------------------------------------------------------------
 
-def _parse_robots_txt(robots_text):
-    """Return mapping of lower-cased user-agent token -> list of disallow paths.
-
-    RFC 9309: consecutive User-agent lines share one group; tokens match case-
-    insensitively; a UTF-8 BOM on the first line is ignored; comments dropped."""
-    blocks = {}
-    current_agents = []
-    last_was_agent = False
-    for line in (robots_text or "").lstrip("\ufeff").splitlines():
-        line = line.split("#")[0].strip()
-        if not line:
-            continue
-        low = line.lower()
-        if low.startswith("user-agent:"):
-            agent = line.split(":", 1)[1].strip().lower()
-            if not last_was_agent:
-                current_agents = []
-            if agent not in current_agents:
-                current_agents.append(agent)
-            blocks.setdefault(agent, [])
-            last_was_agent = True
-            continue
-        if low.startswith("disallow:") and current_agents:
-            path = line.split(":", 1)[1].strip()
-            if path:
-                for ag in current_agents:
-                    blocks.setdefault(ag, []).append(path)
-        last_was_agent = False
-    return blocks
+from robots_generator import decide, parse_robots, policy_state, request_page, request_policy
 
 
 def bot_statuses(robots_text):
-    blocks = _parse_robots_txt(robots_text)
-    wildcard_blocks = blocks.get("*", [])
-    out = {}
-    for bot in AI_BOTS:
-        key = bot.lower()
-        if key in blocks:
-            out[bot] = "BLOCKED" if "/" in blocks[key] else "ALLOWED"
-        elif "/" in wildcard_blocks:
-            out[bot] = "BLOCKED"
-        else:
-            out[bot] = "NOT_SPECIFIED"
-    return out
+    rules, _ = parse_robots(robots_text)
+    return {bot: (decide(rules, bot, "/")["permission"]
+                  if bot.lower() in rules or decide(rules, bot, "/")["winning_rule"]
+                  else "NOT_SPECIFIED") for bot in AI_BOTS}
 
 
-def check_crawler_access(session, url, html, resp_headers):
-    parsed = urlparse(url)
-    base = "%s://%s" % (parsed.scheme, parsed.netloc)
+def check_crawler_access(session, url, html, resp_headers, robots=None):
     x_robots = resp_headers.get("X-Robots-Tag", "")
     soup = BeautifulSoup(html, "lxml")
     meta_robots_tags = soup.find_all("meta", attrs={"name": re.compile(r"robots", re.I)})
     meta_content = " ".join(t.get("content", "") for t in meta_robots_tags).lower()
     ai_directives = [d for d in ("noai", "noimageai") if d in meta_content or d in x_robots.lower()]
-    robots_resp = _safe_get(session, base + "/robots.txt")
-    if robots_resp is None:
-        return {"check": "BOT-01 documented AI search crawlers allowed", "verdict": "COULD NOT VERIFY",
-                "x_robots_tag": x_robots or None, "meta_robots": meta_content or None, "ai_directives": ai_directives,
-                "bot_access": {}, "robots_txt_found": None, "note": "robots.txt could not be fetched"}
-    robots_text = robots_resp.text if robots_resp.status_code == 200 else ""
-    status = bot_statuses(robots_text)
+    code, text = robots if robots is not None else request_policy(session, url, REQUEST_TIMEOUT)
+    rules, _ = parse_robots(text)
+    decisions = {bot: decide(rules, bot, url, code) for bot in AI_BOTS}
+    status = {bot: value["permission"] for bot, value in decisions.items()}
+    unknown = policy_state(code) == "unknown"
     blocked = [b for b, s in status.items() if s == "BLOCKED"]
-    verdict = "FAIL" if blocked or ai_directives else "PASS"
+    verdict = "COULD NOT VERIFY" if unknown else ("FAIL" if blocked or ai_directives else "PASS")
     return {
         "check": "BOT-01 documented AI search crawlers allowed",
         "verdict": verdict,
@@ -212,8 +172,9 @@ def check_crawler_access(session, url, html, resp_headers):
         "meta_robots": meta_content or None,
         "ai_directives": ai_directives,
         "bot_access": status,
-        "robots_txt_found": bool(robots_text),
-        "note": ("blocked: " + ", ".join(blocked)) if blocked else "no documented search or user-fetch crawler is blocked",
+        "robots_txt_found": None if unknown else code == 200,
+        "fetch_status": code, "policy": policy_state(code), "decisions": decisions,
+        "note": "robots.txt could not be verified" if unknown else ("blocked: " + ", ".join(blocked)) if blocked else "no documented search or user-fetch crawler is blocked",
     }
 
 
@@ -370,13 +331,15 @@ def format_json(url, ssr, crawler, content, llms):
 
 def analyze(url):
     session = _session()
-    resp = _safe_get(session, url)
+    url, code, text, resp = request_page(session, url, REQUEST_TIMEOUT)
+    if policy_state(code) == "unknown":
+        sys.exit("robots.txt COULD NOT VERIFY (%s), crawl suspended" % code)
     if resp is None or resp.status_code >= 400:
         sys.exit("Failed to fetch %s" % url)
     html = resp.text
     ssr = detect_ssr(html)
     time.sleep(0.3)
-    crawler = check_crawler_access(session, url, html, dict(resp.headers))
+    crawler = check_crawler_access(session, url, html, dict(resp.headers), (code, text))
     time.sleep(0.3)
     content = extract_content_blocks(html)
     time.sleep(0.3)
