@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.12.0 (2026-12-18)
+
+### สิ่งที่ผู้ใช้จะเห็น
+
+- ก่อนสร้างหน้าหลายสาขาหรือหลายรุ่น ระบบบอกว่าหน้าไหนควรมีหน้าเอง ควรรวม หรือควรเป็นแค่ตัวกรอง
+- รายงานตรวจเนื้อหาชี้กลุ่มหน้าที่ให้ข้อมูลซ้ำกัน และหน้าที่เปลี่ยนวันที่อัปเดตโดยเนื้อหาไม่เปลี่ยน
+- ชื่อผู้ตรวจต้องเป็นคนจริงที่ตรวจจริง และหน้ารีวิวสินค้าต้องบอกวิธีทดสอบกับเกณฑ์ที่ใช้
+
+### Under the hood
+
+- Google's spam policies on scaled content abuse and thin affiliation, folded in from rainmojo-so 3.32.0 (LITE-022,
+  after RSO-068). Lite has no audit, authorship or schema frameworks and no rule counters, so each rule has one owning
+  skill and the others point at it; the full edition's `page_set_check.py` and `content_rules_check.py` rows are not
+  shipped.
+- `content-creation-sibling-page-generation.json` (lite copy) and `seo-content-creation-lite`: rule 0, a page earns
+  its URL only with decision data that differs from its siblings and serves its intent; rule 3 no longer passes a set
+  by paraphrase; rule 5 records index, merge or filter_noindex per page (filter at 90 percent of the shorter list,
+  lists of 3 items or more). The affiliate section lives in `seo-content-creation-lite`.
+- Credit authenticity lives in `seo-content-enhancement-lite`; the dateModified material-change rule lives in
+  `aiso-schema-lite`. `seo-content-audit-lite` compares pages of one template by decision data and listed items,
+  reports dates moved with no change and checks credits; `content-draft-lite`, `content-production-lite` and
+  `wp-content-publisher-lite` point at the owners.
+- Supersedes the unmerged branch `feat/lite-017-google-search-spam-policy`, which pointed 23 skills at a generic
+  spam-policy checklist and carried none of the set, credit, date or affiliate rules.
+
 ## 2.11.2
 
 ### สิ่งที่ผู้ใช้จะเห็น
