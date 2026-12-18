@@ -91,6 +91,10 @@ card from `present.py`: counts of checks passed, never a weighted score, no emoj
 - Python 3.10+ กับ `pip install requests beautifulsoup4 pillow` (pillow ใช้ย่อและบีบอัดรูปบทความ)
 - ไม่บังคับ: ถ้าจะตรวจหน้าเว็บแบบเรนเดอร์จริงใน `scripts/agent_readiness_lite.py`
   ให้ `pip install playwright` แล้ว `playwright install chromium`
+- ไม่บังคับ: ส่งออกรายงานเป็น Excel หรือ PowerPoint ใน `scripts/so_export.py` ให้ `pip install openpyxl python-pptx`
+  และอ่านไฟล์ตั้งค่า YAML ใน `scripts/so_extend_review.py` ให้ `pip install pyyaml`
+- `so_store`, `so_local`, `so_google_auth` และ `so_extend_index` ที่ `scripts/so_work.py` และ `scripts/so_extend.py`
+  เรียกเป็นโมดูลของรุ่นเต็มเท่านั้น รุ่นนี้ไม่มีและไม่ต้องติดตั้ง
 
 ---
 ## กฎ

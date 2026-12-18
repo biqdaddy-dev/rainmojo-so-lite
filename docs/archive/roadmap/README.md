@@ -27,5 +27,6 @@
 | LITE-018 | release | ออกรุ่น 2.10.0 รวม LITE-017: 9 manifest, หัวข้อ 2.10.0 ใน CHANGELOG, 1 tag กับ 1 GitHub Release ที่ตรวจข้อความด้วย release_wording.py ผ่าน | 2026-12-13 | 2026-12-14 | 0.5 | 0.3 | 40k | 26 |
 | LITE-021 | skills | ลบชื่อธุรกิจจริงและชื่อบัญชีเครื่องออกจาก log, image-spec.contract.md, คอมเมนต์และชื่อเทสต์ของ image_spec (แทนด้วย brief-a ถึง brief-l) ไม่มีโค้ดที่ทำงานเปลี่ยน | 2026-12-18 | 2026-12-18 | 0.5 | 0.5 | 120k | 30 |
 | LITE-022 | release | ออกรุ่น 2.11.3 รวม LITE-021: 9 manifest กับ so_build.py, หัวข้อ 2.11.3 ใน CHANGELOG, 1 tag กับ 1 GitHub Release ที่ตรวจข้อความด้วย release_wording.py ผ่าน | 2026-12-18 | 2026-12-18 | 0.3 | 0.2 | 30k | 30 |
+| LITE-026 | release | ด่านมาตรฐานของ release-plugin.py ติด SC-DEPS 8 ข้อที่มีอยู่แล้วตั้งแต่ 2.11.2: SKILL.md ของ rainmojo-so-lite บอกแพ็กเกจเสริม openpyxl, python-pptx, pyyaml และบอกว่าโมดูลสี่ตัวมีเฉพาะรุ่นเต็ม ไม่มีโค้ดที่ทำงานเปลี่ยน | 2026-12-18 | 2026-12-18 | 0.5 | 0.5 | 150k | 33 |
 
 งานเก่าของปลั๊กอินนี้ใช้รหัส `DP-` และอยู่ใน PR เดิม, CHANGELOG และ git log ตามเดิม
