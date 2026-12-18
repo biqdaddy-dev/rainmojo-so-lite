@@ -3127,7 +3127,7 @@ check("on, the prompt says it as a fraction", "Each bowl is about a tenth as wid
 refuses("the switch must be true or false", "relative_size_clause must be true or false", lambda s: s.update(relative_size_clause="yes"))
 
 print("C70 seated landmarks for scale anchors; an anchor in a pose its person is not in")
-# The sweep session: "the mid-thigh of the surgeon standing" for a seated surgeon (s45).
+# The sweep session: "the mid-thigh of the surgeon standing" for a seated surgeon (brief-i).
 def _seated_with(anchor, height):
     spec = copy.deepcopy(EXAMPLE)
     spec["subjects"][1].update(posture="seated", pose="seated on a stool, leaning in")
@@ -3265,7 +3265,7 @@ check("'at her left' says where, not whose", "plate" not in image_spec.own_thing
 check("one thing held is not listed", "q_pharmacist_own_things" not in {q["id"] for q in image_spec.build_questions(EXAMPLE, image_spec.derive(EXAMPLE, WIDTH, HEIGHT))})
 
 print("C73 a thing placed in the reserved negative space is warned")
-# The sweep session's minimal run (sustainmap-rooftop-visible).
+# The sweep session's minimal run (brief-j-rooftop-visible).
 check("a reserved region is read from the negative space's opening phrase", image_spec.frame_region("the upper left quarter") == {"v": "top", "h": "left"})
 check("'right of centre' is not the right edge", "h" not in image_spec.frame_region("right of centre, behind the counter"))
 _ns = copy.deepcopy(EXAMPLE)
@@ -3275,7 +3275,7 @@ check("a thing in the reserved region is warned", any("shelving" in w and "negat
 _ns["objects"][2]["position"] = "across the upper left of the counter"
 _ns["objects"][0]["position"] = "centre of the frame, running across it"
 check(
-    "a part of a centred thing is placed by its offset (the sweep session: papayiw's pen)",
+    "a part of a centred thing is placed by its offset (the sweep session: brief-f's pen)",
     any("shelving" in w and "negative_space" in w for w in image_spec.validate_spec(_ns, WIDTH, HEIGHT, DEFAULTS)[1]),
 )
 _ns["objects"][0]["position"] = "lower right of the frame"
@@ -3286,7 +3286,7 @@ check(
 _ns["objects"][2]["position"] = "across the upper left background"
 _ns["composition"]["negative_space"] = "the upper left quarter, where the plain wall above the shelving reads as an even field"
 check(
-    "a thing the quiet field is written around is warned, more softly (the sweep session: drivehub's canopy)",
+    "a thing the quiet field is written around is warned, more softly (the sweep session: brief-d's canopy)",
     any("shelving" in w and "described around it" in w for w in image_spec.validate_spec(_ns, WIDTH, HEIGHT, DEFAULTS)[1]),
 )
 _ns["objects"][2]["position"] = "upper right background beyond the counter"

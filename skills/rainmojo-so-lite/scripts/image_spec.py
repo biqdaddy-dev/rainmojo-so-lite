@@ -939,7 +939,7 @@ EYE_LINE_BAND_M = 0.15
 def eyes_on_horizon(spec: dict[str, Any]) -> list[dict[str, Any]]:
     """Standing people on the camera's floor whose eyes the horizon actually meets.
 
-    pulseth's prompt told the model the horizon passed above a vendor's head and,
+    brief-g's prompt told the model the horizon passed above a vendor's head and,
     a sentence later, through her eyes: she was counted as a standing person on
     the camera's floor although the lens stood 5 cm above the top of her head.
     """
@@ -1417,7 +1417,7 @@ def listed_contents(name: str) -> tuple[str, list[str]]:
 # Which way a person faces, from the words the spec uses for it.
 FACING_AWAY_RE = re.compile(
     # "from behind the head of the bed" is where someone stands, not which way
-    # they face (the lite session's finding on theklinique), so bare "from
+    # they face (the lite session's finding on brief-k), so bare "from
     # behind" does not count.
     r"\b(?:backs? (?:three-quarters )?to the (?:lens|camera)|facing away|"
     r"(?:seen|viewed|shot) from behind|backs? three-quarters|"
@@ -3159,7 +3159,7 @@ def validate_spec(
             names = [n for n in (_text(entity.get("short_name")).lower(), _text(entity.get("id")).replace("_", " ").lower()) if n]
             if any(re.search(r"\b" + re.escape(n) + r"\b", reserved_text) for n in names):
                 # The quiet field is written around it, so it shares the region:
-                # the canopy won the quarter in all three drivehub images.
+                # the canopy won the quarter in all three brief-d images.
                 warnings.append(
                     f"{kind} {_text(entity.get('id'))}: the quiet area in composition.negative_space is "
                     f"described around it, in the same {reserved['v']} {reserved['h']} region. Leave room "
