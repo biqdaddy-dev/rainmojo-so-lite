@@ -117,6 +117,8 @@ after an ambiguous or incompletely observed write.
 - Fetch and compare the individual post and every media item after writes,
   including title, content, links, taxonomy, caption, credit, dimensions, and SEO fields.
 - Report verification failures instead of claiming success.
+- dateModified and any visible updated-on date follow the rule in `aiso-schema-lite`: never save a
+  published post only to touch it.
 
 ## Output
 

@@ -236,6 +236,15 @@ python "{PLUGIN_ROOT}/skills/rainmojo-so-lite/scripts/image_production.py" revie
 - A passed review requires structured evidence tied to the exact image file.
   Reprocessing an image invalidates every previous visual approval.
 
+## Page sets, credits and dates
+
+- A sibling page set sends only its `index` pages to drafting (rule 5 of
+  `content-creation-sibling-page-generation.json`); merge and filter_noindex pages never become drafts.
+- A reviewed-by credit ships only under the rule in `seo-content-enhancement-lite`; an affiliate or
+  product review page follows the affiliate section of `seo-content-creation-lite`.
+- dateModified and any visible updated-on date follow the rule in `aiso-schema-lite`: a re-run that
+  changes nothing material keeps the date.
+
 ## Review guidance for model-drafted sections (decision layer)
 
 This section is judgement inside the review record that `content_qa_passed` already requires.

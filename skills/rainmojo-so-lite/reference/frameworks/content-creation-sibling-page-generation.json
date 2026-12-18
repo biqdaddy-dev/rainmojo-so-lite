@@ -1,6 +1,6 @@
 {
   "_owner": "seo-content-creation",
-  "_scope": "Database-sourced sibling page sets: per-location, per-branch, per-store, per-variant, per-model page families produced from one structured record set. Additive to the W1 to W7 write-time phases; replaces nothing. Applies whenever more than one page is generated from the same template against different records.",
+  "_scope": "Database-sourced sibling page sets: per-location, per-branch, per-store, per-variant, per-model page families produced from one structured record set. Additive to the W1 to W7 write-time phases; replaces nothing. Applies whenever more than one page is generated from the same template against different records. Rule 0 decides whether a page is planned at all; rules 1 to 4 govern writing it; rule 5 decides which pages of the finished set get an indexable URL.",
   "when_this_applies": {
     "triggers": [
       "A page set where every member shares a template and differs only by the entity it describes",
@@ -8,6 +8,22 @@
       "Any request phrased as 'generate the same page for each of these'"
     ],
     "does_not_apply_to": "Single standalone articles, and pillar or cluster pages whose bodies are individually briefed. Those follow W1 to W7 only."
+  },
+  "rule_0_page_earns_its_url": {
+    "statement": "Before any page in the set is generated, each planned URL must carry entity-specific decision data that differs from its siblings and serves the intent the page targets. A set that varies only the entity name, or only its phrasing, does not earn one URL per entity.",
+    "decision_data": "The facts a reader uses to choose between the entities: what changes the decision for this entity and not for its siblings.",
+    "examples": [
+      "walking minutes to the nearest station",
+      "common fees or service charge per month",
+      "pet policy",
+      "filter replacement cost and interval",
+      "the season or months the service runs",
+      "price range",
+      "access limits such as opening days, age rules or booking rules",
+      "items in stock or units available"
+    ],
+    "intent_test": "Name the query intent the page serves and the decision fields that answer it. A field that does not change what a reader with that intent would choose does not count, even when its value differs.",
+    "failure_mode_prevented": "Scaled content abuse: many URLs that differ in keywords but give a reader nothing new to decide with. Google's spam policies name this pattern whoever or whatever produced the pages."
   },
   "rule_1_record_is_the_only_fact_source": {
     "statement": "Every material fact on a sibling page comes only from the structured record for that entity. The model supplies sentence construction and ordering. It never supplies a fact.",
@@ -33,11 +49,12 @@
     "failure_mode_prevented": "Without an exemplar the generator invents a different structure per entity, and the set stops being comparable page to page."
   },
   "rule_3_no_shared_phrasing": {
-    "statement": "A standing instruction is carried in every generation call: sibling pages must not repeat each other's phrasing. Shared structure is required, shared sentences are forbidden.",
+    "statement": "A standing instruction is carried in every generation call: sibling pages must not repeat each other's phrasing. Shared structure is required, shared sentences are forbidden. Text that differs is not value that differs: this rule never substitutes for rule 0.",
     "what_may_repeat": "Heading text where the heading is a fixed question, schema field names, legal or safety wording that must stay verbatim, and the brand voice register.",
     "what_may_not_repeat": "Body sentences, intro paragraphs, section openers, list item phrasing, closing paragraphs, and meta descriptions.",
     "check": "Compare each generated page against every other page already generated in the same set. Flag any body sentence that appears in more than one page. Rewrite the later occurrence from that page's own record rather than paraphrasing the earlier one.",
-    "failure_mode_prevented": "Without this instruction the set comes out as boilerplate clones with the entity name swapped, which reads as duplicate content across the whole family."
+    "failure_mode_prevented": "Without this instruction the set comes out as boilerplate clones with the entity name swapped, which reads as duplicate content across the whole family.",
+    "never_paraphrase_to_pass": "Paraphrasing a sibling so the sentences stop matching is forbidden. When the record has nothing different to say, the pair fails rule 0: send it to rule 5 instead of rewording it again."
   },
   "rule_4_field_by_field_verification": {
     "statement": "Before any sibling page moves to publish, verify its facts field by field back against its own source record. Not against the exemplar, not against a sibling, and not against the aggregate export.",
@@ -50,12 +67,23 @@
     ],
     "cross_entity_check": "Confirm the record identifier on the verification sheet equals the record identifier the page was generated from. A page verified against the wrong sibling record passes a check it should fail."
   },
+  "rule_5_set_level_decision": {
+    "statement": "Check the set as a whole, on the plan and on the drafts, and record one decision per page: index, merge or filter_noindex.",
+    "decisions": {
+      "index": "The page carries a combination of decision values no sibling shares. Only index pages move to publish.",
+      "merge": "Its decision values all equal another page's, or it has none. Fold it into that sibling or the parent page. On an entity page a field missing from its record never counts as a difference.",
+      "filter_noindex": "At least 90 percent of the items it lists (counted against the shorter list, lists of 3 items or more) are also listed by a kept page. Serve it as a filter or search state of that page."
+    },
+    "record": "Write the decision, its reason and the sibling it was compared with, one row per page."
+  },
   "pass_criteria": {
     "exemplar_present": "One hand-authored page exists in the set and was supplied to the generator",
     "invented_facts": "Count of page facts with a not in record verdict equals 0",
     "mismatches": "Count of mismatch verdicts equals 0",
     "repeated_sentences": "Count of body sentences appearing in more than one page in the set equals 0",
-    "verification_coverage": "Every generated page has its own completed verification sheet bound to its own record identifier"
+    "verification_coverage": "Every generated page has its own completed verification sheet bound to its own record identifier",
+    "earned_url": "Every page sent to publish carries a combination of decision values no sibling shares",
+    "set_decision": "Every page has a recorded decision of index, merge or filter_noindex, and only index pages are sent to publish"
   },
   "deference": {
     "publish_gates_and_status": "Whether a verified sibling page may move onward, and every production status token, belongs to content-production. This file produces the verification evidence; it does not declare production status.",
@@ -63,5 +91,6 @@
     "internal_link_plan": "The sitewide link plan between siblings and their parent belongs to seo-internal-linking. W7 governs only where a link sits inside the page being written.",
     "location_strategy": "Which locations warrant a page at all, and the local listing work behind them, belongs to seo-local-seo.",
     "images": "Image briefs, licensing, and metadata fields for these pages belong to seo-image-production."
-  }
+  },
+  "_source": "https://developers.google.com/search/docs/essentials/spam-policies (scaled content abuse)"
 }
