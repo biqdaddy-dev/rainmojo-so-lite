@@ -25,5 +25,7 @@
 | LITE-016 | release | ออกรุ่น 2.9.0 รวม LITE-007 ถึง LITE-015: 9 manifest, หัวข้อ 2.9.0 ใน CHANGELOG, 1 tag กับ 1 GitHub Release ที่ตรวจข้อความด้วย release_wording.py ผ่าน | 2026-11-23 | 2026-11-23 | 0.5 | 0.5 | 200k | 24 |
 | LITE-017 | skills | พับกฎเขียนด้วยข้อเท็จจริงแทนคำโฆษณาลอยจาก rainmojo-so 3.30.0 (R13 ถึง R17) เป็นบล็อก facts_over_puffery ใน thai-language-quality-standards.json และ 7 สกิล, แบรนด์ใน title เฉพาะหน้าแรกทุกไฟล์, สัมภาษณ์ลูกค้าใหม่ถามจุดต่างที่ตรวจได้และ fact sheet | 2026-12-13 | 2026-12-14 | 4 | 1.5 | 470k | 26 |
 | LITE-018 | release | ออกรุ่น 2.10.0 รวม LITE-017: 9 manifest, หัวข้อ 2.10.0 ใน CHANGELOG, 1 tag กับ 1 GitHub Release ที่ตรวจข้อความด้วย release_wording.py ผ่าน | 2026-12-13 | 2026-12-14 | 0.5 | 0.3 | 40k | 26 |
+| LITE-021 | skills | ลบชื่อธุรกิจจริงและชื่อบัญชีเครื่องออกจาก log, image-spec.contract.md, คอมเมนต์และชื่อเทสต์ของ image_spec (แทนด้วย brief-a ถึง brief-l) ไม่มีโค้ดที่ทำงานเปลี่ยน | 2026-12-18 | 2026-12-18 | 0.5 | 0.5 | 120k | 30 |
+| LITE-022 | release | ออกรุ่น 2.11.3 รวม LITE-021: 9 manifest กับ so_build.py, หัวข้อ 2.11.3 ใน CHANGELOG, 1 tag กับ 1 GitHub Release ที่ตรวจข้อความด้วย release_wording.py ผ่าน | 2026-12-18 | 2026-12-18 | 0.3 | 0.2 | 30k | 30 |
 
 งานเก่าของปลั๊กอินนี้ใช้รหัส `DP-` และอยู่ใน PR เดิม, CHANGELOG และ git log ตามเดิม

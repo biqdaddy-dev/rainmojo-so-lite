@@ -24,6 +24,10 @@ and packaging, docs, infrastructure.
 - [2026-10-27] rules - v2.8.0 pretty sitemap guidance after the browser XSLT removal, mirrored from the full edition's DP-017 (DP-017, หมวด: audit skills, ชม. แผน - (not estimated before work began; row added at close), ชั่วโมงทำงานจริง 0.7, โทเคนที่ใช้ 150k, start 2026-10-25, finish 2026-10-27, PR biqdaddy-dev/rainmojo-so-lite#7, released v2.8.0): `sitemap-architecture-lite` replaces its XSL stylesheet section with the human-readable view (dated Chrome removal timeline, no SEO impact, keep the processing instruction, an HTML sitemap page as the durable answer, the four continuity options and what never to do), matching rainmojo-so 3.22.0.
 - [2026-10-27] infrastructure - macOS CI for the shared image spec (DP-021, หมวด: infrastructure, ชม. แผน 1): a GitHub-hosted macos-latest job runs the contract test, the pipeline selftest and regression on pull requests, on demand and weekly. This repository is public, so hosted minutes cost nothing, and `image_spec.py` is byte-identical to the full edition's, so this also covers the shared module on macOS (owner approved macOS testing 2026-10-27). Its first run found a real macOS bug: the workspace guard refused every path under /var, which macOS ships as a system link into /private, so no workspace could be made in the temporary directory. The guard now trusts a link only when root owns it and its directory. Open.
 
+## [2026-12-18] chore - v2.11.3 neutral labels for the image corpus (LITE-021)
+
+Business names from the image-test corpus and the build machine account name are replaced by brief-a to brief-l in this log, the image-spec contract, and comments and test labels in image_spec.py and its contract test. No code path changes. The course build scan (AIV-034) caught them.
+
 ## [2026-12-14] rules - v2.10.0 facts over puffery from rainmojo-so 3.30.0 (LITE-017)
 - New `facts_over_puffery` block (R13 to R17) in `reference/frameworks/thai-language-quality-standards.json`; seven skills point to it.
 - Brand in the title only on the homepage everywhere (page-type title formats and the content-creation brand note fixed).
@@ -238,8 +242,8 @@ explain, consult and welcome, and C36 pinning the six sweep behaviours and the e
 the contract doc did not change. 258 assertions passing here unchanged, regression 4 of 4,
 and T4 passing, which is the first time it has been tested by a real upstream change: this
 port moved none of the numbers the lite docs quote, and T4 says so rather than leaving it
-assumed. On the corpus the warning fires on drivehub and rotkubkhao, the two true positives,
-and no longer on papayiw.
+assumed. On the corpus the warning fires on brief-d and brief-h, the two true positives,
+and no longer on brief-f.
 
 The bounding fixes words whose noun has its own suffix, explainer, consultation, welcoming.
 It cannot fix words spelled the same as noun and verb, and five remain that warn on scenes
@@ -281,8 +285,8 @@ the author to ignore it when the quoted word names a thing. That was this editio
 suggestion for the five homographs, meeting, serving, teaching, greeting and staff, which no
 word list can separate from the verbs. `image_spec.py` and the contract test byte-identical;
 the contract doc did not change. 278 assertions passing unchanged, regression 4 of 4 with T4
-green, review example unchanged. On the real briefs the warning quotes "handed" for drivehub
-and "customers" and "meet" for rotkubkhao; on each of the five homograph purposes it quotes
+green, review example unchanged. On the real briefs the warning quotes "handed" for brief-d
+and "customers" and "meet" for brief-h; on each of the five homograph purposes it quotes
 the word and carries the note to ignore it.
 
 ELEVENTH PORT, `4b64093`, same version: floor sitting at 0.78 m, an unknown posture reported,
@@ -496,7 +500,7 @@ for nobody standing, still holds and is already pinned by D4.
 
 On the client briefs validation is unchanged. Fifteen prompts change: twelve are reordered
 only, ten client briefs and the two shipped examples, and three replace the looks-down
-sentence, bangmod, doctorjay and pulseth, the three named upstream. The new sentence is true
+sentence, brief-b, brief-c and brief-g, the three named upstream. The new sentence is true
 on all three: the lens is 0.03 to 0.13 m above the nearest head, 3 to 7 degrees down to the
 eyes. Battery and corpus identical to a clean export of `fce4562`, 16 of 19 clean.
 
@@ -530,12 +534,12 @@ raised 0.8 m, is also refused by `validate_spec`. The fix itself is right and re
 the customer raised 0.3 or 0.5 m, both valid, the sentence names the pharmacist alone.
 
 On the client briefs validation is unchanged. Five indoor prompts go from two or three
-"horizon" mentions to none, bangmod, biqdaddy, doctorjay, inlingua and theklinique, and the two
+"horizon" mentions to none, brief-b, biqdaddy, brief-c, brief-e and brief-k, and the two
 with a visible horizon keep theirs, as upstream says; three more now name the people in the
 eye-height sentence. Battery and corpus identical to a clean export of `a57d0ef`, 16 of 19
 clean.
 
-Two findings, reported upstream. A fifth of the same shape, on a real brief: pulseth's prompt
+Two findings, reported upstream. A fifth of the same shape, on a real brief: brief-g's prompt
 says the camera is "a little above the eyes of the vendor, so the horizon passes just above
 their heads", then "the camera stands at the eye height of the vendor and the two walkers, so
 that horizon line crosses their eyes". The lens is at 1.6 m and the vendor's head top at
@@ -550,7 +554,7 @@ upstream's call.
 TWENTY-SECOND PORT, `5e87963`, same version: the horizon meets only the eyes it can meet. It
 fixes the twenty-first port's findings. `eyes_on_horizon` returns the standing people on the
 camera's floor whose eyes are within 0.15 m of the lens, `EYE_LINE_BAND_M`, and the
-eye-height sentence and `q_eye_line` both use it, so pulseth names the two walkers and not the
+eye-height sentence and `q_eye_line` both use it, so brief-g names the two walkers and not the
 vendor whose head is below the lens. The validator's eye-level mean uses the people on the
 camera's floor, so a platform at 0.8 m no longer refuses a level camera at floor eye height.
 Two files byte-identical, the contract doc unchanged; 620 assertions passing unchanged, the
@@ -568,7 +572,7 @@ midground pharmacist. With its plane set to midground the scene is valid and the
 the same answer both ways, so the fix is right and the fixture only needs the plane and a
 validity check, as the 0.3 m raise already has.
 
-On the client briefs validation is unchanged and only pulseth moves: its eye-height sentence
+On the client briefs validation is unchanged and only brief-g moves: its eye-height sentence
 and `q_eye_line` name the two walkers. Battery and corpus identical to a clean export of
 `5e87963`, 16 of 19 clean. The one lite sentence on the band, "with nobody standing the
 eye_level band is 0.15 m", still describes the code.
@@ -591,7 +595,7 @@ Lite's step 6 needs nothing: a review that skips a child because its parent is a
 already failed on the parent.
 
 On the client briefs validation and prompts are byte-identical. Questions: three counts are
-scoped, bangmod's aligner tray, doctorjay's hand mirror and theklinique's handpiece, plus the
+scoped, brief-b's aligner tray, brief-c's hand mirror and brief-k's handpiece, plus the
 shipped example's carton, which makes the four upstream counts; and 61 scale questions gain
 the real-size sentence. The crossings do not move as upstream says. Of the fifteen crossings in
 the client briefs, ten are on figures the frame cuts, but every one of the ten is in a scene
@@ -606,7 +610,7 @@ shipped example at a low angle, lens 0.86 m, is valid, framed from the waist up,
 the same question at the waist sits on its edge. And the prompt still tells the generator
 "about 53 per cent of the way up from the feet" for the same cut figures, so prompt and
 question disagree again; on the corpus five cut figures carry a per-cent sentence in the
-prompt, bangmod's dentist, both biqdaddy figures and inlingua's teacher and nearer learner.
+prompt, brief-b's dentist, both biqdaddy figures and brief-e's teacher and nearer learner.
 The two landmark tables agree value for value, `CROSSING_LANDMARKS` restating
 `BODY_LANDMARK_FRACTION`.
 
@@ -627,8 +631,8 @@ the middle the frame at the pharmacist's 2.2 m is 0.83 m tall, 0.44 to 1.28 m, s
 where the frame cuts, and the shot type was what the geometry contradicted.
 
 On the client briefs validation is unchanged and only the five cut figures move, at the
-landmarks upstream names: bangmod's dentist at the chin, biqdaddy's strategist and client at
-the eyes, inlingua's teacher at the chest and nearer learner at the eyes. All five landmarks
+landmarks upstream names: brief-b's dentist at the chin, biqdaddy's strategist and client at
+the eyes, brief-e's teacher at the chest and nearer learner at the eyes. All five landmarks
 lie inside the frame a level camera gives at each person's distance. Battery and corpus
 identical to a clean export of `457f9cc`, 16 of 19 clean.
 
@@ -704,7 +708,7 @@ example's statures changed to 1.45 and 1.50 m in a copy, the old D4 fails on a c
 the new one passes; T4 green, 54 checks.
 
 On the client briefs validation is unchanged and two prompts move. biqdaddy's strategist is now
-crossed at the chin, as upstream says. doctorjay moves twice, not once: the patient, eyes at
+crossed at the chin, as upstream says. brief-c moves twice, not once: the patient, eyes at
 1.20 m, is the one named in "level and a little above the eyes", and the 1.73 m surgeon, eyes now
 at 1.27 m, goes from "passes above the head" to "crosses at about the eyes", which drops his
 `q_viewpoint_surgeon`.
@@ -714,7 +718,7 @@ with the horizon out of frame, `q_viewpoint_<id>` asks "seen from above, so that
 shoulders and head show" of anyone whose head is below the lens, by any margin. That is the test
 `fce4562` replaced in the prompt with a downward tilt, a high angle or more than 0.5 m of
 clearance, never beside an eye-level angle, and the question was not changed with it. Two client
-briefs carry the contradiction now: bangmod and doctorjay both tell the generator the camera is
+briefs carry the contradiction now: brief-b and brief-c both tell the generator the camera is
 level and the patient's face is seen straight on, and then ask the reviewer whether the top of
 her head shows. A correct picture answers no. The question wants the same predicate as the
 sentence.
@@ -728,7 +732,7 @@ review example unchanged at 80. Regression 4 of 4, T4 green. The prompt side is 
 that keeps every branch: the names it lists and the sentence it chooses are the same as before
 in each case. C55's valid indoor scene asks `from_above` of both people on `015d13b` and
 `straight_on` here. On the client briefs validation and prompts are byte-identical and exactly
-the two patient questions change, bangmod's and doctorjay's, and no other. Battery and corpus
+the two patient questions change, brief-b's and brief-c's, and no other. Battery and corpus
 identical to a clean export of `86cf0d1`, 16 of 19 clean, 21, 2, 4, every probe output
 unchanged since the last port.
 
@@ -773,9 +777,9 @@ Four files byte-identical, 754 assertions passing unchanged, the review example 
 80. Regression 4 of 4, T4 green; the lite docs say nothing about sides of the body. Battery and
 corpus identical to a clean export of `ded0d5e`, 16 of 19 clean, 21, 2, 4, every probe output
 unchanged since the last port. On the client briefs validation and warnings are unchanged, the
-held-thing warning fires on none, and only theklinique moves, as upstream says.
+held-thing warning fires on none, and only brief-k moves, as upstream says.
 
-Read rather than counted, theklinique's move is a false positive, and it is the corpus's only
+Read rather than counted, brief-k's move is a false positive, and it is the corpus's only
 case. `facing()` reads its practitioner as facing away because her position says "leaning in
 from behind the head of the bed", which is where she stands; her pose is "shoulders square to
 the client face" and the brief's own composition puts "her masked face on the right third", so
@@ -800,10 +804,10 @@ prepositions back to the noun, so "holds her fork beside it" holds a fork, and `
 puts her or his into the facing sentence and the hand questions. Two files byte-identical, 758
 assertions passing unchanged, the review example unchanged at 80. Regression 4 of 4, T4 green.
 Battery and corpus identical to a clean export of `381b628`, 16 of 19 clean, 21, 2, 4, every
-probe output unchanged. On the client briefs only theklinique moves, to "her own", as
+probe output unchanged. On the client briefs only brief-k moves, to "her own", as
 upstream says.
 
-Two findings, reported upstream, neither reaching the corpus beyond theklinique, which reads
+Two findings, reported upstream, neither reaching the corpus beyond brief-k, which reads
 "her" correctly. `possessive()` counts every her and his in the hands, pose and action text,
 including the other person's: a male dentist whose text reads "his right hand holds the mouth
 mirror inside her mouth, his left hand holds her chin", action "examines her teeth", comes out
@@ -813,7 +817,7 @@ possessive directly before a hand, "his right hand", "her fingers", would read t
 And `held_things` drops prepositions only from the end: "grips his phone near his ear" and
 "holds a pen behind his ear" both yield "ear", so a phone or pen said twice on the desk would
 not be warned; cutting the phrase at its first preposition keeps the thing held. The
-twenty-ninth port's finding is untouched: `facing()` still reads theklinique's practitioner,
+twenty-ninth port's finding is untouched: `facing()` still reads brief-k's practitioner,
 whose face the brief puts in frame, as facing away, and her prompt now says "her back".
 
 THIRTY-FIRST PORT, `d90b24e`, same version: an invariant is checked part by part, and a size
@@ -829,7 +833,7 @@ and prompts are unchanged, 65 invariant questions take the new wording and nothi
 the three refused briefs carry the rest of upstream's 80.
 
 Read rather than counted, both client invariants that get the real-size sentence need the
-opposite. inlingua's "the far page reads shorter than the near one" and papayiw's "the far edge
+opposite. brief-e's "the far page reads shorter than the near one" and brief-f's "the far edge
 of every rectangle on it reads shorter than the near edge" are foreshortening invariants: they
 ask the reviewer to check how sizes look across distance, and the added sentence tells the
 reviewer to judge real sizes, not how large each looks at its distance, which forbids the check
@@ -852,7 +856,7 @@ to the full edition's at 82 questions, the pharmacist's two hands now asked. 778
 passing unchanged, regression 4 of 4, T4 green. Battery and corpus identical to a clean export
 of `00bf8dc`, 16 of 19 clean, 21, 2, 4, probe 2 with nothing missing.
 
-Checked: theklinique loses its false back-to-camera sentence, inlingua's and papayiw's
+Checked: brief-k loses its false back-to-camera sentence, brief-e's and brief-f's
 foreshortening invariants lose the real-size sentence, the male dentist reads "his", and of the
 five face-on phrases reported, the three with "from behind" now read as not facing away. On the
 13 valid client briefs validation and prompts are otherwise unchanged and 19 per-hand questions
@@ -860,7 +864,7 @@ appear in 7 scenes; the refused briefs carry the rest of upstream's nine.
 
 Read one by one, three of those 19 are broken, and they are on client briefs. `_SIDE_CLAUSE`
 consumes only hand, palm, arm or fingers after the side, and the clauses are split on every
-"and". bangmod's "her right thumb and index finger pinch the edge of a clear aligner tray" splits
+"and". brief-b's "her right thumb and index finger pinch the edge of a clear aligner tray" splits
 at "and" and gives right = "thumb": "Is it the right hand of the dentist, her own right, ...,
 that thumb?", with the pinch lost. Its "her left index finger steadies the patient jaw" gives
 "...that index finger steadies the patient jaw at the chin?". biqdaddy's "his right index finger
@@ -884,10 +888,10 @@ assertions passing unchanged, regression 4 of 4, T4 green. Battery and corpus id
 clean export of `0330de1`, 16 of 19 clean, 21, 2, 4, probe 2 with nothing missing.
 
 On the client briefs validation is unchanged and every per-hand question now reads as a whole
-sentence, as upstream says: bangmod's "whose thumb and index finger pinch the edge of a clear
+sentence, as upstream says: brief-b's "whose thumb and index finger pinch the edge of a clear
 aligner tray", biqdaddy's "that lies open and flat beside the sheet", "the man among the
 waiting visitors". Two prompts gain the side-binding sentence, the Bangla visitors and the
-pulseth walkers, and both are true: their briefs say "side by side with their backs to the
+brief-g walkers, and both are true: their briefs say "side by side with their backs to the
 camera".
 
 Findings, reported upstream. The side-binding sentence is written for one person, so for these
@@ -915,11 +919,11 @@ Regression 4 of 4. Battery and corpus identical to a clean export of `e07574f`, 
 21, 2, 4, probe 2 with nothing missing. No lite doc quotes a height band, the closing line,
 the camera wording or a colour temperature, so T4 is green with nothing to move.
 
-On the client briefs, all photographs, validation and warnings are unchanged. drivehub's car,
-pulseth's two tents and rotkubkhao's truck gain a crossing sentence, tnp's anchor block a
-question only, and pulseth the pour rule and `q_pour`, as upstream says.
+On the client briefs, all photographs, validation and warnings are unchanged. brief-d's car,
+brief-g's two tents and brief-h's truck gain a crossing sentence, brief-l's anchor block a
+question only, and brief-g the pour rule and `q_pour`, as upstream says.
 
-Three findings, reported upstream. rotkubkhao's grocery truck is cut by the frame,
+Three findings, reported upstream. brief-h's grocery truck is cut by the frame,
 `fits_in_frame` false, and the question is rightly skipped, but the prompt still says "That
 horizon line crosses the truck about 78 per cent of the way up": the cut-figure mismatch
 `457f9cc` fixed for people, back for objects. `pours()` misses "waters the potted basil", since
@@ -983,7 +987,7 @@ answers this edition's fourteen open findings. Five files byte-identical, the re
 regenerated here and byte-identical at 82 questions. 882 assertions passing unchanged, as on the
 full edition's export; regression 4 of 4, T4 green. Battery and corpus identical to a clean
 export of `6f20657`, 16 of 19 clean, 21, 2, 4. On the client briefs validation and warnings are
-unchanged and the prompt moves only on bangla, pulseth, rotkubkhao and sustainmap, as upstream
+unchanged and the prompt moves only on brief-a, brief-g, brief-h and brief-j, as upstream
 says.
 
 The reproducer, `open_findings.py`, was itself corrected twice this round. Its first run on
@@ -1022,15 +1026,15 @@ style reference, a likeness or conditioning rights. Battery and corpus identical
 export of `963e292`, 21, 2, 4.
 
 The corpus itself moved during this port, outside version control: a seventeenth brief,
-sustainmap-rooftop-visible, and biqdaddy and doctorjay rewritten at 17:23 with seated anchors. So
+brief-j-rooftop-visible, and biqdaddy and brief-c rewritten at 17:23 with seated anchors. So
 it reads 17 of 20 clean, the same three refused. Against `0000fcc`'s module on those same files:
-biqdaddy and doctorjay are refused by the old code only, since it measured a seated person's
-elbow at standing height, and s45 loses that same false error while staying refused for its
-real ones. Every prompt change is one of the fixes, on bangla, pulseth, rotkubkhao and the two
-sustainmap briefs.
+biqdaddy and brief-c are refused by the old code only, since it measured a seated person's
+elbow at standing height, and brief-i loses that same false error while staying refused for its
+real ones. Every prompt change is one of the fixes, on brief-a, brief-g, brief-h and the two
+brief-j briefs.
 
 The reproducer reports 2 open of 14 at `963e292`, identically on both editions: D3, which now
-reaches a third brief, sustainmap-rooftop-visible's "4 rows of framed photovoltaic panels", and
+reaches a third brief, brief-j-rooftop-visible's "4 rows of framed photovoltaic panels", and
 A3's participles, "...that holding a coffee cup?". The posture rule raised no false alarm on six
 phrasings, "an egg standing on end beside the pharmacist" and "stands upright by" among them; it
 misses "the pharmacist, seated, at the elbow" and "as she sits", so it errs silent.
@@ -1048,10 +1052,10 @@ unchanged, as on the full edition's export; regression 4 of 4, T4 green,
 no lite doc touched. Battery and corpus identical to a clean export of `c3ebfa2`, 17 of 20 clean,
 21, 2, 4. The findings reproducer reports 0 open of 14 on both editions.
 
-On the client briefs validation and warnings are unchanged. The prompt moves on bangla and both
-sustainmap briefs, to "a pair of moulded tiger sculptures", "a row of 3 parked scooters" and "a
+On the client briefs validation and warnings are unchanged. The prompt moves on brief-a and both
+brief-j briefs, to "a pair of moulded tiger sculptures", "a row of 3 parked scooters" and "a
 row of 5" and "of 4 framed photovoltaic panels", their count and distinct questions with them,
-and the pulseth vendor gains `q_vendor_own_things`, expecting the ladle and the wok, which is
+and the brief-g vendor gains `q_vendor_own_things`, expecting the ladle and the wok, which is
 right. The delta first showed `q_anomalies` changed on every brief: that was the harness, whose
 copy of the old module sat in a scratch folder with no failure library beside it and so asked
 the question without its vocabulary. Pointed at the same library, both modules write it the same.
@@ -1073,7 +1077,7 @@ the viewpoint-as-content guidance. Three files byte-identical, the review exampl
 here and unchanged at 82. 945 assertions passing unchanged, as on the full edition's export;
 regression 4 of 4. Battery and corpus identical to a clean export of `e6704f9`, 17 of 20 clean,
 21, 2, 4, and the findings reproducer at 0 of 14. On the client briefs the one change is the new
-warning on sustainmap-rooftop-visible, a true positive: it reserves "the upper left quarter" and
+warning on brief-j-rooftop-visible, a true positive: it reserves "the upper left quarter" and
 its near panel "overhangs the top left corner", the case the commit was written for.
 
 The full edition also changed its seo-image-production SKILL. Lite carries the same quiet-area
@@ -1118,8 +1122,8 @@ The image-spec files are byte-identical to `3c7dab3`, the review example regener
 unchanged at 82. 951 assertions passing, as on the full edition's export; regression 4 of 4.
 Battery and corpus identical to a clean export of `3c7dab3`, 17 of 20 clean, 21, 2, 4, the
 findings reproducer at 0 of 14. On the client briefs prompts are unchanged and two warnings are
-added, both the collisions the sweep saw: papayiw's pen "across the lower right of the notebook"
-and drivehub's terminal canopy, which the quiet area is described around.
+added, both the collisions the sweep saw: brief-f's pen "across the lower right of the notebook"
+and brief-d's terminal canopy, which the quiet area is described around.
 
 FORTY-SECOND PORT, `3c7dab3` to `a8ec844`, same version, one commit on `3d18662`. The owner
 decided, as relayed by the full edition, that a config naming no `target_model` sends its
@@ -1168,7 +1172,7 @@ list, and a style reference is in it with its role and rights. T4 is at 70 check
 Regression 4 of 4. Battery and corpus identical to a clean export of `a1f19dc`, 17 of 20 clean,
 21, 2, 4, the findings reproducer at 0 of 14. On the client briefs the only change is four ratio
 questions returning, the whiteboard against the projector on ecc and the bag roll, scale and
-spirit house on rotkubkhao, as upstream says.
+spirit house on brief-h, as upstream says.
 
 FORTY-FOURTH PORT, `a1f19dc` to `f6c4ea9`, same version, one commit on `fb89da8`, shared files
 only. When a spec with a style reference also sets its own colours, a `color_palette` or a
@@ -1236,8 +1240,8 @@ Regression 4 of 4. Battery and corpus identical to a clean export of `93fd723`, 
 21, 2, 4, the findings reproducer at 0 of 14; the only probe change is the new
 `fraction_in_image` field in printed output. On the client briefs validation and warnings are
 unchanged; five briefs lose per-cent crossings and ratios of things the frame cuts at the bottom,
-bangla, biqdaddy, drivehub, inlingua and tnp, five and not the six upstream quoted. Checked on
-drivehub: at the car's 3.4 m the frame spans 0.18 to 2.02 m, so the 1.63 m car fits by height but
+brief-a, biqdaddy, brief-d, brief-e and brief-l, five and not the six upstream quoted. Checked on
+brief-d: at the car's 3.4 m the frame spans 0.18 to 2.02 m, so the 1.63 m car fits by height but
 its bottom 18 cm, the base its per-cent crossing is measured from, is out of the picture.
 
 FORTY-EIGHTH PORT, `93fd723` to `9ac142c`, same version, one commit on `a0b8de5`. The shared
