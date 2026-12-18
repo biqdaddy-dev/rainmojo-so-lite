@@ -1,6 +1,6 @@
 """Local delivery inventory. Generated from SO source and per-edition policies."""
 EDITION = "lite"
-VERSION = "2.11.2"
+VERSION = "2.11.3"
 FILES = {
     "agent_readiness_lite.py": "77a55ccdbd1f203f7d827f86bc89996165baeba68c3375294d1fc834d32b876e",
     "agent_web.py": "e74b447d7d30ae160ad499b5522c08ecaedfea3e130934a5f748c9aa43ff5397",

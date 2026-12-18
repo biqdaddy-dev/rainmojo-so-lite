@@ -25,6 +25,17 @@
 - Supersedes the unmerged branch `feat/lite-017-google-search-spam-policy`, which pointed 23 skills at a generic
   spam-policy checklist and carried none of the set, credit, date or affiliate rules.
 
+## 2.11.3
+
+### สิ่งที่ผู้ใช้จะเห็น
+
+- รุ่นนี้ไม่มีอะไรเปลี่ยนในการใช้งาน เป็นการเก็บกวาดบันทึกภายในให้ไม่มีชื่อร้านจริงหลงอยู่
+
+### Under the hood
+
+- LITE-021: business names from the image-test corpus and a build machine account name are replaced by neutral labels (brief-a to brief-l) in `log.md`, `image-spec.contract.md`, and comments and test labels in `image_spec.py` and `image_spec_contract_test.py`. No code path changes. Found by the AI Visibility course build scan (AIV-034). The worked real-place example (a public venue with public sources) stays.
+- LITE-026: the `rainmojo-so-lite` skill now names the optional packages its export and YAML scripts import (`openpyxl`, `python-pptx`, `pyyaml`) and says which modules come only with the full edition, so the release gate's SC-DEPS check passes. These eight findings were already in 2.11.2.
+
 ## 2.11.2
 
 ### สิ่งที่ผู้ใช้จะเห็น
