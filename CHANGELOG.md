@@ -10,7 +10,7 @@
 
 ### Under the hood
 
-- Google's spam policies on scaled content abuse and thin affiliation, folded in from rainmojo-so 3.32.0 (LITE-022,
+- Google's spam policies on scaled content abuse and thin affiliation, folded in from rainmojo-so 3.32.0 (LITE-023,
   after RSO-068). Lite has no audit, authorship or schema frameworks and no rule counters, so each rule has one owning
   skill and the others point at it; the full edition's `page_set_check.py` and `content_rules_check.py` rows are not
   shipped.
