@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the test dependency
-        run: python -m pip install "Pillow>=12.3,<13"
+        run: python -m pip install "Pillow>=13,<14"
       - name: Platform
         run: python -c "import platform, sys; print(platform.platform(), platform.machine(), sys.version)"
       - name: Image spec contract test
