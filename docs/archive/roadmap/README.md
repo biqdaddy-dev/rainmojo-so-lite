@@ -30,5 +30,6 @@
 | LITE-026 | release | ด่านมาตรฐานของ release-plugin.py ติด SC-DEPS 8 ข้อที่มีอยู่แล้วตั้งแต่ 2.11.2: SKILL.md ของ rainmojo-so-lite บอกแพ็กเกจเสริม openpyxl, python-pptx, pyyaml และบอกว่าโมดูลสี่ตัวมีเฉพาะรุ่นเต็ม ไม่มีโค้ดที่ทำงานเปลี่ยน | 2026-12-18 | 2026-12-18 | 0.5 | 0.5 | 150k | 33 |
 | LITE-023 | content production | รับกฎ RSO-068 เข้า lite ทีละสกิล: หน้าชุดต้องมีข้อมูลช่วยตัดสินใจที่ต่างจากหน้าพี่น้อง ตัดสิน index, merge หรือ filter/noindex ต่อหน้า (กฎ 0 และ 5 ใน seo-content-creation-lite), ผู้ตรวจและผู้เชี่ยวชาญต้องมีตัวตนจริง (seo-content-enhancement-lite), dateModified เปลี่ยนเฉพาะเมื่อเนื้อหาเปลี่ยนจริง (aiso-schema-lite), หน้า affiliate บอกวิธีทดสอบและเกณฑ์, audit เทียบหน้าใน template เดียวกัน; แทนที่ branch `feat/lite-017-google-search-spam-policy` (PR 25) ไม่ rebase จากมัน | 2026-12-18 | 2026-12-18 | 4 | 0.9 | 75k | 32 |
 | LITE-024 | release | ออกรุ่น 2.12.0 รวม LITE-023 ต่อจาก 2.11.3: 9 manifest, หัวข้อ 2.12.0 ใน CHANGELOG, 1 tag กับ 1 GitHub Release ที่ตรวจข้อความด้วย release_wording.py ผ่าน | 2026-12-18 | 2026-12-18 | 0.5 | 0.1 | 10k | 32 |
+| LITE-027 | ci | ปิดช่องโหว่ที่รู้แล้วในแพ็กเกจที่ CI ติดตั้ง: Pillow 13 และ requests 2.33 | 2026-12-24 | 2026-12-25 | 1 | 0.5 | 40k | 35 |
 
 งานเก่าของปลั๊กอินนี้ใช้รหัส `DP-` และอยู่ใน PR เดิม, CHANGELOG และ git log ตามเดิม
